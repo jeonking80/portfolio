@@ -41,7 +41,13 @@
   }
   .hero .eyebrow { font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: #bfdbfe; margin-bottom: 7px; }
   .hero h1 { margin: 0 0 9px; font-size: 26px; line-height: 1.28; }
-  .hero p { margin: 0 0 18px; color: #e2e8f0; font-size: 15.5px; }
+  .hero p { margin: 0 0 10px; color: #e2e8f0; font-size: 15.5px; }
+  .hero-role {
+    margin: 0 0 18px; padding: 9px 14px; border-radius: 8px;
+    background: rgba(255, 255, 255, 0.11); border: 1px solid rgba(255, 255, 255, 0.22);
+    color: #f8fafc; font-size: 14px; line-height: 1.5;
+  }
+  .hero-role b { color: #bfdbfe; }
   .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
   .btn-main {
     display: inline-flex; align-items: center; gap: 6px;
@@ -219,6 +225,7 @@
     <div class="eyebrow">PORTFOLIO · 전우석 (jeonking@gmail.com) · 1인 기획·설계·검증</div>
     <h1>제조·물류 기업 전산부터 현장 시스템까지</h1>
     <p>인프라 · 품질 · 창고 · 설비 · 해외영업 업무의 사고를 방화벽·DB·서버 구조로 막도록 설계·검증했습니다.</p>
+    <div class="hero-role"><b>작업 방식:</b> 현장 업무 규칙과 검증 기준을 직접 정의하고, AI 도구로 구현한 뒤 정상 흐름과 실패 시나리오를 테스트했습니다.</div>
     <div class="hero-actions">
       <a class="btn-main" href="./pdfs/jeon-wooseok-portfolio-overview.pdf" download="전우석_포트폴리오.pdf">⬇ 포트폴리오 PDF 저장</a>
       <a class="btn-ghost" href="https://github.com/jeonking80">GitHub ↗</a>
@@ -330,9 +337,9 @@
         <div class="card-left">
           <ul>
             <li><b>망 분리 · 이중 파일 권한:</b> OPNsense로 사무·서버·DB·설비·창고 8개 VLAN을 분리해 필요한 통신만 허용(67/67)하고, AD 그룹과 <b>SMB 공유·NTFS 권한</b>으로 접근을 통제합니다.</li>
-            <li><b>별도 감시·격리 백업 · DR:</b> Uptime Kuma와 도메인 미가입(<code>WORKGROUP</code>) 백업 서버를 분리해 운영하며 파일·ACL(<code>11.8초</code>), SQL(<code>9.3초</code>), 방화벽(<code>2분 29초</code>) 복구를 시험했습니다.</li>
+            <li><b>별도 감시·격리 백업 · DR:</b> Uptime Kuma와 도메인 미가입(<code>WORKGROUP</code>) 백업 서버를 분리해 운영하며 파일·ACL(<code>11.8초</code>), SQL(<code>9.3초</code>), 방화벽(<code>2분 29초</code>) 복구(단일 PC 홈랩 실측)를 시험했습니다.</li>
           </ul>
-          <div class="pt-box"><span class="pt-lbl">핵심 포인트</span> 포털은 여러 도구를 한곳에서 조회·조작하는 화면이고 실제 통제는 방화벽과 서버가 수행합니다. (단일 PC 가상 실습망)</div>
+          <div class="pt-box"><span class="pt-lbl">핵심 포인트</span> 포털은 여러 도구를 한곳에서 조회·조작하는 화면이고 실제 통제는 방화벽과 서버가 수행합니다.</div>
         </div>
         <div class="card-right">
           <div>
@@ -343,7 +350,7 @@
               <span class="tag">Uptime Kuma</span><span class="tag">SQL Server 2022</span>
             </div>
           </div>
-          <div class="verify-box"><b>실기 검증:</b> 방화벽 67/67 PASS · 7공유 ACL 불일치 0 · Kuma 7/7 · Pester 86/86 · DR 3종 통과</div>
+          <div class="verify-box"><b>실기 검증 (단일 PC 홈랩 실측):</b> 방화벽 67/67 · ACL 불일치 0 · Kuma 7/7 · Pester 86/86 · DR 3종 통과</div>
         </div>
       </div>
     </article>
@@ -396,7 +403,6 @@
         <div class="actions">
           <a class="act-primary" style="background:var(--c3)" href="./pdfs/wms-lite.pdf" target="_blank" rel="noopener">📄 상세 내용 ↗</a>
           <a class="act-sec" href="https://wms-saa-s-platform.vercel.app/portfolio/demo.html" target="_blank" rel="noopener">▶ 시연 영상 ↗</a>
-          <a class="act-sec" href="https://wms-saa-s-platform.vercel.app/dashboard/v2" target="_blank" rel="noopener">공개 데모 ↗</a>
           <a class="act-sec" href="https://github.com/jeonking80/WMS-SaaS-Platform" target="_blank" rel="noopener">GitHub ↗</a>
         </div>
       </div>
@@ -418,7 +424,7 @@
               <span class="tag">Vitest · Playwright</span>
             </div>
           </div>
-          <div class="verify-box"><b>검증 범위:</b> GitHub Actions CI 430+건(단위 375 · 시뮬레이터 55) · 공개 데모 · 잠금 병목 측정</div>
+          <div class="verify-box"><b>검증 범위:</b> GitHub Actions CI 430+건(단위 375 · 시뮬레이터 55) · 로컬 PG17 통합 · 잠금 병목 측정</div>
         </div>
       </div>
     </article>
@@ -434,7 +440,6 @@
         <div class="actions">
           <a class="act-primary" style="background:var(--c4)" href="./pdfs/hmi-mes.pdf" target="_blank" rel="noopener">📄 상세 내용 ↗</a>
           <a class="act-sec" href="https://hmi-mes.vercel.app/portfolio/demo.html" target="_blank" rel="noopener">▶ 시연 영상 ↗</a>
-          <a class="act-sec" href="https://hmi-mes.vercel.app/" target="_blank" rel="noopener">공개 데모 ↗</a>
           <a class="act-sec" href="https://github.com/jeonking80/HMI-MES" target="_blank" rel="noopener">GitHub ↗</a>
         </div>
       </div>
@@ -456,7 +461,7 @@
               <span class="tag">Vercel · Neon</span>
             </div>
           </div>
-          <div class="verify-box"><b>검증 범위:</b> CI 시험 2,998건(Python 2,897 · 웹 101) · 30분 단절 208.3초 복구(로컬 실측) · 공개 데모</div>
+          <div class="verify-box"><b>검증 범위:</b> CI 시험 2,998건(Python 2,897 · 웹 101) · 30분 단절 208.3초 복구(로컬 실측) · 시연 영상</div>
         </div>
       </div>
     </article>
@@ -493,7 +498,7 @@
               <span class="tag">Docker Compose</span><span class="tag">별도 Mock ERP</span>
             </div>
           </div>
-          <div class="verify-box"><b>검증 범위:</b> 테스트 215건(Backend 186 · Mock ERP 29) · RAG Dev/Held-Out 통과 · PII 유출 0 · 9단계 시연</div>
+          <div class="verify-box"><b>검증 범위:</b> 테스트 215건(Backend 186 · Mock ERP 29) · RAG Dev/Held-Out · 검증 샘플 6건 정형 개인정보 노출 미검출</div>
         </div>
       </div>
     </article>
@@ -509,7 +514,7 @@
   </div>
 
   <div class="note">
-    <b>검증 환경 구분 안내:</b> 모든 프로젝트는 1인 기획·설계 및 AI 코딩 도구 협업으로 구축했으며, 각기 독립된 환경(PC 단일 Hyper-V 가상 실습망 · 실제 SQL Server 컨테이너 · 공개 SaaS/시뮬레이터 · 암호화 OPC UA 시뮬레이터 · 가상 데이터 및 별도 Mock ERP)에서 검증했습니다.
+    <b>검증 환경 구분 안내:</b> 모든 프로젝트는 각기 독립된 환경(단일 PC Hyper-V 홈랩 · 실제 SQL Server 컨테이너 · PostgreSQL 17·시뮬레이터 · 암호화 OPC UA 시뮬레이터 · 가상 데이터 및 별도 Mock ERP)에서 검증했습니다.
   </div>
 
   <footer>전우석 · jeonking@gmail.com · <a href="https://github.com/jeonking80/portfolio" style="color:var(--brand)">github.com/jeonking80/portfolio</a></footer>

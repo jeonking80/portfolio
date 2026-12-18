@@ -1,6 +1,7 @@
 # 제조·물류 기업 전산부터 현장 시스템까지
 
 인프라 · 품질 · 창고 · 설비 · 해외영업 업무의 사고를 방화벽·DB·서버 구조로 막도록 설계·검증한 전우석 포트폴리오 허브입니다.
+현장 업무 규칙과 검증 기준을 직접 정의하고, AI 도구로 구현한 뒤 정상 흐름과 실패 시나리오를 테스트했습니다.
 
 - **온라인 포트폴리오:** <https://jeonking80.github.io/portfolio/>
 - **포트폴리오 PDF:** [`전우석_포트폴리오.pdf`](./전우석_포트폴리오.pdf) · [`jeon-wooseok-portfolio-overview.pdf`](./docs/pdfs/jeon-wooseok-portfolio-overview.pdf)
@@ -9,8 +10,8 @@
 | --- | --- | --- | --- | --- | --- |
 | **IT Ops Lab** | 전산 담당자 | 서버·네트워크·계정 상태를 확인하고 공유폴더 접속 장애를 진단·복구 | 접근 통제 · 장애 복구 | [상세 보기](./docs/pdfs/it-ops-lab.pdf) | [시연 영상](https://jeonking80.github.io/corp-it-ops-lab/) · [GitHub](https://github.com/jeonking80/corp-it-ops-lab) |
 | **QC Trace** | 품질 검사자·출하 담당자 | 검사 결과를 기록하고 합격·승인 수량만 출하 *(95 합격 시 100 출하 차단)* | 검사 · 출하 규칙 | [상세 보기](./docs/pdfs/qc-trace.pdf) | [시연 영상](https://jeonking80.github.io/QC-Trace-Demo/) · [GitHub](https://github.com/jeonking80/QC-Trace-Demo) |
-| **WMS Lite** | 창고·물류 담당자 | 품목별 위치·수량을 관리하고 입고·피킹·포장·출고 흐름을 통제 | 실물 · 재고 일치 | [상세 보기](./docs/pdfs/wms-lite.pdf) | [시연 영상](https://wms-saa-s-platform.vercel.app/portfolio/demo.html) · [공개 데모](https://wms-saa-s-platform.vercel.app/dashboard/v2) · [GitHub](https://github.com/jeonking80/WMS-SaaS-Platform) |
-| **HMI-MES** | 생산 작업자·설비 담당자 | 설비 감시·운전 제어·알람·생산 실적 정산 *(시뮬레이터 시연)* | 설비 명령 · 실적 | [상세 보기](./docs/pdfs/hmi-mes.pdf) | [시연 영상](https://hmi-mes.vercel.app/portfolio/demo.html) · [공개 데모](https://hmi-mes.vercel.app/) · [GitHub](https://github.com/jeonking80/HMI-MES) |
+| **WMS Lite** | 창고·물류 담당자 | 품목별 위치·수량을 관리하고 입고·피킹·포장·출고 흐름을 통제 | 실물 · 재고 일치 | [상세 보기](./docs/pdfs/wms-lite.pdf) | [시연 영상](https://wms-saa-s-platform.vercel.app/portfolio/demo.html) · [GitHub](https://github.com/jeonking80/WMS-SaaS-Platform) |
+| **HMI-MES** | 생산 작업자·설비 담당자 | 설비 감시·운전 제어·알람·생산 실적 정산 *(시뮬레이터 시연)* | 설비 명령 · 실적 | [상세 보기](./docs/pdfs/hmi-mes.pdf) | [시연 영상](https://hmi-mes.vercel.app/portfolio/demo.html) · [GitHub](https://github.com/jeonking80/HMI-MES) |
 | **TradeFlow AI** | 해외영업·구매 담당자 | 영문 견적요청서를 판독해 견적·발주·송장 초안 생성 *(모의 ERP 검증)* | AI · 승인 경계 | [상세 보기](./docs/pdfs/tradeflow-ai.pdf) | [시연 영상](https://drive.google.com/file/d/1AE4ENLVjhU9wE1WrPfcELbJ_vzBJ5BKd/view?usp=drivesdk) · [GitHub](https://github.com/jeonking80/TradeFlow-AI) |
 
 > ※ 각 프로젝트는 업무 영역별로 독립 설계·검증한 포트폴리오이며 단일 통합 상용 ERP가 아닙니다.

@@ -66,7 +66,9 @@
     color: var(--ink) !important; font-size: 7.8pt; font-weight: 700; white-space: nowrap;
   }
   .top-pill.primary { background: var(--brand); border-color: var(--brand); color: #fff !important; }
-  .sub { font-size: 9.6pt; color: var(--ink-2); margin-top: 0.5mm; }
+  .sub { font-size: 9.5pt; color: var(--ink-2); margin-top: 0.45mm; }
+  .role-line { font-size: 8.2pt; color: var(--ink); margin-top: 0.55mm; font-weight: 500; }
+  .role-line b { color: var(--brand); }
 
   .guide-bar {
     background: #f0f6fd; border: 1px solid #bfdbfe; border-left: 3.5px solid var(--brand);
@@ -254,11 +256,12 @@
     </div>
     <h1>제조·물류 기업 전산부터 현장 시스템까지</h1>
     <div class="sub">인프라 · 품질 · 창고 · 설비 · 해외영업 업무의 사고를 방화벽·DB·서버 구조로 막도록 설계·검증했습니다.</div>
+    <div class="role-line"><b>작업 방식:</b> 현장 업무 규칙과 검증 기준을 직접 정의하고, AI 도구로 구현한 뒤 정상 흐름과 실패 시나리오를 테스트했습니다.</div>
   </header>
 
   <div class="guide-bar">
     <span><b>안내:</b> 각 <b>[상세 내용 ↗]</b> 클릭 시 아키텍처·실제 화면·검증 근거 상세 문서가 바로 열립니다.</span>
-    <span class="nowrap"><b>시연 영상 · 공개 데모 · GitHub</b> 병행 제공</span>
+    <span class="nowrap"><b>시연 영상 · GitHub</b> 병행 제공 (비로그인 열람)</span>
   </div>
 
   <div>
@@ -364,9 +367,9 @@
         <div class="card-left">
           <ul>
             <li><b>망 분리 · 이중 파일 권한:</b> OPNsense로 사무·서버·DB·설비·창고 8개 VLAN을 분리해 필요한 통신만 허용(67/67)하고, AD 그룹과 <b>SMB 공유·NTFS 권한</b>으로 접근을 통제합니다.</li>
-            <li><b>별도 감시·격리 백업 · DR:</b> Uptime Kuma와 도메인 미가입(<code>WORKGROUP</code>) 백업 서버를 분리해 운영하며 파일·ACL(<code>11.8초</code>), SQL(<code>9.3초</code>), 방화벽(<code>2분 29초</code>) 복구를 시험했습니다.</li>
+            <li><b>별도 감시·격리 백업 · DR:</b> Uptime Kuma와 도메인 미가입(<code>WORKGROUP</code>) 백업 서버를 분리해 운영하며 파일·ACL(<code>11.8초</code>), SQL(<code>9.3초</code>), 방화벽(<code>2분 29초</code>) 복구(단일 PC 홈랩 실측)를 시험했습니다.</li>
           </ul>
-          <div class="pt-box"><span class="pt-lbl">핵심 포인트</span> 포털은 여러 도구를 한곳에서 조회·조작하는 화면이고 실제 통제는 방화벽과 서버가 수행합니다. (단일 PC 가상 실습망)</div>
+          <div class="pt-box"><span class="pt-lbl">핵심 포인트</span> 포털은 여러 도구를 한곳에서 조회·조작하는 화면이고 실제 통제는 방화벽과 서버가 수행합니다.</div>
         </div>
         <div class="card-right">
           <div>
@@ -377,7 +380,7 @@
               <span class="pill">Uptime Kuma</span><span class="pill">SQL Server 2022</span>
             </div>
           </div>
-          <div class="verify-box"><b>실기 검증:</b> 방화벽 67/67 PASS · 7공유 ACL 불일치 0 · Kuma 7/7 · Pester 86/86 · DR 3종 통과</div>
+          <div class="verify-box"><b>실기 검증 (단일 PC 홈랩 실측):</b> 방화벽 67/67 · ACL 불일치 0 · Kuma 7/7 · Pester 86/86 · DR 3종 통과</div>
         </div>
       </div>
     </article>
@@ -448,7 +451,6 @@
         <div class="card-btns">
           <a class="btn-pdf" href="https://jeonking80.github.io/portfolio/pdfs/wms-lite.pdf">📄 상세 내용 ↗</a>
           <a class="btn-sec" href="https://wms-saa-s-platform.vercel.app/portfolio/demo.html">▶ 시연 영상 ↗</a>
-          <a class="btn-sec" href="https://wms-saa-s-platform.vercel.app/dashboard/v2">공개 데모 ↗</a>
           <a class="btn-sec" href="https://github.com/jeonking80/WMS-SaaS-Platform">GitHub ↗</a>
         </div>
       </div>
@@ -470,7 +472,7 @@
               <span class="pill">Vitest · Playwright</span>
             </div>
           </div>
-          <div class="verify-box"><b>검증 범위:</b> GitHub Actions CI 430+건(단위 375 · 시뮬레이터 55) · 공개 데모 · 잠금 병목 측정</div>
+          <div class="verify-box"><b>검증 범위:</b> GitHub Actions CI 430+건(단위 375 · 시뮬레이터 55) · 로컬 PG17 통합 · 잠금 병목 측정</div>
         </div>
       </div>
     </article>
@@ -486,7 +488,6 @@
         <div class="card-btns">
           <a class="btn-pdf" href="https://jeonking80.github.io/portfolio/pdfs/hmi-mes.pdf">📄 상세 내용 ↗</a>
           <a class="btn-sec" href="https://hmi-mes.vercel.app/portfolio/demo.html">▶ 시연 영상 ↗</a>
-          <a class="btn-sec" href="https://hmi-mes.vercel.app/">공개 데모 ↗</a>
           <a class="btn-sec" href="https://github.com/jeonking80/HMI-MES">GitHub ↗</a>
         </div>
       </div>
@@ -508,7 +509,7 @@
               <span class="pill">Vercel · Neon</span>
             </div>
           </div>
-          <div class="verify-box"><b>검증 범위:</b> CI 시험 2,998건(Python 2,897 · 웹 101) · 30분 단절 208.3초 복구(로컬 실측) · 공개 데모</div>
+          <div class="verify-box"><b>검증 범위:</b> CI 시험 2,998건(Python 2,897 · 웹 101) · 30분 단절 208.3초 복구(로컬 실측) · 시연 영상</div>
         </div>
       </div>
     </article>
@@ -545,7 +546,7 @@
               <span class="pill">Docker Compose</span><span class="pill">별도 Mock ERP</span>
             </div>
           </div>
-          <div class="verify-box"><b>검증 범위:</b> 테스트 215건(Backend 186 · Mock ERP 29) · RAG Dev/Held-Out 통과 · PII 유출 0 · 9단계 시연</div>
+          <div class="verify-box"><b>검증 범위:</b> 테스트 215건(Backend 186 · Mock ERP 29) · RAG Dev/Held-Out · 검증 샘플 6건 정형 개인정보 노출 미검출</div>
         </div>
       </div>
     </article>
@@ -564,7 +565,7 @@
   </div>
 
   <div class="honest-note">
-    <b>검증 환경 구분 안내:</b> 모든 프로젝트는 1인 기획·설계 및 AI 코딩 도구 협업으로 구축했으며, 각기 독립된 환경(PC 단일 Hyper-V 가상 실습망 · 실제 SQL Server 컨테이너 · 공개 SaaS/시뮬레이터 · 암호화 OPC UA 시뮬레이터 · 가상 데이터 및 별도 Mock ERP)에서 검증했습니다.
+    <b>검증 환경 구분 안내:</b> 모든 프로젝트는 각기 독립된 환경(단일 PC Hyper-V 홈랩 · 실제 SQL Server 컨테이너 · PostgreSQL 17·시뮬레이터 · 암호화 OPC UA 시뮬레이터 · 가상 데이터 및 별도 Mock ERP)에서 검증했습니다.
   </div>
 
   <div class="foot">
