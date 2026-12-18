@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QC Trace — 제조 LOT 검사·승인·출하 이력 관리 시스템 (2쪽 요약)</title>
+<style>
+  @page { size: A4; margin: 0; }
+  :root {
+    --ink: #0f172a;
+    --ink-2: #334155;
+    --muted: #64748b;
+    --line: #d8dee8;
+    --soft: #f4f7fb;
+    --brand: #0369a1;
+    --brand-dark: #075985;
+    --brand-bg: #e0f2fe;
+    --ok: #047857;
+    --ok-bg: #e7f6ef;
+    --warn: #b45309;
+    --warn-bg: #fef3c7;
+    --danger: #b91c1c;
+    --danger-bg: #fee2e2;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    margin: 0; background: #e9edf2; color: var(--ink);
+    font-family: "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+    font-size: 8.6pt; line-height: 1.48; word-break: keep-all;
+  }
+  .page {
+    width: 210mm; height: 297mm; padding: 11mm 12.5mm 9mm; margin: 0 auto;
+    background: #fff; overflow: hidden; position: relative;
+    display: flex; flex-direction: column; gap: 2.9mm;
+  }
+  .page.first { page-break-after: always; break-after: page; }
+  @media screen { .page { margin: 14px auto; box-shadow: 0 4px 24px rgba(15, 23, 42, 0.12); } }
+  @media print { body { background: #fff; } .page { margin: 0; box-shadow: none; } }
+
+  h1 { margin: 0; font-size: 16.5pt; line-height: 1.24; letter-spacing: -0.02em; }
+  h2 { margin: 0 0 1.4mm; font-size: 10.2pt; padding-left: 2.3mm; border-left: 3px solid var(--brand); line-height: 1.28; }
+  p { margin: 0 0 1.1mm; }
+  ul { margin: 0; padding-left: 4.2mm; }
+  li { margin-bottom: 0.6mm; }
+  a { color: var(--brand); text-decoration: none; font-weight: 600; }
+  a:hover { text-decoration: underline; }
+  code {
+    font-family: "Consolas", "Noto Sans Mono CJK KR", monospace;
+    font-size: 7.4pt; background: var(--soft); border: 1px solid var(--line);
+    border-radius: 3px; padding: 0 0.7mm; color: var(--ink);
+  }
+  .muted { color: var(--muted); }
+  .small { font-size: 7.4pt; }
+  .nowrap { white-space: nowrap; }
+
+  .head { border-bottom: 2.4px solid var(--brand); padding-bottom: 2.3mm; }
+  .eyebrow-row { display: flex; justify-content: space-between; align-items: center; gap: 3mm; margin-bottom: 0.6mm; }
+  .eyebrow { font-size: 7.6pt; font-weight: 700; color: var(--brand); letter-spacing: 0.05em; }
+  .btn-row { display: flex; gap: 1.6mm; align-items: center; }
+  .demo-btn {
+    display: inline-flex; align-items: center; gap: 0.8mm;
+    padding: 0.6mm 2.5mm; border-radius: 99px;
+    background: var(--brand); color: #fff !important; font-size: 7.2pt; font-weight: 700;
+    text-decoration: none; white-space: nowrap;
+  }
+  .sub-btn {
+    display: inline-flex; align-items: center; gap: 0.8mm;
+    padding: 0.55mm 2.2mm; border-radius: 99px;
+    background: var(--soft); border: 1px solid var(--line);
+    color: var(--ink) !important; font-size: 7.1pt; font-weight: 700;
+    text-decoration: none; white-space: nowrap;
+  }
+  .sub { font-size: 9.2pt; color: var(--ink-2); margin-top: 0.8mm; }
+  .tags { display: flex; flex-wrap: wrap; gap: 1.1mm; margin-top: 1.5mm; }
+  .tag { font-size: 7.1pt; padding: 0.2mm 1.8mm; border-radius: 99px; background: var(--brand-bg); color: var(--brand-dark); font-weight: 700; }
+
+  .summary { display: grid; grid-template-columns: 1.08fr 1fr; gap: 3.2mm; }
+  .box { border: 1px solid var(--line); border-radius: 5px; padding: 2mm 2.6mm; background: #fff; }
+  .box h3 { margin: 0 0 1mm; font-size: 8.6pt; color: var(--ink); }
+  .box p, .box li { font-size: 7.75pt; line-height: 1.44; }
+
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2mm; }
+  .kpi { border: 1px solid var(--line); border-radius: 5px; background: var(--soft); padding: 1.7mm 2.2mm; }
+  .kpi .l { font-size: 7.3pt; color: var(--ink-2); font-weight: 700; }
+  .kpi .v { font-size: 13pt; font-weight: 800; color: var(--brand); line-height: 1.18; margin: 0.3mm 0; font-variant-numeric: tabular-nums; }
+  .kpi .d { font-size: 6.9pt; color: var(--muted); }
+  .kpi.ok .v { color: var(--ok); }
+
+  .flow-strip {
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.8mm;
+  }
+  .step-card {
+    border: 1px solid var(--line); border-radius: 5px; padding: 1.6mm 2mm; background: var(--soft);
+  }
+  .step-card .n { font-size: 7pt; font-weight: 800; color: var(--brand); margin-bottom: 0.3mm; }
+  .step-card .t { font-size: 7.8pt; font-weight: 700; color: var(--ink); margin-bottom: 0.4mm; }
+  .step-card .d { font-size: 7pt; color: var(--ink-2); line-height: 1.38; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 7.5pt; }
+  th, td { border: 1px solid var(--line); padding: 0.95mm 1.5mm; text-align: left; vertical-align: top; }
+  th { background: #eaf3fa; font-weight: 700; color: var(--ink); }
+  td.c, th.c { text-align: center; }
+  .pill { display: inline-block; padding: 0.1mm 1.5mm; border-radius: 99px; font-size: 6.8pt; font-weight: 700; background: var(--ok-bg); color: var(--ok); }
+  .pill-warn { background: var(--warn-bg); color: var(--warn); }
+
+  svg text { font-family: "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic", sans-serif; }
+
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.4mm; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 2.6mm; }
+  figure { margin: 0; }
+  figure img {
+    width: 100%; height: 42mm; object-fit: contain; object-position: center;
+    background: #f8fafc; padding: 0.6mm; border: 1px solid var(--line); border-radius: 4px; display: block;
+  }
+  figcaption { font-size: 7pt; color: var(--ink-2); margin-top: 0.8mm; text-align: center; line-height: 1.35; }
+
+  .p2-head {
+    display: flex; justify-content: space-between; align-items: center;
+    border-bottom: 1.5px solid var(--line); padding-bottom: 1.4mm;
+  }
+  .p2-title { font-size: 9pt; font-weight: 700; color: var(--ink); }
+
+  .notice {
+    border: 1px solid #cbd5e1; border-left: 3px solid var(--muted); border-radius: 4px;
+    background: #f8fafc; padding: 1.6mm 2.4mm; font-size: 7.45pt; color: var(--ink-2); line-height: 1.42;
+  }
+  .foot {
+    margin-top: auto; border-top: 1px solid var(--line); padding-top: 1.4mm;
+    display: flex; justify-content: space-between; font-size: 7pt; color: var(--muted);
+  }
+</style>
+</head>
+<body>
+
+<!-- ======================== PAGE 1 ======================== -->
+<section class="page first">
+  <header class="head">
+    <div class="eyebrow-row">
+      <div class="eyebrow">MANUFACTURING QC PORTFOLIO · QC TRACE · 1인 설계·구축·검증 (2026.10.31~11.01)</div>
+      <div class="btn-row">
+        <a class="demo-btn" href="https://jeonking80.github.io/QC-Trace-Demo/">▶ 1분 38초 시연 영상 바로 재생 ↗</a>
+        <a class="sub-btn" href="https://github.com/jeonking80/QC-Trace-Demo">GitHub ↗</a>
+      </div>
+    </div>
+    <h1>QC Trace — 제조 LOT 검사·승인·출하 이력 관리 시스템</h1>
+    <div class="sub">검사 결과를 기록하고 합격·승인된 수량만 출하되도록 업무 규칙(R1~R11)을 SQL Server 저장 프로시저에서 강제하는 사내 품질 시스템</div>
+    <div class="tags">
+      <span class="tag">.NET 8 LTS (C#)</span>
+      <span class="tag">ASP.NET Core Razor · Minimal API</span>
+      <span class="tag">EF Core (조회)</span>
+      <span class="tag">SQL Server 2022</span>
+      <span class="tag">T-SQL 저장 프로시저 11개</span>
+      <span class="tag">ASP.NET Identity (5역할)</span>
+      <span class="tag">ClosedXML</span>
+      <span class="tag">xUnit · Testcontainers · Playwright</span>
+      <span class="tag">Docker Compose</span>
+    </div>
+  </header>
+
+  <div class="kpis">
+    <div class="kpi"><div class="l">DB 테이블 · 저장 프로시저</div><div class="v">13 / 11</div><div class="d">업무 화면 15종 · 대사 뷰 2개 · 트리거</div></div>
+    <div class="kpi"><div class="l">DB 강제 업무 규칙</div><div class="v">R1 ~ R11</div><div class="d">5개 역할 · R5 본인승인 · R7 과출하 차단</div></div>
+    <div class="kpi"><div class="l">자동화 검증 테스트</div><div class="v">244건</div><div class="d">규칙 81 · 실제 SQL 통합 156 · E2E 7</div></div>
+    <div class="kpi ok"><div class="l">앱 밖 독립 대조 불일치</div><div class="v">0건</div><div class="d">tools/Reconcile LOT 33건 원본 대조</div></div>
+  </div>
+
+  <div class="summary">
+    <div class="box">
+      <h3>핵심 요약 (왜 이렇게 설계했는가)</h3>
+      <ul>
+        <li><b>출하 수량 원천 통제:</b> 화면 검증을 우회해 API를 직접 호출해도 미검사·불합격·미승인 수량은 출하할 수 없도록 모든 수량 변경을 SQL Server <b>저장 프로시저 11개</b> 단일 경로로만 허용했습니다.</li>
+        <li><b>직무 분리(R5)와 95→100 차단(R7):</b> 검사자가 본인이 판정한 LOT을 스스로 승인할 수 없으며(R5), 예컨대 95개만 합격·승인된 LOT에서 100개 출하를 시도하면 DB가 즉시 거절(R7)합니다.</li>
+        <li><b>불변 원장과 이중 대사:</b> 모든 수량 변동은 <code>Ledger</code> 테이블에 작업자·시각·근거 행과 함께 추가 전용으로 남고(트리거로 <code>UPDATE/DELETE</code> 거부), 앱 밖 콘솔 <code>tools/Reconcile</code>이 원본 행 합을 재검산합니다.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>5개 역할별 권한 및 주요 규칙 (R1~R11)</h3>
+      <table>
+        <colgroup><col style="width:27%"><col style="width:73%"></colgroup>
+        <thead><tr><th>역할 / 규칙</th><th>통제 내용 (웹 + 저장 프로시저 이중 검증)</th></tr></thead>
+        <tbody>
+          <tr><td class="nowrap"><b>생산 · 검사</b></td><td>LOT 등록·검사 의뢰 / 합격·불합격·보류 판정, R11 규격 상·하한 검사</td></tr>
+          <tr><td class="nowrap"><b>승인 · 출하</b></td><td>R5 검사자 본인 승인 차단 / R7 승인 잔량 이내 출하만 허용</td></tr>
+          <tr><td class="nowrap"><b>관리자 · 자동</b></td><td>불합격 폐기·역할 변경(<code>RoleChanges</code>) · 08:00 일일 엑셀 보고서</td></tr>
+          <tr><td class="nowrap"><b>멱등 · 사유</b></td><td>R6 <code>Idempotency-Key</code>+SHA-256 검증(50409) · R4 정정/반려 사유 필수</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div>
+    <h2>시스템 아키텍처 — 2-컨테이너 및 저장 프로시저 단일 쓰기 경계</h2>
+    <svg viewBox="0 0 720 198" width="100%" role="img" aria-label="QC Trace 시스템 아키텍처">
+      <!-- App Container -->
+      <rect x="8" y="6" width="278" height="156" rx="7" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.3"/>
+      <text x="20" y="23" font-size="9.8" font-weight="700" fill="#075985">app 컨테이너 · ASP.NET Core 8 (.NET 8 LTS)</text>
+
+      <rect x="18" y="32" width="258" height="38" rx="5" fill="#fff" stroke="#7dd3fc"/>
+      <text x="28" y="47" font-size="8.6" font-weight="700" fill="#0f172a">Razor Pages (15화면) + 순수 JS 대시보드</text>
+      <text x="28" y="61" font-size="7.6" fill="#475569">역할별 첫 화면 · fetch(/api/dashboard) 60초 자동 갱신</text>
+
+      <rect x="18" y="76" width="258" height="38" rx="5" fill="#fff" stroke="#7dd3fc"/>
+      <text x="28" y="91" font-size="8.6" font-weight="700" fill="#0f172a">Minimal API (/api/*) + ASP.NET Core Identity</text>
+      <text x="28" y="105" font-size="7.6" fill="#475569">Idempotency-Key 헤더 · 5개 역할 정책 · 쿠키 세션(dp-keys)</text>
+
+      <rect x="18" y="120" width="258" height="34" rx="5" fill="#fff" stroke="#7dd3fc"/>
+      <text x="28" y="134" font-size="8.5" font-weight="700" fill="#0f172a">EF Core (SELECT) · Hosted Service (QcAutomation)</text>
+      <text x="28" y="147" font-size="7.5" fill="#475569">매 1분 지연 LOT 탐지(DelayAlerts) · 08:00 ClosedXML .xlsx</text>
+
+      <!-- DB Auth Boundary Arrow -->
+      <line x1="286" y1="68" x2="380" y2="68" stroke="#0369a1" stroke-width="2"/>
+      <polygon points="380,64 388,68 380,72" fill="#0369a1"/>
+      <rect x="291" y="41" width="90" height="47" rx="4" fill="#fef3c7" stroke="#d97706"/>
+      <text x="336" y="54" text-anchor="middle" font-size="7.7" font-weight="700" fill="#92400e">최소 권한 계정</text>
+      <text x="336" y="65" text-anchor="middle" font-size="7.6" font-weight="700" fill="#0f172a">qctrace_app</text>
+      <text x="336" y="76" text-anchor="middle" font-size="6.9" fill="#b91c1c">Table DENY (229)</text>
+      <text x="336" y="84" text-anchor="middle" font-size="6.9" fill="#047857">EXEC SP만 허용</text>
+
+      <!-- DB Container -->
+      <rect x="388" y="6" width="324" height="156" rx="7" fill="#f8fafc" stroke="#334155" stroke-width="1.3"/>
+      <text x="400" y="23" font-size="9.8" font-weight="700" fill="#0f172a">db 컨테이너 · SQL Server 2022 (R1~R11 강제)</text>
+
+      <rect x="398" y="32" width="304" height="42" rx="5" fill="#e0f2fe" stroke="#0284c7"/>
+      <text x="408" y="47" font-size="8.6" font-weight="700" fill="#075985">T-SQL 저장 프로시저 11개 (단일 쓰기 진입점)</text>
+      <text x="408" y="60" font-size="7.5" fill="#334155">SHA-256 해시 멱등(HOLDLOCK) · LOT 행 잠금(UPDLOCK, ROWLOCK)</text>
+      <text x="408" y="69" font-size="7.3" fill="#475569">SET XACT_ABORT ON · 실패 시 THROW 50403/50409/52004 전체 롤백</text>
+
+      <rect x="398" y="80" width="150" height="42" rx="5" fill="#fff" stroke="#cbd5e1"/>
+      <text x="406" y="95" font-size="8.3" font-weight="700" fill="#0f172a">업무 테이블 13개</text>
+      <text x="406" y="108" font-size="7.3" fill="#475569">Lots · LotQuantities</text>
+      <text x="406" y="117" font-size="7.3" fill="#475569">Inspections · QcRequests</text>
+
+      <rect x="554" y="80" width="148" height="42" rx="5" fill="#ecfdf5" stroke="#10b981"/>
+      <text x="562" y="95" font-size="8.3" font-weight="700" fill="#065f46">불변 Ledger + 트리거</text>
+      <text x="562" y="108" font-size="7.3" fill="#334155">UPDATE · DELETE 원천 차단</text>
+      <text x="562" y="117" font-size="7.3" fill="#047857">추가 전용 이력 + 근거 행 ID</text>
+
+      <rect x="398" y="128" width="304" height="26" rx="5" fill="#fff" stroke="#cbd5e1"/>
+      <text x="408" y="144" font-size="7.5" fill="#0f172a"><tspan font-weight="700">대사 뷰 2개:</tspan> vw_LotReconciliation (현재 수량 = 원장 합) · vw_DailyQcSummary</text>
+
+      <!-- Bottom Strip: Reconcile & Volumes -->
+      <rect x="8" y="168" width="448" height="26" rx="5" fill="#eff6ff" stroke="#93c5fd"/>
+      <text x="17" y="184" font-size="7.35" fill="#1e3a8a"><tspan font-weight="700">독립 대조 tools/Reconcile:</tspan> 앱·EF·뷰 미사용 · ALLOW_SNAPSHOT_ISOLATION 원본 재계산</text>
+      <line x1="456" y1="181" x2="545" y2="181" stroke="#3b82f6" stroke-width="1.3" stroke-dasharray="3 2"/>
+      <line x1="545" y1="162" x2="545" y2="181" stroke="#3b82f6" stroke-width="1.3" stroke-dasharray="3 2"/>
+
+      <rect x="466" y="168" width="246" height="26" rx="5" fill="#f1f5f9" stroke="#cbd5e1"/>
+      <text x="475" y="184" font-size="7.35" fill="#334155"><tspan font-weight="700">Docker Volumes:</tspan> mssql-data · reports (.xlsx) · dp-keys</text>
+    </svg>
+  </div>
+
+  <div>
+    <h2>현장 업무 흐름 — LOT 등록부터 출하·원장 추적까지</h2>
+    <div class="flow-strip">
+      <div class="step-card">
+        <div class="n">STEP 01 · 생산</div>
+        <div class="t">LOT 등록·검사 의뢰</div>
+        <div class="d">생산 수량(예: 100개) 등록 시 미검사 수량과 초기 원장 기록 생성</div>
+      </div>
+      <div class="step-card">
+        <div class="n">STEP 02 · 검사</div>
+        <div class="t">부분·전량 검사 판정</div>
+        <div class="d">합격 95 · 불량 5 기록. R11 규격 이탈 시 합격 판정 자동 거절</div>
+      </div>
+      <div class="step-card">
+        <div class="n">STEP 03 · 승인</div>
+        <div class="t">독립 승인권자 확정</div>
+        <div class="d">R5 규칙으로 검사자 본인 승인 차단. 다른 승인권자만 승인 가능</div>
+      </div>
+      <div class="step-card">
+        <div class="n">STEP 04 · 출하</div>
+        <div class="t">승인 수량 한도 출하</div>
+        <div class="d">R7 규칙으로 95개 승인 LOT에 100개 출하 시도 시 SP가 즉시 거절</div>
+      </div>
+      <div class="step-card">
+        <div class="n">STEP 05 · 감사</div>
+        <div class="t">불변 원장 · 재고 대사</div>
+        <div class="d">모든 전이가 원장 줄로 누적되며 DB 뷰·외부 콘솔이 불일치 0 검증</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span>전우석 · QC Trace (제조 LOT 검사·승인·출하 이력 관리 시스템) · 가상 데이터 기반 Docker Compose 구성</span>
+    <span>1 / 2</span>
+  </div>
+</section>
+
+<!-- ======================== PAGE 2 ======================== -->
+<section class="page">
+  <div class="p2-head">
+    <div class="p2-title">QC Trace — 핵심 화면 실증 · 보안/동시성 통제 · 검증 결과 (계속)</div>
+    <div class="btn-row">
+      <a class="demo-btn" href="https://jeonking80.github.io/QC-Trace-Demo/">▶ 시연 영상 바로 재생 ↗</a>
+      <a class="sub-btn" href="https://github.com/jeonking80/QC-Trace-Demo">GitHub ↗</a>
+    </div>
+  </div>
+
+  <div>
+    <h2>핵심 실증 화면 (3종)</h2>
+    <div class="grid3">
+      <figure>
+        <img src="assets/qc-trace/02-dashboard.png" alt="QC Trace 운영 대시보드">
+        <figcaption><b>① 운영 대시보드:</b> 검사 대기·지연 LOT(48시간 초과)·조치 목록·최근 7일 집계 카드</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/qc-trace/06-approval-self-blocked.png" alt="본인 검사 LOT 승인 차단">
+        <figcaption><b>② 직무 분리 (R5):</b> 본인이 검사한 LOT의 승인 버튼 비활성화 및 서버·SP 차단</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/qc-trace/07-shipment-over-approved.png" alt="승인 잔량 초과 출하 차단">
+        <figcaption><b>③ 과출하 차단 (R7):</b> 승인 잔량(95개) 초과 출하 시도 시 오류 알림과 함께 거절</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div>
+    <h2>3겹 보안 · 동시성 · 정합성 설계</h2>
+    <div class="grid3">
+      <div class="box">
+        <h3>1. 3겹 보안 경계</h3>
+        <ul>
+          <li><b>웹 계층:</b> ASP.NET Core Identity 역할 5개 정책, 역할 없는 계정 접근 <code>HTTP 403</code>.</li>
+          <li><b>저장 프로시저:</b> 역할·R5 본인 승인·R4 사유·폐기 권한 재확인.</li>
+          <li><b>DB 최소 권한:</b> <code>qctrace_app</code> 계정 테이블 직접 쓰기 <code>DENY</code>(오류 229), 관리자 <code>sa</code>는 기동 시드 전용.</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>2. LOT 잠금 &amp; SHA-256 멱등</h3>
+        <ul>
+          <li><b>행 단위 직렬화:</b> <code>Lots WITH (UPDLOCK, ROWLOCK)</code>로 동일 LOT만 대기, 타 LOT은 병렬 처리.</li>
+          <li><b>요청 멱등성:</b> <code>QcRequests (UPDLOCK, HOLDLOCK)</code>에서 키 조회 + 본문 <code>SHA-256</code> 비교.</li>
+          <li><b>충돌 차단:</b> 같은 키에 다른 본문이면 <code>THROW 50409</code>(HTTP 409) 거절.</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>3. 불변 원장 &amp; 자동화 배치</h3>
+        <ul>
+          <li><b>수정 불가 원장:</b> <code>Ledger</code> 테이블 트리거가 <code>UPDATE·DELETE</code>를 원천 거부, 정정은 새 행으로만 추가.</li>
+          <li><b>앱 내 스케줄러:</b> <code>QcAutomation</code>이 매 1분 지연 LOT 탐지 및 08:00 일일 <code>.xlsx</code> 보고서 생성.</li>
+          <li><b>이중 대사:</b> DB 뷰 + 앱 밖 <code>tools/Reconcile</code>로 원본 행 대조.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <h2>실제 SQL Server 기반 테스트 및 검증 결과 (2026-11-01)</h2>
+    <table>
+      <colgroup><col style="width:24%"><col style="width:48%"><col style="width:16%"><col style="width:12%"></colgroup>
+      <thead><tr><th>검증 계층</th><th>검증 내용 (도구 / 대상)</th><th class="c">측정 결과</th><th class="c">상태</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><b>규칙 단위 테스트</b></td>
+          <td>구현 코드를 보지 않는 별도 세션이 작성한 업무 규칙 R1~R10 테스트</td>
+          <td class="c nowrap"><b>81 / 81</b></td>
+          <td class="c"><span class="pill">PASS</span></td>
+        </tr>
+        <tr>
+          <td><b>실제 SQL 통합 테스트</b></td>
+          <td><code>xUnit + Testcontainers</code>로 실제 SQL Server 기동: SP·트리거·직접 수정 6종 거부·API·R11 검증</td>
+          <td class="c nowrap"><b>156 / 156</b></td>
+          <td class="c"><span class="pill">PASS</span></td>
+        </tr>
+        <tr>
+          <td><b>동시성 · 멱등 20건 시험</b></td>
+          <td>동시 승인 각 10개(출하가능 100) / 동시 출하 각 10개(승인 50) / 동일 요청 키 20회 동시 전송</td>
+          <td class="c nowrap"><b>10/10 · 5/15 · 1/19</b></td>
+          <td class="c"><span class="pill">PASS</span></td>
+        </tr>
+        <tr>
+          <td><b>브라우저 E2E · 독립 대조</b></td>
+          <td>Playwright 시나리오 5 + 화면 확인 2 · <code>tools/Reconcile</code> 읽기 전용 33건 대조</td>
+          <td class="c nowrap"><b>7/7 · 불일치 0</b></td>
+          <td class="c"><span class="pill">PASS</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="grid2">
+    <div class="box">
+      <h3>직접 발견하고 수정한 결함 사례 (AI 협업 검증)</h3>
+      <ul>
+        <li><b>규격 이탈 합격 허용 결함:</b> 검증 세션 점검 중 상·하한 범위 밖 측정값의 합격 처리 누락을 발견해 <b>R11 규격 검사</b>와 통합 테스트 12건을 추가했습니다.</li>
+        <li><b>전량 재검사 상태 전이 오류:</b> Playwright E2E 중 재검사 대상 LOT이 목록에서 누락되는 SP 상태 전이 버그와 불합격 잔존 시 출하 완료 표기 오류를 수정했습니다.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>자료 · 실행 링크</h3>
+      <ul>
+        <li><b>시연 영상 (1분 38초):</b> <a href="https://jeonking80.github.io/QC-Trace-Demo/">https://jeonking80.github.io/QC-Trace-Demo/</a></li>
+        <li><b>GitHub 저장소:</b> <a href="https://github.com/jeonking80/QC-Trace-Demo">https://github.com/jeonking80/QC-Trace-Demo</a></li>
+        <li><b>문서 아카이브:</b> <a href="https://github.com/jeonking80/portfolio/tree/main/QC-Trace/docs">PLAN · 규칙추적표 · SP해설 · AI개발기록 ↗</a></li>
+        <li><b>원클릭 로컬 실행:</b> <code>docker compose up</code> 후 <code>http://localhost:8080</code> 접속</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="notice">
+    <b>범위 및 한계 명시:</b> 본 프로젝트는 가상 데이터 기반 로컬 Docker Compose 데모(초기 구축 2일)이며, 부하·성능 벤치마크 측정은 수행하지 않았습니다. 실제 계측 장비·바코드·외부 ERP/MES 시스템 연동은 구현 범위에서 제외했으며, DB 최고 관리자(<code>sa</code>) 권한으로 수량과 원장 행을 동시에 조작하는 경우까지 차단하지는 않습니다.
+  </div>
+
+  <div class="foot">
+    <span>전우석 · QC Trace 포트폴리오 요약 (2쪽)</span>
+    <span>2 / 2</span>
+  </div>
+</section>
+
+</body>
+</html>
