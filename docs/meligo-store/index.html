@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>멜리고 에셋 스토어 포트폴리오</title>
+<meta name="claude:search" content="버추얼 유튜버용 모션캡처 프로그램 Meligo와 에셋 스토어를 소개하는 한국어 개발 포트폴리오 페이지. 스토어, 통합 로그인, 배포 시스템 연동, 레거시 이관 툴, 운영 인프라를 표와 카드로 정리했다. 파란 그라데이션 머리말과 색상별 프로젝트 카드로 된 이력서형 포트폴리오.">
+<style>
+  :root {
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --ink: #0f172a;
+    --ink-2: #334155;
+    --muted: #64748b;
+    --line: #dbe3ee;
+    --soft: #f8fafc;
+    --brand: #0b5cad;
+
+    --c1: #0b5cad; --c1-bg: #eaf2fb; --c1-bd: #bfd6f2;
+    --c2: #0369a1; --c2-bg: #e0f2fe; --c2-bd: #bae6fd;
+    --c3: #4338ca; --c3-bg: #eef2ff; --c3-bd: #c7d2fe;
+    --c4: #0f766e; --c4-bg: #e6f6f4; --c4-bd: #b4e4de;
+    --c5: #b45309; --c5-bg: #fef3c7; --c5-bd: #fde68a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+    line-height: 1.56; word-break: keep-all; font-size: 15px;
+  }
+  code {
+    font-family: "Consolas", "Noto Sans Mono CJK KR", monospace;
+    font-size: 13px; background: var(--soft); border: 1px solid var(--line);
+    border-radius: 4px; padding: 1px 5px;
+  }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 28px 20px 56px; }
+
+  .hero {
+    background: linear-gradient(135deg, #0f172a 0%, #0b5cad 100%);
+    color: #fff; border-radius: 14px; padding: 30px 32px; margin-bottom: 26px;
+    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.14);
+  }
+  .hero .eyebrow { font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: #bfdbfe; margin-bottom: 7px; }
+  .hero h1 { margin: 0 0 9px; font-size: 26px; line-height: 1.28; }
+  .hero p { margin: 0 0 10px; color: #e2e8f0; font-size: 15.5px; }
+  .hero-role {
+    margin: 0 0 18px; padding: 9px 14px; border-radius: 8px;
+    background: rgba(255, 255, 255, 0.11); border: 1px solid rgba(255, 255, 255, 0.22);
+    color: #f8fafc; font-size: 14px; line-height: 1.5;
+  }
+  .hero-role b { color: #bfdbfe; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .btn-main {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 10px 19px; border-radius: 99px; background: #fff; color: var(--brand);
+    font-weight: 800; font-size: 14.5px; text-decoration: none;
+  }
+  .btn-main:hover { background: #eff6ff; }
+  .btn-ghost {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 9px 17px; border-radius: 99px; background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.32); color: #fff;
+    font-weight: 700; font-size: 14.5px; text-decoration: none;
+  }
+  .btn-ghost:hover { background: rgba(255,255,255,0.22); }
+
+  .sec-title { font-size: 18.5px; font-weight: 800; margin: 26px 0 12px; padding-left: 11px; border-left: 4px solid var(--brand); }
+  .panel {
+    background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04); margin-bottom: 22px; overflow: hidden;
+  }
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 14.5px; min-width: 780px; }
+  th, td { padding: 12px 14px; border-bottom: 1px solid var(--line); text-align: left; }
+  th { background: #f8fafc; font-weight: 800; font-size: 13.8px; color: var(--ink-2); }
+  tr:last-child td { border-bottom: none; }
+  td.nowrap, th.nowrap { white-space: nowrap; }
+  td.c, th.c { text-align: center; }
+  .badge-link {
+    display: inline-block; padding: 5px 13px; border-radius: 99px;
+    color: #fff; font-weight: 700; font-size: 13px; text-decoration: none; white-space: nowrap;
+  }
+
+  /* Responsive HTML/CSS Architecture Diagram */
+  .arch-wrap { padding: 20px 22px 16px; display: flex; flex-direction: column; }
+  .arch-top { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  @media (max-width: 900px) { .arch-top { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .arch-top { grid-template-columns: 1fr; } }
+  .arch-node {
+    border-radius: 9px; padding: 14px 12px; border: 1.5px solid var(--line);
+    text-align: center; display: flex; flex-direction: column; gap: 4px;
+  }
+  .arch-node.c2 { background: #e0f2fe; border-color: #0369a1; }
+  .arch-node.c3 { background: #eef2ff; border-color: #4338ca; }
+  .arch-node.c4 { background: #e6f6f4; border-color: #0f766e; }
+  .arch-node.c5 { background: #fef3c7; border-color: #b45309; }
+  .arch-node .at { font-size: 15px; font-weight: 800; line-height: 1.3; }
+  .arch-node.c2 .at { color: #075985; }
+  .arch-node.c3 .at { color: #3730a3; }
+  .arch-node.c4 .at { color: #0c5e57; }
+  .arch-node.c5 .at { color: #92400e; }
+  .arch-node .as { font-size: 13.5px; color: var(--ink-2); line-height: 1.35; }
+  .arch-node .ab { font-size: 13px; font-weight: 700; line-height: 1.3; }
+  .arch-node.c2 .ab { color: #0369a1; }
+  .arch-node.c3 .ab { color: #4338ca; }
+  .arch-node.c4 .ab { color: #0f766e; }
+  .arch-node.c5 .ab { color: #b45309; }
+
+  .arch-conn { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; height: 14px; }
+  @media (max-width: 900px) { .arch-conn { display: none; } }
+  .arch-conn span { display: block; width: 0; height: 100%; margin: 0 auto; border-left: 2px dashed #94a3b8; }
+
+  .arch-base {
+    border-radius: 9px; background: #eaf2fb; border: 1.8px solid #0b5cad;
+    padding: 13px 16px; text-align: center;
+  }
+  @media (max-width: 900px) { .arch-base { margin-top: 12px; } }
+  .arch-base .bt { font-size: 15.5px; font-weight: 800; color: #0b5cad; }
+  .arch-base .bs { font-size: 14px; color: var(--ink-2); margin-top: 3px; }
+  .arch-note { font-size: 13px; color: var(--muted); text-align: center; margin-top: 10px; }
+
+  .cards { display: flex; flex-direction: column; gap: 22px; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--brand);
+    border-radius: 10px; padding: 22px 24px; display: flex; flex-direction: column; gap: 13px;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+  }
+  .card.c1 { border-top-color: var(--c1); }
+  html{scroll-behavior:smooth}
+  .card.c2 { border-top-color: var(--c2); }
+  .card.c3 { border-top-color: var(--c3); }
+  .card.c4 { border-top-color: var(--c4); }
+  .card.c5 { border-top-color: var(--c5); }
+
+  .card-head {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start;
+    gap: 14px; padding-bottom: 12px; border-bottom: 1px solid #eef2f7;
+  }
+  .card-head > div:first-child { flex: 1 1 440px; min-width: 0; }
+  .kicker { font-size: 12.5px; font-weight: 800; letter-spacing: 0.03em; margin-bottom: 3px; }
+  .c1 .kicker, .c1 .flow-lbl, .c1 .pt-lbl { color: var(--c1); }
+  .c2 .kicker, .c2 .flow-lbl, .c2 .pt-lbl { color: var(--c2); }
+  .c3 .kicker, .c3 .flow-lbl, .c3 .pt-lbl { color: var(--c3); }
+  .c4 .kicker, .c4 .flow-lbl, .c4 .pt-lbl { color: var(--c4); }
+  .c5 .kicker, .c5 .flow-lbl, .c5 .pt-lbl { color: var(--c5); }
+
+  .card h3 { margin: 0 0 4px; font-size: 18.5px; color: var(--ink); }
+  .role { font-size: 14px; color: var(--ink-2); }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; flex-shrink: 0; }
+  .act-primary {
+    padding: 7px 14px; border-radius: 99px; color: #fff; font-weight: 700;
+    font-size: 13.5px; text-decoration: none; white-space: nowrap;
+  }
+  .act-sec {
+    padding: 7px 13px; border-radius: 99px; background: var(--soft); border: 1px solid var(--line);
+    color: var(--ink); font-weight: 700; font-size: 13px; text-decoration: none; white-space: nowrap;
+  }
+  .act-sec:hover { background: #e2e8f0; }
+
+  .flow-strip {
+    border-radius: 7px; padding: 10px 14px; font-size: 14px;
+    border: 1px solid var(--line); background: var(--soft); color: var(--ink);
+  }
+  .c1 .flow-strip { background: #f3f8fe; border-color: var(--c1-bd); }
+  .c2 .flow-strip { background: #f0f9ff; border-color: var(--c2-bd); }
+  .c3 .flow-strip { background: #f4f5ff; border-color: var(--c3-bd); }
+  .c4 .flow-strip { background: #effaf8; border-color: var(--c4-bd); }
+  .c5 .flow-strip { background: #fffbeb; border-color: var(--c5-bd); }
+  .flow-lbl { font-weight: 800; margin-right: 6px; }
+
+  .card-grid { display: grid; grid-template-columns: 1.45fr 1fr; gap: 20px; }
+  @media (max-width: 820px) { .card-grid { grid-template-columns: 1fr; } }
+
+  .card-left ul { margin: 0 0 11px; padding-left: 19px; font-size: 14.3px; color: var(--ink-2); }
+  .card-left li { margin-bottom: 7px; }
+  .card-left b { color: var(--ink); }
+
+  .pt-box {
+    border-left: 3px solid var(--brand); background: var(--soft);
+    border-radius: 0 6px 6px 0; padding: 9px 13px; font-size: 14px; color: var(--ink);
+  }
+  .c1 .pt-box { border-left-color: var(--c1); }
+  .c2 .pt-box { border-left-color: var(--c2); }
+  .c3 .pt-box { border-left-color: var(--c3); }
+  .c4 .pt-box { border-left-color: var(--c4); }
+  .c5 .pt-box { border-left-color: var(--c5); }
+  .pt-lbl { font-weight: 800; margin-right: 6px; }
+
+  .card-right { display: flex; flex-direction: column; gap: 11px; justify-content: space-between; }
+  .sec-lbl { font-size: 12.5px; font-weight: 800; color: var(--muted); margin-bottom: 6px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 7px; }
+  .tag {
+    font-size: 12.8px; font-weight: 700; border-radius: 5px; padding: 3px 9px;
+    border: 1px solid var(--line); background: var(--soft); color: var(--ink);
+  }
+  .c1 .tag { background: var(--c1-bg); border-color: var(--c1-bd); color: #0a498a; }
+  .c2 .tag { background: var(--c2-bg); border-color: var(--c2-bd); color: #075985; }
+  .c3 .tag { background: var(--c3-bg); border-color: var(--c3-bd); color: #3730a3; }
+  .c4 .tag { background: var(--c4-bg); border-color: var(--c4-bd); color: #0c5e57; }
+  .c5 .tag { background: var(--c5-bg); border-color: var(--c5-bd); color: #92400e; }
+
+  .verify-box {
+    background: var(--soft); border: 1px solid var(--line); border-radius: 7px;
+    padding: 10px 13px; font-size: 13.5px; color: var(--ink-2);
+  }
+  .verify-box b { color: var(--ink); }
+
+  .focus-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-bottom: 18px; }
+  @media (max-width: 820px) { .focus-grid { grid-template-columns: repeat(2, 1fr); } }
+  .fc-box {
+    background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+    padding: 13px 10px; text-align: center;
+  }
+  .fc-box .n { font-size: 14.5px; font-weight: 800; color: var(--ink); margin-bottom: 3px; }
+  .fc-box .d { font-size: 13.5px; font-weight: 700; }
+
+  .note {
+    background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--muted);
+    border-radius: 8px; padding: 14px 16px; font-size: 13.5px; color: var(--ink-2);
+  }
+  @media print { .hero-actions { display: none; } .card, .arch-wrap, .focus-grid, tr { break-inside: avoid; } .wrap { padding-top: 0; } .sec-title { break-after: avoid; } #cards { break-before: page; } body { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+  footer { margin-top: 24px; text-align: center; font-size: 13px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="hero">
+    <div class="eyebrow">PORTFOLIO · 전우석 (jeonking@gmail.com) · 1인 기획·설계·검증</div>
+    <h1>멜리고 에셋 스토어 구축 — 결제 · 통합 로그인 · 앱 사용 권리 연동</h1>
+    <p>회사에서 서비스 중인 모션캡처 프로그램 멜리고의 웹 스토어입니다. 버추얼 유튜버가 방송에 쓸 에셋을 결제하면 그 사용 권리가 멜리고 앱으로 전달됩니다. 이를 위해 스토어, 통합 로그인, 에셋 배포 시스템 연동, 옛 쇼핑몰 데이터 이관을 서비스별로 나눠 설계하고, 결제·권리·개인정보 사고를 서버와 DB 구조로 막도록 검증했습니다.</p>
+    <div class="hero-role"><b>작업 방식:</b> 업무 규칙·서비스 간 계약(OpenAPI)·검증 기준을 직접 정의하고, AI 에이전트(Claude Code·Codex·Gemini)로 구현한 뒤 로컬 PostgreSQL 통합 시험과 staging 배포로 정상 흐름과 실패 시나리오를 확인했습니다.</div>
+    <div class="hero-actions">
+      <a class="btn-main" href="./pdfs/meligo-asset-store-portfolio.pdf" download="전우석_멜리고_에셋스토어_포트폴리오.pdf">⬇ 포트폴리오 PDF 저장</a>
+      <a class="btn-ghost" href="#cards">▼ 프로젝트 상세 보기</a>
+    </div>
+  </section>
+
+  <h2 class="sec-title">프로젝트 한눈에 보기</h2>
+  <div class="panel table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>구성</th>
+          <th>대상 사용자</th>
+          <th>무엇을 하는 시스템인가</th>
+          <th>핵심 초점</th>
+          <th class="c">상세 내용</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="nowrap"><b>필더세임 스토어</b></td>
+          <td class="nowrap">버추얼 유튜버·스토어 운영자</td>
+          <td>버추얼 유튜버용 방송 에셋 상품 진열·장바구니·결제(토스페이먼츠·PayPal)·다운로드·적립금·쿠폰·선물하기와 관리자 화면</td>
+          <td class="nowrap">결제 · 구매 권리 정합</td>
+          <td class="c"><a class="badge-link" style="background:var(--c1)" href="#p1">상세 보기 ↓</a></td>
+        </tr>
+        <tr>
+          <td class="nowrap"><b>멜리고 계정</b></td>
+          <td class="nowrap">회원·연동 서비스</td>
+          <td>스토어와 Meligo 모션캡처 앱(Creator)이 함께 쓰는 OIDC 로그인 서버 (가입·MFA·소셜 로그인·세션 철회)</td>
+          <td class="nowrap">인증 · 내부 API 경계</td>
+          <td class="c"><a class="badge-link" style="background:var(--c2)" href="#p2">상세 보기 ↓</a></td>
+        </tr>
+        <tr>
+          <td class="nowrap"><b>Connect 연동</b></td>
+          <td class="nowrap">제작자·플랫폼 운영자</td>
+          <td>제작자 배포 시스템(Meligo Connect)과 상품 카탈로그·구매 권리·정산을 주고받는 스토어 쪽 계약과 구현</td>
+          <td class="nowrap">서비스 간 계약 · 무중단 전환</td>
+          <td class="c"><a class="badge-link" style="background:var(--c3)" href="#p3">상세 보기 ↓</a></td>
+        </tr>
+        <tr>
+          <td class="nowrap"><b>Legacy Migrator</b></td>
+          <td class="nowrap">이관 작업자</td>
+          <td>구 쇼핑몰(imweb)·구 Connect 원본을 오프라인으로 읽어 3개 서비스용 암호화 백업 패키지 생성</td>
+          <td class="nowrap">데이터 이관 · 개인정보 0</td>
+          <td class="c"><a class="badge-link" style="background:var(--c4)" href="#p4">상세 보기 ↓</a></td>
+        </tr>
+        <tr>
+          <td class="nowrap"><b>운영 인프라</b></td>
+          <td class="nowrap">개발·운영 담당자</td>
+          <td>DigitalOcean 기반 local → staging → prod 배포, 메시지 브로커, 백업·복원 운영</td>
+          <td class="nowrap">배포 · 장애 대응</td>
+          <td class="c"><a class="badge-link" style="background:var(--c5)" href="#p5">상세 보기 ↓</a></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 class="sec-title">서비스별 시스템 구성</h2>
+  <div class="panel arch-wrap">
+    <div class="arch-top">
+      <div class="arch-node c2" style="background:#eaf2fb;border-color:#0b5cad">
+        <div class="at" style="color:#0b5cad">01 · 판매 (필더세임 스토어)</div>
+        <div class="as">상품 · 결제 · 다운로드 · 관리자</div>
+        <div class="ab" style="color:#0b5cad">Next.js 16 · PostgreSQL</div>
+      </div>
+      <div class="arch-node c2">
+        <div class="at">02 · 계정 (멜리고 계정)</div>
+        <div class="as">OIDC 로그인 · MFA · 회원 이벤트</div>
+        <div class="ab">Better Auth · mTLS 내부 API</div>
+      </div>
+      <div class="arch-node c3">
+        <div class="at">03 · 배포 연동 (Connect)</div>
+        <div class="as">카탈로그 · 구매 권리 · 정산</div>
+        <div class="ab">OpenAPI 정본 · 이벤트</div>
+      </div>
+      <div class="arch-node c4">
+        <div class="at">04 · 이관 (Legacy Migrator)</div>
+        <div class="as">구 데이터 → 3사 백업 패키지</div>
+        <div class="ab">.NET 10 오프라인 엔진</div>
+      </div>
+    </div>
+    <div class="arch-conn"><span></span><span></span><span></span><span></span></div>
+    <div class="arch-base" style="background:#fef3c7;border-color:#b45309">
+      <div class="bt" style="color:#b45309">05 · 운영 인프라</div>
+      <div class="bs">DigitalOcean App Platform(staging·prod) · Managed PostgreSQL · Droplet(Auth · NATS JetStream) · Spaces(S3) · 원격 빌드 서버</div>
+    </div>
+    <div class="arch-note">※ 스토어·계정·이관 툴은 서비스별로 독립 개발했으며, Connect 본체는 별도 담당자가 개발합니다. 출시 전 단계로 staging에서 검증 중입니다.</div>
+  </div>
+
+  <h2 class="sec-title" id="cards">서비스별 핵심 구조와 설계 포인트</h2>
+  <div class="cards">
+    <!-- 01 Store -->
+    <article class="card c1" id="p1">
+      <div class="card-head">
+        <div>
+          <div class="kicker">01 · 에셋 판매 · 결제 · 구매 권리</div>
+          <h3>필더세임 스토어 — 버추얼 유튜버 방송 에셋 커머스</h3>
+          <div class="role"><b>버추얼 유튜버(구매자)·스토어 운영자</b> — 방송에 쓸 에셋의 상품 진열·장바구니·결제·다운로드·적립금·쿠폰·선물하기, 관리자 주문·회원·정산 화면</div>
+        </div>
+      </div>
+      <div class="flow-strip"><span class="flow-lbl">코어 구조</span> 스토어 화면 → Next.js App Router API → 결제사 웹훅 검증 → PostgreSQL 주문·권리 원장 → 아웃박스 → NATS JetStream</div>
+      <div class="card-grid">
+        <div class="card-left">
+          <ul>
+            <li><b>결제 금액 검증 · 보상 처리:</b> 결제사 웹훅은 서명과 주문 금액을 서버가 다시 대조하고, 결제는 됐는데 주문 확정이 실패한 건은 <code>compensate-needed</code> 상태로 남겨 운영자가 확인 후 정리합니다.</li>
+            <li><b>구매 → 다운로드 권리 원장:</b> 구매·선물·번들 구매를 권리 원장으로 기록하고, 다운로드 서명 URL은 권리가 있는 회원에게만 발급합니다. 상품과 에셋 연결은 단일 기록 경로만 쓰도록 검사 스크립트로 강제합니다.</li>
+            <li><b>관리자 개인정보 열람 통제:</b> 회원 개인정보를 볼 때 TOTP 재인증(step-up)을 요구하고, 열람 예산과 감사 기록을 남깁니다.</li>
+          </ul>
+          <div class="pt-box"><span class="pt-lbl">핵심 포인트</span> 화면이 아닌 서버가 돈과 권리를 판정합니다. 결제가 성공해도 금액이 맞지 않거나 권리가 없으면 다운로드가 열리지 않습니다.</div>
+        </div>
+        <div class="card-right">
+          <div>
+            <div class="sec-lbl">핵심 기술</div>
+            <div class="tags">
+              <span class="tag">Next.js 16 · React 19</span><span class="tag">TypeScript</span><span class="tag">Tailwind CSS 4</span>
+              <span class="tag">PostgreSQL · pg</span><span class="tag">토스페이먼츠 · PayPal</span><span class="tag">NATS JetStream</span>
+              <span class="tag">DO Spaces (S3)</span><span class="tag">TipTap 에디터</span><span class="tag">Playwright</span>
+            </div>
+          </div>
+          <div class="verify-box"><b>검증 범위:</b> 시험 파일 1,126개(단위·PG 통합) · E2E 파일 58개 · PostgreSQL 마이그레이션 112개 · staging 배포 검증</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 02 Auth -->
+    <article class="card c2" id="p2">
+      <div class="card-head">
+        <div>
+          <div class="kicker">02 · 통합 로그인 · 인증 경계 · 회원 이벤트</div>
+          <h3>멜리고 계정 — OIDC 인증 서버</h3>
+          <div class="role"><b>회원·연동 서비스</b> — 스토어와 Meligo 모션캡처 앱(Creator)이 함께 쓰는 로그인, 가입·이메일 인증·MFA·소셜 로그인(Google·Apple·Kakao)</div>
+        </div>
+      </div>
+      <div class="flow-strip"><span class="flow-lbl">코어 구조</span> 로그인 화면 → OIDC 제공자(공개 리스너) / 내부 API(mTLS 리스너) → PostgreSQL → 아웃박스 릴레이 → 회원 이벤트</div>
+      <div class="card-grid">
+        <div class="card-left">
+          <ul>
+            <li><b>공개·내부 리스너 분리:</b> 내부 API는 mTLS 전용 리스너에서만 열리고, 공개 쪽에서는 관리자·클라이언트 관리 경로를 대소문자·인코딩 변형까지 404로 막습니다. OAuth 클라이언트는 등록 명령으로만 바뀝니다.</li>
+            <li><b>세션 철회를 같은 트랜잭션으로:</b> 관리자 비밀번호 재설정 시 비밀번호 변경과 세션·토큰 철회 작업을 한 트랜잭션에 기록해, 서버가 중간에 죽어도 옛 세션이 살아남지 않습니다.</li>
+            <li><b>개인정보 최소 노출:</b> 회원 이벤트와 로그에는 이메일 원문을 싣지 않고(DB에는 다이제스트만 저장), 이메일을 돌려주는 내부 조회는 응답 전에 열람 감사 행(수정·삭제 불가)을 먼저 씁니다.</li>
+          </ul>
+          <div class="pt-box"><span class="pt-lbl">핵심 포인트</span> 로그인은 한 곳에서만 하고, 스토어는 토큰과 이벤트로만 회원을 압니다. 비밀번호와 이메일 원문은 서비스 사이를 흐르지 않습니다.</div>
+        </div>
+        <div class="card-right">
+          <div>
+            <div class="sec-lbl">핵심 기술</div>
+            <div class="tags">
+              <span class="tag">Node.js 24 · TypeScript</span><span class="tag">Better Auth</span><span class="tag">OIDC · OAuth 2.0</span>
+              <span class="tag">JWKS (EdDSA) 키 교체</span><span class="tag">mTLS</span><span class="tag">TOTP MFA</span>
+              <span class="tag">PostgreSQL</span><span class="tag">아웃박스 · JetStream</span>
+            </div>
+          </div>
+          <div class="verify-box"><b>검증 범위:</b> 시험 파일 156개 · 마이그레이션 18개 · 설계 결정 기록(ADR) · staging Droplet 운영</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 03 Connect integration -->
+    <article class="card c3" id="p3">
+      <div class="card-head">
+        <div>
+          <div class="kicker">03 · 서비스 간 계약 · 권리 동기화 · 무중단 전환</div>
+          <h3>Connect 연동 — 스토어 ↔ 제작자 배포 시스템 v2 계약</h3>
+          <div class="role"><b>제작자·플랫폼 운영자</b> — 제작자가 올린 에셋이 스토어 상품이 되고, 스토어 구매가 Meligo 앱에서 쓸 수 있는 배포 권리로 이어지는 흐름</div>
+        </div>
+      </div>
+      <div class="flow-strip"><span class="flow-lbl">코어 구조</span> Connect → 카탈로그 동기화 API → 스토어 상품 / 스토어 구매 → 권리(entitlement) API · 이벤트 → Connect 키 전달</div>
+      <div class="card-grid">
+        <div class="card-left">
+          <ul>
+            <li><b>OpenAPI 단일 정본 · 단계적 전환:</b> 두 서비스가 같은 OpenAPI 문서를 정본으로 쓰고, 새 경로를 먼저 추가(Expand) → 호출 쪽 전환(Switch) → 옛 경로 삭제(Contract) 순서로 바꿔 배포 사이에 호출이 끊기지 않게 했습니다.</li>
+            <li><b>권리 정합 · 같은 트랜잭션 이벤트:</b> 구 계정 연결이 끝나면 그 회원의 구매 권리 전송과 연결 완료 이벤트를 아웃박스로 같은 트랜잭션에 남기고, 상품↔에셋 연결은 DB UNIQUE 제약으로 중복을 막습니다.</li>
+          </ul>
+          <div class="pt-box"><span class="pt-lbl">핵심 포인트</span> 상대 서비스 문서를 회차마다 검토해 빠진 키·트랜잭션 경계를 찾아 계약에 반영한 뒤에 구현했습니다. 오류 응답은 RFC 7807 형식으로 통일했습니다.</div>
+        </div>
+        <div class="card-right">
+          <div>
+            <div class="sec-lbl">핵심 기술</div>
+            <div class="tags">
+              <span class="tag">OpenAPI 3</span><span class="tag">RFC 7807 오류 형식</span><span class="tag">서비스 토큰 · 클라이언트 범위</span>
+              <span class="tag">Transactional Outbox</span><span class="tag">NATS JetStream</span><span class="tag">PostgreSQL JSONB</span>
+            </div>
+          </div>
+          <div class="verify-box"><b>검증 범위:</b> 계약 시험(OpenAPI) · PG 동기화 통합 시험 · 연동 목업 · staging 상호 호출 확인</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 04 Migrator -->
+    <article class="card c4" id="p4">
+      <div class="card-head">
+        <div>
+          <div class="kicker">04 · 레거시 이관 · 교차 검증 · 개인정보 보호</div>
+          <h3>Legacy Migrator — 오프라인 통합 이관 엔진</h3>
+          <div class="role"><b>이관 작업자</b> — 구 쇼핑몰(imweb) 회원·주문·상품과 구 Connect 원본을 읽어 계정·스토어·Connect 백업 3종을 만들고 복원</div>
+        </div>
+      </div>
+      <div class="flow-strip"><span class="flow-lbl">코어 구조</span> 원본 파일 → 정합 DB(SQLite, 연결 키 3종) → 서비스별 도메인 모듈 → 7대 게이트 → tar + zstd + age 암호화 백업 → 각 서비스 restore</div>
+      <div class="card-grid">
+        <div class="card-left">
+          <ul>
+            <li><b>라이브 서버 미접속 · 개인정보 0:</b> 운영 DB나 포트에 붙지 않고 파일만 읽습니다. 출력물은 개인정보 스캐너와 파일 권한(0700/0600) 검사를 통과해야 저장됩니다.</li>
+            <li><b>7대 교차 검증 게이트:</b> 계정↔스토어↔Connect 교차 참조, 권리 분리, 미디어 객체, 암호화 원본 등을 검사해 하나라도 실패하면 암호화 파일을 만들지 않고 기존 출력도 건드리지 않습니다.</li>
+          </ul>
+          <div class="pt-box"><span class="pt-lbl">핵심 포인트</span> 회원은 고유키, 계정은 sub, 에셋은 asset_id 세 가지 연결 키로 묶어 서비스가 달라도 같은 사람·같은 에셋을 가리키게 했습니다.</div>
+        </div>
+        <div class="card-right">
+          <div>
+            <div class="sec-lbl">핵심 기술</div>
+            <div class="tags">
+              <span class="tag">C# · .NET 10</span><span class="tag">WPF 데스크톱 · CLI</span><span class="tag">SQLite</span>
+              <span class="tag">age 암호화 · zstd</span><span class="tag">AWS KMS</span><span class="tag">UUID v5</span>
+            </div>
+          </div>
+          <div class="verify-box"><b>검증 범위:</b> 시험 파일 63개 · 서비스별 export → restore 왕복 시험 · consistency-report 교차 대조</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 05 Infra -->
+    <article class="card c5" id="p5">
+      <div class="card-head">
+        <div>
+          <div class="kicker">05 · 배포 · 운영 · 장애 대응</div>
+          <h3>운영 인프라 — local → staging → prod 배포 체계</h3>
+          <div class="role"><b>개발·운영 담당자</b> — 이미지 빌드, DB 마이그레이션, 메시지 브로커, 백업·복원을 단계별로 운영</div>
+        </div>
+      </div>
+      <div class="flow-strip"><span class="flow-lbl">코어 구조</span> 원격 빌드 서버(Docker) → 이미지 → DO App Platform(staging·prod) + Droplet(Auth · JetStream 릴레이) → Managed PostgreSQL</div>
+      <div class="card-grid">
+        <div class="card-left">
+          <ul>
+            <li><b>DB 연결 한도 장애 해결:</b> staging의 간헐적 500 오류를 공유 PostgreSQL의 연결 수 초과(53300)로 찾아내고, 서비스별 커넥션 풀 상한을 나눠 재발을 막았습니다.</li>
+            <li><b>배포 전 마이그레이션 확인:</b> 배포 성공 표시만 믿지 않고 마이그레이션 적용 로그를 대조하며, 운영(prod)은 staging 확인 후에만 반영합니다. 자동 검증이 막히면 로컬 PostgreSQL 검증으로 전환합니다.</li>
+          </ul>
+          <div class="pt-box"><span class="pt-lbl">핵심 포인트</span> 개발 전용 설정은 운영 프로필에서 시작을 거부하고, 비밀값은 코드·로그·문서에 남기지 않습니다.</div>
+        </div>
+        <div class="card-right">
+          <div>
+            <div class="sec-lbl">핵심 기술</div>
+            <div class="tags">
+              <span class="tag">DigitalOcean App Platform</span><span class="tag">Droplet · Docker</span><span class="tag">Managed PostgreSQL</span>
+              <span class="tag">NATS JetStream</span><span class="tag">Spaces · CDN</span>
+            </div>
+          </div>
+          <div class="verify-box"><b>검증 범위:</b> staging 배포·마이그레이션 로그 확인 · 백업 암호화 왕복 · 운영 런북 문서화</div>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <h2 class="sec-title">한 줄로 구분하는 서비스별 핵심 초점</h2>
+  <div class="focus-grid">
+    <div class="fc-box" style="border-top:3px solid var(--c1)"><div class="n">필더세임 스토어</div><div class="d" style="color:var(--c1)">결제 · 구매 권리</div></div>
+    <div class="fc-box" style="border-top:3px solid var(--c2)"><div class="n">멜리고 계정</div><div class="d" style="color:var(--c2)">인증 · 내부 경계</div></div>
+    <div class="fc-box" style="border-top:3px solid var(--c3)"><div class="n">Connect 연동</div><div class="d" style="color:var(--c3)">계약 · 무중단 전환</div></div>
+    <div class="fc-box" style="border-top:3px solid var(--c4)"><div class="n">Legacy Migrator</div><div class="d" style="color:var(--c4)">이관 · 교차 검증</div></div>
+    <div class="fc-box" style="border-top:3px solid var(--c5)"><div class="n">운영 인프라</div><div class="d" style="color:var(--c5)">배포 · 장애 대응</div></div>
+  </div>
+
+  <div class="note">
+    <b>검증 환경 구분 안내:</b> 출시 전 단계로, 모든 서비스는 로컬 PostgreSQL 통합 시험과 staging 환경에서 검증했습니다. 시험 수치는 시험 파일 수 기준이며, 이관 검증은 실제 개인정보 없이 진행했습니다.
+  </div>
+
+  <footer>전우석 · jeonking@gmail.com</footer>
+</div>
+</body>
+</html>
