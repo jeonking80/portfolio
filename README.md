@@ -1,6 +1,6 @@
-# 전우석 포트폴리오 — 제조·물류 기업 전산부터 현장 시스템까지
+# 제조·물류 기업 전산부터 현장 시스템까지
 
-인프라 · 품질 · 창고 · 설비 · 해외영업 업무의 사고를 방화벽·DB·서버 구조로 막도록 설계·검증한 포트폴리오 허브입니다.
+인프라 · 품질 · 창고 · 설비 · 해외영업 업무의 사고를 방화벽·DB·서버 구조로 막도록 설계·검증한 전우석 포트폴리오 허브입니다.
 
 - **온라인 포트폴리오:** <https://jeonking80.github.io/portfolio/>
 - **포트폴리오 PDF:** [`전우석_포트폴리오.pdf`](./전우석_포트폴리오.pdf) · [`jeon-wooseok-portfolio-overview.pdf`](./docs/pdfs/jeon-wooseok-portfolio-overview.pdf)

@@ -1,4 +1,4 @@
-"""Build print-ready A4 portfolio PDFs and verify URIs, page counts, and prohibited terms."""
+"""Build print-ready A4 portfolio PDFs and verify URIs, overflow, page counts, and forbidden terms."""
 
 from __future__ import annotations
 
@@ -42,6 +42,7 @@ TARGETS = [
         "html": SRC_DIR / "hmi-mes.html",
         "pdf": PDF_DIR / "hmi-mes.pdf",
         "required_uris": ["https://hmi-mes.vercel.app/portfolio/demo.html"],
+        "strict_layout": False,
     },
     {
         "html": SRC_DIR / "qc-trace.html",
@@ -50,16 +51,18 @@ TARGETS = [
             "https://jeonking80.github.io/QC-Trace-Demo/",
             "https://github.com/jeonking80/QC-Trace-Demo",
         ],
+        "strict_layout": False,
     },
     {
         "html": SRC_DIR / "portfolio-overview.html",
         "pdf": PDF_DIR / "jeon-wooseok-portfolio-overview.pdf",
         "required_uris": EXPECTED_OVERVIEW_URIS,
+        "strict_layout": True,
     },
 ]
 
 FORBIDDEN_ALL = re.compile(
-    r"사람인|saramin|2쪽|2page|-2p|5대|종합\s*PDF|종합\s*요약|종합\s*안내|PDF\s*바로\s*열기",
+    r"사람인|saramin|2쪽|2page|-2p|5대|종합\s*PDF|종합\s*요약|종합\s*안내|PDF\s*바로\s*열기|전우석\s*포트폴리오\s*—",
     re.I,
 )
 FORBIDDEN_JOBSITE = re.compile(r"사람인|saramin", re.I)
@@ -124,6 +127,48 @@ def build_all() -> int:
                     raise RuntimeError(f"Broken images in {html_path.name}: {broken}")
                 if console_errors:
                     raise RuntimeError(f"Console errors in {html_path.name}: {console_errors}")
+
+                layout_audit = page.evaluate(
+                    """() => {
+                        const pages = Array.from(document.querySelectorAll('.page')).map((el, idx) => ({
+                            page: idx + 1,
+                            scrollHeight: el.scrollHeight,
+                            clientHeight: el.clientHeight,
+                            overflow: el.scrollHeight > el.clientHeight + 1,
+                            scrollWidth: el.scrollWidth,
+                            clientWidth: el.clientWidth,
+                            xOverflow: el.scrollWidth > el.clientWidth + 1
+                        }));
+                        const flows = Array.from(document.querySelectorAll('.flow-strip')).map((el, idx) => ({
+                            card: idx + 1,
+                            scrollWidth: el.scrollWidth,
+                            clientWidth: el.clientWidth,
+                            clipped: el.scrollWidth > el.clientWidth + 1,
+                            height: Math.round(el.getBoundingClientRect().height)
+                        }));
+                        const headers = Array.from(document.querySelectorAll('.card-head')).map((el, idx) => {
+                            const title = el.querySelector('.card-title')?.getBoundingClientRect();
+                            const btns = el.querySelector('.card-btns')?.getBoundingClientRect();
+                            return {
+                                card: idx + 1,
+                                overlap: Boolean(title && btns && title.right > btns.left - 2)
+                            };
+                        });
+                        return { pages, flows, headers };
+                    }"""
+                )
+                page_overflows = [x for x in layout_audit["pages"] if x["overflow"] or x["xOverflow"]]
+                print(f"[LAYOUT] {html_path.name}: pages={layout_audit['pages']}")
+                if page_overflows:
+                    raise RuntimeError(f"Page overflow in {html_path.name}: {page_overflows}")
+                if item["strict_layout"]:
+                    bad_flows = [f for f in layout_audit["flows"] if f["clipped"]]
+                    bad_heads = [h for h in layout_audit["headers"] if h["overlap"]]
+                    print(f"[STRICT] flows={layout_audit['flows']} headers={layout_audit['headers']}")
+                    if bad_flows:
+                        raise RuntimeError(f"Clipped flow strips in {html_path.name}: {bad_flows}")
+                    if bad_heads:
+                        raise RuntimeError(f"Header overlap in {html_path.name}: {bad_heads}")
 
                 page.pdf(
                     path=str(pdf_path),

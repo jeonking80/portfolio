@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>전우석 포트폴리오 — 제조·물류 기업 전산부터 현장 시스템까지</title>
+<title>제조·물류 기업 전산부터 현장 시스템까지</title>
 <style>
   :root {
     --bg: #f1f5f9;
@@ -25,62 +25,97 @@
   body {
     margin: 0; background: var(--bg); color: var(--ink);
     font-family: "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
-    line-height: 1.55; word-break: keep-all;
+    line-height: 1.56; word-break: keep-all; font-size: 15px;
   }
   code {
     font-family: "Consolas", "Noto Sans Mono CJK KR", monospace;
-    font-size: 12px; background: var(--soft); border: 1px solid var(--line);
+    font-size: 13px; background: var(--soft); border: 1px solid var(--line);
     border-radius: 4px; padding: 1px 5px;
   }
-  .wrap { max-width: 1080px; margin: 0 auto; padding: 28px 20px 52px; }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 28px 20px 56px; }
 
   .hero {
     background: linear-gradient(135deg, #0f172a 0%, #0b5cad 100%);
-    color: #fff; border-radius: 14px; padding: 28px 30px; margin-bottom: 24px;
+    color: #fff; border-radius: 14px; padding: 30px 32px; margin-bottom: 26px;
     box-shadow: 0 10px 28px rgba(15, 23, 42, 0.14);
   }
-  .hero .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; color: #bfdbfe; margin-bottom: 6px; }
-  .hero h1 { margin: 0 0 8px; font-size: 24px; line-height: 1.3; }
-  .hero p { margin: 0 0 18px; color: #e2e8f0; font-size: 14.5px; }
+  .hero .eyebrow { font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: #bfdbfe; margin-bottom: 7px; }
+  .hero h1 { margin: 0 0 9px; font-size: 26px; line-height: 1.28; }
+  .hero p { margin: 0 0 18px; color: #e2e8f0; font-size: 15.5px; }
   .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
   .btn-main {
     display: inline-flex; align-items: center; gap: 6px;
-    padding: 10px 18px; border-radius: 99px; background: #fff; color: var(--brand);
-    font-weight: 800; font-size: 13.5px; text-decoration: none;
+    padding: 10px 19px; border-radius: 99px; background: #fff; color: var(--brand);
+    font-weight: 800; font-size: 14.5px; text-decoration: none;
   }
   .btn-main:hover { background: #eff6ff; }
   .btn-ghost {
     display: inline-flex; align-items: center; gap: 6px;
-    padding: 9px 16px; border-radius: 99px; background: rgba(255,255,255,0.14);
+    padding: 9px 17px; border-radius: 99px; background: rgba(255,255,255,0.14);
     border: 1px solid rgba(255,255,255,0.32); color: #fff;
-    font-weight: 700; font-size: 13.5px; text-decoration: none;
+    font-weight: 700; font-size: 14.5px; text-decoration: none;
   }
   .btn-ghost:hover { background: rgba(255,255,255,0.22); }
 
-  .sec-title { font-size: 17px; font-weight: 800; margin: 24px 0 10px; padding-left: 10px; border-left: 4px solid var(--brand); }
+  .sec-title { font-size: 18.5px; font-weight: 800; margin: 26px 0 12px; padding-left: 11px; border-left: 4px solid var(--brand); }
   .panel {
     background: var(--card); border: 1px solid var(--line); border-radius: 10px;
-    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04); margin-bottom: 20px; overflow: hidden;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04); margin-bottom: 22px; overflow: hidden;
   }
   .table-wrap { overflow-x: auto; }
-  table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 760px; }
-  th, td { padding: 11px 14px; border-bottom: 1px solid var(--line); text-align: left; }
-  th { background: #f8fafc; font-weight: 800; font-size: 12.8px; color: var(--ink-2); }
+  table { width: 100%; border-collapse: collapse; font-size: 14.5px; min-width: 780px; }
+  th, td { padding: 12px 14px; border-bottom: 1px solid var(--line); text-align: left; }
+  th { background: #f8fafc; font-weight: 800; font-size: 13.8px; color: var(--ink-2); }
   tr:last-child td { border-bottom: none; }
   td.nowrap, th.nowrap { white-space: nowrap; }
   td.c, th.c { text-align: center; }
   .badge-link {
-    display: inline-block; padding: 4px 12px; border-radius: 99px;
-    color: #fff; font-weight: 700; font-size: 12px; text-decoration: none; white-space: nowrap;
+    display: inline-block; padding: 5px 13px; border-radius: 99px;
+    color: #fff; font-weight: 700; font-size: 13px; text-decoration: none; white-space: nowrap;
   }
 
-  .svg-wrap { padding: 16px 18px 12px; }
-  svg text { font-family: "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic", sans-serif; }
+  /* Responsive HTML/CSS Architecture Diagram */
+  .arch-wrap { padding: 20px 22px 16px; display: flex; flex-direction: column; }
+  .arch-top { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  @media (max-width: 900px) { .arch-top { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .arch-top { grid-template-columns: 1fr; } }
+  .arch-node {
+    border-radius: 9px; padding: 14px 12px; border: 1.5px solid var(--line);
+    text-align: center; display: flex; flex-direction: column; gap: 4px;
+  }
+  .arch-node.c2 { background: #e0f2fe; border-color: #0369a1; }
+  .arch-node.c3 { background: #eef2ff; border-color: #4338ca; }
+  .arch-node.c4 { background: #e6f6f4; border-color: #0f766e; }
+  .arch-node.c5 { background: #fef3c7; border-color: #b45309; }
+  .arch-node .at { font-size: 15px; font-weight: 800; line-height: 1.3; }
+  .arch-node.c2 .at { color: #075985; }
+  .arch-node.c3 .at { color: #3730a3; }
+  .arch-node.c4 .at { color: #0c5e57; }
+  .arch-node.c5 .at { color: #92400e; }
+  .arch-node .as { font-size: 13.5px; color: var(--ink-2); line-height: 1.35; }
+  .arch-node .ab { font-size: 13px; font-weight: 700; line-height: 1.3; }
+  .arch-node.c2 .ab { color: #0369a1; }
+  .arch-node.c3 .ab { color: #4338ca; }
+  .arch-node.c4 .ab { color: #0f766e; }
+  .arch-node.c5 .ab { color: #b45309; }
 
-  .cards { display: flex; flex-direction: column; gap: 16px; }
+  .arch-conn { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; height: 14px; }
+  @media (max-width: 900px) { .arch-conn { display: none; } }
+  .arch-conn span { display: block; width: 0; height: 100%; margin: 0 auto; border-left: 2px dashed #94a3b8; }
+
+  .arch-base {
+    border-radius: 9px; background: #eaf2fb; border: 1.8px solid #0b5cad;
+    padding: 13px 16px; text-align: center;
+  }
+  @media (max-width: 900px) { .arch-base { margin-top: 12px; } }
+  .arch-base .bt { font-size: 15.5px; font-weight: 800; color: #0b5cad; }
+  .arch-base .bs { font-size: 14px; color: var(--ink-2); margin-top: 3px; }
+  .arch-note { font-size: 13px; color: var(--muted); text-align: center; margin-top: 10px; }
+
+  .cards { display: flex; flex-direction: column; gap: 22px; }
   .card {
     background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--brand);
-    border-radius: 10px; padding: 18px 22px; display: flex; flex-direction: column; gap: 12px;
+    border-radius: 10px; padding: 22px 24px; display: flex; flex-direction: column; gap: 13px;
     box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
   }
   .card.c1 { border-top-color: var(--c1); }
@@ -91,30 +126,31 @@
 
   .card-head {
     display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start;
-    gap: 12px; padding-bottom: 10px; border-bottom: 1px solid #eef2f7;
+    gap: 14px; padding-bottom: 12px; border-bottom: 1px solid #eef2f7;
   }
-  .kicker { font-size: 11.5px; font-weight: 800; letter-spacing: 0.03em; margin-bottom: 2px; }
+  .card-head > div:first-child { flex: 1 1 440px; min-width: 0; }
+  .kicker { font-size: 12.5px; font-weight: 800; letter-spacing: 0.03em; margin-bottom: 3px; }
   .c1 .kicker, .c1 .flow-lbl, .c1 .pt-lbl { color: var(--c1); }
   .c2 .kicker, .c2 .flow-lbl, .c2 .pt-lbl { color: var(--c2); }
   .c3 .kicker, .c3 .flow-lbl, .c3 .pt-lbl { color: var(--c3); }
   .c4 .kicker, .c4 .flow-lbl, .c4 .pt-lbl { color: var(--c4); }
   .c5 .kicker, .c5 .flow-lbl, .c5 .pt-lbl { color: var(--c5); }
 
-  .card h3 { margin: 0 0 4px; font-size: 17px; color: var(--ink); }
-  .role { font-size: 13px; color: var(--ink-2); }
-  .actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .card h3 { margin: 0 0 4px; font-size: 18.5px; color: var(--ink); }
+  .role { font-size: 14px; color: var(--ink-2); }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; flex-shrink: 0; }
   .act-primary {
-    padding: 6px 13px; border-radius: 99px; color: #fff; font-weight: 700;
-    font-size: 12.5px; text-decoration: none; white-space: nowrap;
+    padding: 7px 14px; border-radius: 99px; color: #fff; font-weight: 700;
+    font-size: 13.5px; text-decoration: none; white-space: nowrap;
   }
   .act-sec {
-    padding: 6px 12px; border-radius: 99px; background: var(--soft); border: 1px solid var(--line);
-    color: var(--ink); font-weight: 700; font-size: 12px; text-decoration: none; white-space: nowrap;
+    padding: 7px 13px; border-radius: 99px; background: var(--soft); border: 1px solid var(--line);
+    color: var(--ink); font-weight: 700; font-size: 13px; text-decoration: none; white-space: nowrap;
   }
   .act-sec:hover { background: #e2e8f0; }
 
   .flow-strip {
-    border-radius: 7px; padding: 9px 13px; font-size: 13px;
+    border-radius: 7px; padding: 10px 14px; font-size: 14px;
     border: 1px solid var(--line); background: var(--soft); color: var(--ink);
   }
   .c1 .flow-strip { background: #f3f8fe; border-color: var(--c1-bd); }
@@ -124,16 +160,16 @@
   .c5 .flow-strip { background: #fffbeb; border-color: var(--c5-bd); }
   .flow-lbl { font-weight: 800; margin-right: 6px; }
 
-  .card-grid { display: grid; grid-template-columns: 1.45fr 1fr; gap: 18px; }
+  .card-grid { display: grid; grid-template-columns: 1.45fr 1fr; gap: 20px; }
   @media (max-width: 820px) { .card-grid { grid-template-columns: 1fr; } }
 
-  .card-left ul { margin: 0 0 10px; padding-left: 18px; font-size: 13.3px; color: var(--ink-2); }
-  .card-left li { margin-bottom: 6px; }
+  .card-left ul { margin: 0 0 11px; padding-left: 19px; font-size: 14.3px; color: var(--ink-2); }
+  .card-left li { margin-bottom: 7px; }
   .card-left b { color: var(--ink); }
 
   .pt-box {
     border-left: 3px solid var(--brand); background: var(--soft);
-    border-radius: 0 6px 6px 0; padding: 8px 12px; font-size: 13px; color: var(--ink);
+    border-radius: 0 6px 6px 0; padding: 9px 13px; font-size: 14px; color: var(--ink);
   }
   .c1 .pt-box { border-left-color: var(--c1); }
   .c2 .pt-box { border-left-color: var(--c2); }
@@ -142,11 +178,11 @@
   .c5 .pt-box { border-left-color: var(--c5); }
   .pt-lbl { font-weight: 800; margin-right: 6px; }
 
-  .card-right { display: flex; flex-direction: column; gap: 10px; justify-content: space-between; }
-  .sec-lbl { font-size: 11.5px; font-weight: 800; color: var(--muted); margin-bottom: 6px; }
-  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .card-right { display: flex; flex-direction: column; gap: 11px; justify-content: space-between; }
+  .sec-lbl { font-size: 12.5px; font-weight: 800; color: var(--muted); margin-bottom: 6px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 7px; }
   .tag {
-    font-size: 11.8px; font-weight: 700; border-radius: 5px; padding: 3px 8px;
+    font-size: 12.8px; font-weight: 700; border-radius: 5px; padding: 3px 9px;
     border: 1px solid var(--line); background: var(--soft); color: var(--ink);
   }
   .c1 .tag { background: var(--c1-bg); border-color: var(--c1-bd); color: #0a498a; }
@@ -157,31 +193,31 @@
 
   .verify-box {
     background: var(--soft); border: 1px solid var(--line); border-radius: 7px;
-    padding: 9px 12px; font-size: 12.5px; color: var(--ink-2);
+    padding: 10px 13px; font-size: 13.5px; color: var(--ink-2);
   }
   .verify-box b { color: var(--ink); }
 
-  .focus-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-bottom: 16px; }
+  .focus-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-bottom: 18px; }
   @media (max-width: 820px) { .focus-grid { grid-template-columns: repeat(2, 1fr); } }
   .fc-box {
     background: var(--card); border: 1px solid var(--line); border-radius: 8px;
-    padding: 12px 10px; text-align: center;
+    padding: 13px 10px; text-align: center;
   }
-  .fc-box .n { font-size: 13.5px; font-weight: 800; color: var(--ink); margin-bottom: 3px; }
-  .fc-box .d { font-size: 12.5px; font-weight: 700; }
+  .fc-box .n { font-size: 14.5px; font-weight: 800; color: var(--ink); margin-bottom: 3px; }
+  .fc-box .d { font-size: 13.5px; font-weight: 700; }
 
   .note {
     background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--muted);
-    border-radius: 8px; padding: 13px 16px; font-size: 12.5px; color: var(--ink-2);
+    border-radius: 8px; padding: 14px 16px; font-size: 13.5px; color: var(--ink-2);
   }
-  footer { margin-top: 22px; text-align: center; font-size: 12.5px; color: var(--muted); }
+  footer { margin-top: 24px; text-align: center; font-size: 13px; color: var(--muted); }
 </style>
 </head>
 <body>
 <div class="wrap">
   <section class="hero">
     <div class="eyebrow">PORTFOLIO · 전우석 (jeonking@gmail.com) · 1인 기획·설계·검증</div>
-    <h1>전우석 포트폴리오 — 제조·물류 기업 전산부터 현장 시스템까지</h1>
+    <h1>제조·물류 기업 전산부터 현장 시스템까지</h1>
     <p>인프라 · 품질 · 창고 · 설비 · 해외영업 업무의 사고를 방화벽·DB·서버 구조로 막도록 설계·검증했습니다.</p>
     <div class="hero-actions">
       <a class="btn-main" href="./pdfs/jeon-wooseok-portfolio-overview.pdf" download="전우석_포트폴리오.pdf">⬇ 포트폴리오 PDF 저장</a>
@@ -242,39 +278,35 @@
   </div>
 
   <h2 class="sec-title">업무 영역별 시스템 구성</h2>
-  <div class="panel svg-wrap">
-    <svg viewBox="0 0 720 88" width="100%" role="img" aria-label="업무 영역별 시스템 구성도">
-      <rect x="6" y="3" width="168" height="40" rx="6" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.2"/>
-      <text x="90" y="18" text-anchor="middle" font-size="8.7" font-weight="700" fill="#075985">02 · 품질·출하 (QC Trace)</text>
-      <text x="90" y="30" text-anchor="middle" font-size="7.1" fill="#334155">LOT 검사 · 본인승인·과출하 차단</text>
-      <text x="90" y="39" text-anchor="middle" font-size="6.6" fill="#0369a1">SQL Server 저장 프로시저 단일 통제</text>
-
-      <rect x="186" y="3" width="168" height="40" rx="6" fill="#eef2ff" stroke="#4338ca" stroke-width="1.2"/>
-      <text x="270" y="18" text-anchor="middle" font-size="8.7" font-weight="700" fill="#3730a3">03 · 창고·물류 (WMS Lite)</text>
-      <text x="270" y="30" text-anchor="middle" font-size="7.1" fill="#334155">실물·장부 일치 · 과납 격리 · 출고</text>
-      <text x="270" y="39" text-anchor="middle" font-size="6.6" fill="#4338ca">PostgreSQL RLS · 불변 원장</text>
-
-      <rect x="366" y="3" width="168" height="40" rx="6" fill="#e6f6f4" stroke="#0f766e" stroke-width="1.2"/>
-      <text x="450" y="18" text-anchor="middle" font-size="8.7" font-weight="700" fill="#0c5e57">04 · 생산·설비 (HMI-MES)</text>
-      <text x="450" y="30" text-anchor="middle" font-size="7.1" fill="#334155">설비 감시·제어 · 알람 · 작업실적</text>
-      <text x="450" y="39" text-anchor="middle" font-size="6.6" fill="#0f766e">시뮬레이터 ↔ 실제 암호화 OPC UA</text>
-
-      <rect x="546" y="3" width="168" height="40" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.2"/>
-      <text x="630" y="18" text-anchor="middle" font-size="8.7" font-weight="700" fill="#92400e">05 · 해외영업 (TradeFlow AI)</text>
-      <text x="630" y="30" text-anchor="middle" font-size="7.1" fill="#334155">견적서 해석 · 단가·승인 · 모의 발주</text>
-      <text x="630" y="39" text-anchor="middle" font-size="6.6" fill="#b45309">Gemini 판독/초안 · 서버 계산 분리</text>
-
-      <line x1="90" y1="43" x2="90" y2="51" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="2 2"/>
-      <line x1="270" y1="43" x2="270" y2="51" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="2 2"/>
-      <line x1="450" y1="43" x2="450" y2="51" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="2 2"/>
-      <line x1="630" y1="43" x2="630" y2="51" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="2 2"/>
-
-      <rect x="6" y="51" width="708" height="25" rx="5" fill="#eaf2fb" stroke="#0b5cad" stroke-width="1.3"/>
-      <text x="360" y="62.5" text-anchor="middle" font-size="8.6" font-weight="700" fill="#0b5cad">01 · 사내 전산 운영 인프라 (IT Ops Lab)</text>
-      <text x="360" y="72.5" text-anchor="middle" font-size="7" fill="#334155">OPNsense 망분리(사무·서버·DB·설비·창고 VLAN) · AD/SMB·NTFS 이중 권한 · 비도메인 Pull 백업 · DR 3종 · 운영 포털</text>
-
-      <text x="360" y="85" text-anchor="middle" font-size="6.7" fill="#64748b">※ 각 프로젝트는 업무 영역별로 독립 설계·검증한 포트폴리오이며 단일 통합 상용 ERP가 아닙니다.</text>
-    </svg>
+  <div class="panel arch-wrap">
+    <div class="arch-top">
+      <div class="arch-node c2">
+        <div class="at">02 · 품질·출하 (QC Trace)</div>
+        <div class="as">LOT 검사 · 본인승인·과출하 차단</div>
+        <div class="ab">SQL Server 저장 프로시저</div>
+      </div>
+      <div class="arch-node c3">
+        <div class="at">03 · 창고·물류 (WMS Lite)</div>
+        <div class="as">실물·장부 일치 · 과납 격리</div>
+        <div class="ab">PostgreSQL RLS · 불변 원장</div>
+      </div>
+      <div class="arch-node c4">
+        <div class="at">04 · 생산·설비 (HMI-MES)</div>
+        <div class="as">설비 감시·제어 · 알람 · 실적</div>
+        <div class="ab">시뮬레이터 ↔ 암호화 OPC UA</div>
+      </div>
+      <div class="arch-node c5">
+        <div class="at">05 · 해외영업 (TradeFlow AI)</div>
+        <div class="as">견적 해석 · 단가·승인 · 모의 발주</div>
+        <div class="ab">Gemini 초안 · 서버 계산 분리</div>
+      </div>
+    </div>
+    <div class="arch-conn"><span></span><span></span><span></span><span></span></div>
+    <div class="arch-base">
+      <div class="bt">01 · 사내 전산 운영 인프라 (IT Ops Lab)</div>
+      <div class="bs">OPNsense 망분리(사무·서버·DB·설비·창고 VLAN) · AD/SMB·NTFS 권한 · 비도메인 Pull 백업 · DR 3종 · 운영 포털</div>
+    </div>
+    <div class="arch-note">※ 각 프로젝트는 업무 영역별로 독립 설계·검증한 포트폴리오이며 단일 통합 상용 ERP가 아닙니다.</div>
   </div>
 
   <h2 class="sec-title">프로젝트별 핵심 구조와 설계 포인트</h2>
@@ -284,7 +316,7 @@
       <div class="card-head">
         <div>
           <div class="kicker">01 · 사내 전산 운영 · 접근 통제 · 장애 복구</div>
-          <h3>IT Ops Lab — 사내 네트워크 분리 · 권한 통제 · DR 복구 자동화</h3>
+          <h3>IT Ops Lab — 사내 망 분리 · 권한 통제 · DR 자동화</h3>
           <div class="role"><b>전산 담당자</b> — 서버·네트워크·계정 상태를 확인하고 공유폴더 접속 장애를 진단·복구</div>
         </div>
         <div class="actions">
@@ -293,25 +325,25 @@
           <a class="act-sec" href="https://github.com/jeonking80/corp-it-ops-lab" target="_blank" rel="noopener">GitHub ↗</a>
         </div>
       </div>
-      <div class="flow-strip"><span class="flow-lbl">코어 구조</span> 운영 포털(웹) → FastAPI → PowerShell Direct · SSH → Hyper-V 8대 VM / OPNsense 방화벽 / AD·파일·DB 서버</div>
+      <div class="flow-strip"><span class="flow-lbl">코어 구조</span> 운영 포털 → FastAPI → PowerShell Direct·SSH → Hyper-V 8VM / OPNsense / AD·파일·DB</div>
       <div class="card-grid">
         <div class="card-left">
           <ul>
-            <li><b>구역별 망 분리 · 이중 파일 권한:</b> OPNsense로 사무·서버·DB·설비·창고 등 8개 VLAN을 나누어 필요한 통신만 허용(67/67 통과)하고, AD 계정·그룹과 <b>SMB 공유 권한 + NTFS 권한</b>으로 파일 접근을 이중 통제했습니다.</li>
-            <li><b>별도 감시·격리 백업 · 복구 실증:</b> Uptime Kuma 감시와 도메인 미가입(<code>WORKGROUP</code>) 백업 서버를 분리 운영하며, 파일·ACL(<code>11.8초</code>), SQL DB(<code>9.3초</code>), 방화벽 설정(<code>2분 29초</code>, 무손실) 복구를 각각 시험했습니다.</li>
+            <li><b>망 분리 · 이중 파일 권한:</b> OPNsense로 사무·서버·DB·설비·창고 8개 VLAN을 분리해 필요한 통신만 허용(67/67)하고, AD 그룹과 <b>SMB 공유·NTFS 권한</b>으로 접근을 통제합니다.</li>
+            <li><b>별도 감시·격리 백업 · DR:</b> Uptime Kuma와 도메인 미가입(<code>WORKGROUP</code>) 백업 서버를 분리해 운영하며 파일·ACL(<code>11.8초</code>), SQL(<code>9.3초</code>), 방화벽(<code>2분 29초</code>) 복구를 시험했습니다.</li>
           </ul>
-          <div class="pt-box"><span class="pt-lbl">핵심 포인트</span> 웹 포털은 여러 도구를 한곳에서 조회·조작하는 화면이며, 실제 차단은 방화벽과 서버가 수행합니다. (검증: Windows 11 단일 PC 가상 실습망)</div>
+          <div class="pt-box"><span class="pt-lbl">핵심 포인트</span> 포털은 여러 도구를 한곳에서 조회·조작하는 화면이고 실제 통제는 방화벽과 서버가 수행합니다. (단일 PC 가상 실습망)</div>
         </div>
         <div class="card-right">
           <div>
             <div class="sec-lbl">핵심 기술</div>
             <div class="tags">
-              <span class="tag">Windows 11 · Hyper-V</span><span class="tag">OPNsense · VLAN</span><span class="tag">Active Directory · GPO</span>
+              <span class="tag">Windows 11 · Hyper-V</span><span class="tag">OPNsense · VLAN</span><span class="tag">AD · GPO</span>
               <span class="tag">SMB · NTFS 권한</span><span class="tag">PowerShell · SSH</span><span class="tag">FastAPI</span>
               <span class="tag">Uptime Kuma</span><span class="tag">SQL Server 2022</span>
             </div>
           </div>
-          <div class="verify-box"><b>실기 검증:</b> 방화벽 매트릭스 67/67 PASS · 7개 공유폴더 ACL 불일치 0건 · Kuma 7/7 · Pester 86/86 · DR 3종 실측 통과</div>
+          <div class="verify-box"><b>실기 검증:</b> 방화벽 67/67 PASS · 7공유 ACL 불일치 0 · Kuma 7/7 · Pester 86/86 · DR 3종 통과</div>
         </div>
       </div>
     </article>
@@ -321,7 +353,7 @@
       <div class="card-head">
         <div>
           <div class="kicker">02 · 제조 품질 검사 · 승인 · 출하 수량 통제</div>
-          <h3>QC Trace — LOT 검사·승인·출하 이력 및 DB 규칙 강제</h3>
+          <h3>QC Trace — LOT 검사 · 승인 · 출하 DB 통제</h3>
           <div class="role"><b>품질 검사자·출하 담당자</b> — 검사 결과를 기록하고 합격·승인 수량만 출하 (95 합격 시 100 출하 차단)</div>
         </div>
         <div class="actions">
@@ -330,14 +362,14 @@
           <a class="act-sec" href="https://github.com/jeonking80/QC-Trace-Demo" target="_blank" rel="noopener">GitHub ↗</a>
         </div>
       </div>
-      <div class="flow-strip"><span class="flow-lbl">코어 구조</span> 검사·승인·출하 화면 → ASP.NET Core → SQL Server 저장 프로시저(트랜잭션) → 현재 수량 갱신 + 불변 이력 동시 기록</div>
+      <div class="flow-strip"><span class="flow-lbl">코어 구조</span> 검사·승인·출하 화면 → ASP.NET Core → SQL Server 저장 프로시저 → 수량·이력 동시 기록</div>
       <div class="card-grid">
         <div class="card-left">
           <ul>
-            <li><b>저장 프로시저 단일 경로 &amp; 쓰기 차단:</b> 조회는 EF Core, 핵심 수량 변경은 저장 프로시저만 통과합니다. 앱 계정(<code>qctrace_app</code>)은 수량·이력 테이블에 직접 쓸 수 없어 화면을 우회해도 규칙을 넘을 수 없습니다.</li>
-            <li><b>현장 사고 차단 &amp; 비파괴 정정:</b> 본인 검사 LOT 승인, 승인량 초과 출하, 동일 요청 중복 반영을 DB에서 막습니다. 정정 시에도 과거 기록을 덮어쓰지 않고 새 이력으로 남기며 외부 대조 콘솔이 합계를 재검증합니다.</li>
+            <li><b>DB 단일 통로 &amp; 쓰기 차단:</b> 조회는 EF Core, 핵심 수량 변경은 저장 프로시저만 통과합니다. 앱 계정은 수량·이력 테이블 직접 쓰기가 차단돼 우회 호출도 규칙을 못 피합니다.</li>
+            <li><b>사고 차단 &amp; 비파괴 정정:</b> 본인 검사 LOT 승인, 승인량 초과 출하, 요청 중복 반영을 DB에서 막고 정정 시에도 과거 기록을 덮지 않고 새 이력으로 남깁니다.</li>
           </ul>
-          <div class="pt-box"><span class="pt-lbl">핵심 포인트</span> 화면 버튼만 막는 게 아니라 DB 단계까지 가도 95개 승인에 100개 출하는 실패하도록 강제했습니다. (검증: 실제 SQL Server 컨테이너)</div>
+          <div class="pt-box"><span class="pt-lbl">핵심 포인트</span> 버튼만 막는 게 아니라 DB까지 가도 95개 승인에 100개 출하는 실패하도록 강제했습니다. (실제 SQL 컨테이너 시연)</div>
         </div>
         <div class="card-right">
           <div>
@@ -348,7 +380,7 @@
               <span class="tag">ClosedXML</span><span class="tag">Docker · Testcontainers</span>
             </div>
           </div>
-          <div class="verify-box"><b>자동 검증:</b> 규칙 81 + 실제 SQL 통합 156 + Playwright E2E 7건 · 동시 20건 경합 통과 · 독립 대조 불일치 0건</div>
+          <div class="verify-box"><b>자동 검증:</b> 규칙 81 + SQL 통합 156 + E2E 7건 · 동시 20건 경합 통과 · 독립 대조 불일치 0건</div>
         </div>
       </div>
     </article>
@@ -358,7 +390,7 @@
       <div class="card-head">
         <div>
           <div class="kicker">03 · 창고 · 재고 정합성 · 멀티테넌트 운영</div>
-          <h3>WMS Lite — 불변 원장 · RLS 회사 격리 기반 창고 관리 SaaS</h3>
+          <h3>WMS Lite — 불변 원장 · RLS 창고 관리 SaaS</h3>
           <div class="role"><b>창고·물류 담당자</b> — 품목별 위치·수량을 관리하고 입고·피킹·포장·출고 흐름을 통제</div>
         </div>
         <div class="actions">
@@ -368,25 +400,25 @@
           <a class="act-sec" href="https://github.com/jeonking80/WMS-SaaS-Platform" target="_blank" rel="noopener">GitHub ↗</a>
         </div>
       </div>
-      <div class="flow-strip"><span class="flow-lbl">코어 구조</span> 창고 작업 화면 → Next.js API → 예약→피킹→포장→출고 상태 전이 → PostgreSQL(RLS) 현재고·이력 원장 동시 확정</div>
+      <div class="flow-strip"><span class="flow-lbl">코어 구조</span> 창고 화면 → Next.js API → 예약·피킹·포장·출고 전이 → PostgreSQL(RLS) 현재고·원장 확정</div>
       <div class="card-grid">
         <div class="card-left">
           <ul>
-            <li><b>순서 통제 · 동시성 · 회사 데이터 격리:</b> 예약→피킹→포장→출고 순서를 서버가 강제하고, 같은 창고에 변경 요청이 겹치면 순서대로 직렬 처리합니다. DB의 행 수준 보안(RLS)으로 고객사 데이터를 완전 분리했습니다.</li>
-            <li><b>과납 실물 격리 &amp; AI 권한 분리:</b> 100개 예정에 105개가 도착하면 실물 105개를 남기고 초과 5개는 보류 격리 후 다른 승인권자만 확정합니다. Claude는 조회·설명만 수행하며 품절 예측 수치도 서버가 계산합니다.</li>
+            <li><b>순서·동시성·회사 데이터 격리:</b> 예약→피킹→포장→출고 순서를 서버가 통제하고, 같은 창고에 변경 요청이 겹치면 순차 처리하며 DB RLS로 고객사별 행을 분리했습니다.</li>
+            <li><b>과납 실물 격리 &amp; AI 경계:</b> 100개 예정에 105개 도착 시 105개를 기록하고 초과 5개는 보류 격리합니다. Claude는 조회·설명만 맡고 품절 예측 수치도 서버가 계산합니다.</li>
           </ul>
-          <div class="pt-box"><span class="pt-lbl">핵심 포인트</span> 화면 구성보다 창고의 실물 수량, 전산 현재고, 이동 이력이 언제나 서로 일치하도록 맞추는 구조가 본질입니다.</div>
+          <div class="pt-box"><span class="pt-lbl">핵심 포인트</span> 화면보다 창고의 실물 수량, 전산 현재고, 이동 이력이 언제나 서로 일치하게 만드는 구조가 핵심입니다.</div>
         </div>
         <div class="card-right">
           <div>
             <div class="sec-lbl">핵심 기술</div>
             <div class="tags">
               <span class="tag">Next.js · React · TypeScript</span><span class="tag">Better Auth</span><span class="tag">PostgreSQL</span>
-              <span class="tag">RLS (행 수준 회사 격리)</span><span class="tag">Claude API (조회 전용)</span><span class="tag">Vercel · Neon</span>
+              <span class="tag">RLS (회사 격리)</span><span class="tag">Claude API (조회)</span><span class="tag">Vercel · Neon</span>
               <span class="tag">Vitest · Playwright</span>
             </div>
           </div>
-          <div class="verify-box"><b>검증 범위:</b> GitHub Actions CI 430+건(단위 375 · 시뮬레이터 55) · 공개 데모 · 창고 잠금 병목 측정 및 개선안 문서화</div>
+          <div class="verify-box"><b>검증 범위:</b> GitHub Actions CI 430+건(단위 375 · 시뮬레이터 55) · 공개 데모 · 잠금 병목 측정</div>
         </div>
       </div>
     </article>
@@ -396,7 +428,7 @@
       <div class="card-head">
         <div>
           <div class="kicker">04 · 설비 감시·제어 · 생산 실적 정산</div>
-          <h3>HMI-MES — 암호화 OPC UA 기반 설비 제어·생산 정산 시스템</h3>
+          <h3>HMI-MES — 암호화 OPC UA 설비 제어 · 정산</h3>
           <div class="role"><b>생산 작업자·설비 담당자</b> — 설비 상태 감시, 운전 제어, 알람 조치 및 생산 실적 정산 (시뮬레이터 시연)</div>
         </div>
         <div class="actions">
@@ -406,14 +438,14 @@
           <a class="act-sec" href="https://github.com/jeonking80/HMI-MES" target="_blank" rel="noopener">GitHub ↗</a>
         </div>
       </div>
-      <div class="flow-strip"><span class="flow-lbl">코어 구조</span> 설비 시뮬레이터(가상 PLC) ↔ 암호화 OPC UA ↔ I/O 게이트웨이(SQLite 버퍼) ↔ 운영 API·DB ↔ 웹 HMI/MES</div>
+      <div class="flow-strip"><span class="flow-lbl">코어 구조</span> 설비 시뮬레이터(가상 PLC) ↔ 암호화 OPC UA ↔ I/O 게이트웨이(SQLite) ↔ 운영 API·DB ↔ 웹</div>
       <div class="card-grid">
         <div class="card-left">
           <ul>
-            <li><b>DB 비공유 · 양방향 OPC UA 연동:</b> 설비 앱과 운영 앱은 서로의 DB를 직접 건드리지 않습니다. 센서 값·생산 사건은 게이트웨이가 수집해 저장하고, 제어 명령은 반대 방향으로 전달해 가상 PLC 응답을 확인합니다.</li>
-            <li><b>중복 정산 차단 · ACK 기반 버퍼:</b> 생산 사건 고유 ID로 중복 집계를 막고, 게이트웨이의 SQLite 버퍼는 운영 DB 저장이 최종 확인된 뒤에만 비워 통신이 끊겨도 실적이 누락되지 않도록 설계했습니다.</li>
+            <li><b>DB 비공유 · 양방향 OPC UA:</b> 설비 앱과 운영 앱은 서로 DB를 건드리지 않습니다. 센서·생산 사건은 게이트웨이가 수집하고, 제어 명령은 반대 방향으로 전달해 설비 응답을 확인합니다.</li>
+            <li><b>중복 정산 차단 · ACK 후 비움:</b> 사건 ID로 중복 정산을 막고, 게이트웨이 버퍼(SQLite)는 운영 DB 저장이 확인된 뒤에만 비워 통신 단절 시에도 실적이 유실되지 않습니다.</li>
           </ul>
-          <div class="pt-box"><span class="pt-lbl">핵심 포인트</span> ‘화면에서 명령을 보냈다’와 ‘설비에서 실제로 실행됐다’를 끝까지 구분합니다. 설비는 시뮬레이터지만 통신은 실제 암호화 OPC UA입니다.</div>
+          <div class="pt-box"><span class="pt-lbl">핵심 포인트</span> ‘화면에서 명령을 보냈다’와 ‘설비에서 실행됐다’를 구분합니다. 설비는 시뮬레이터지만 통신은 실제 OPC UA입니다.</div>
         </div>
         <div class="card-right">
           <div>
@@ -424,7 +456,7 @@
               <span class="tag">Vercel · Neon</span>
             </div>
           </div>
-          <div class="verify-box"><b>검증 범위:</b> CI 자동 시험 2,998건(Python 2,897 · 웹 101, 실패 0) · 30분 단절 208.3초 복구(로컬 실측) · 공개 데모</div>
+          <div class="verify-box"><b>검증 범위:</b> CI 시험 2,998건(Python 2,897 · 웹 101) · 30분 단절 208.3초 복구(로컬 실측) · 공개 데모</div>
         </div>
       </div>
     </article>
@@ -434,7 +466,7 @@
       <div class="card-head">
         <div>
           <div class="kicker">05 · 해외영업 견적 · 발주 · AI 승인 경계</div>
-          <h3>TradeFlow AI — 선박 부품 무역 견적·발주·모의 ERP 워크스페이스</h3>
+          <h3>TradeFlow AI — 무역 견적 · 발주 · 모의 ERP</h3>
           <div class="role"><b>해외영업·구매 담당자</b> — 영문 견적 요청서를 판독해 견적·발주·송장 초안 생성 (모의 ERP 검증)</div>
         </div>
         <div class="actions">
@@ -443,14 +475,14 @@
           <a class="act-sec" href="https://github.com/jeonking80/TradeFlow-AI" target="_blank" rel="noopener">GitHub ↗</a>
         </div>
       </div>
-      <div class="flow-strip"><span class="flow-lbl">코어 구조</span> 견적 요청서 → Gemini(품목 추출·사내규정 RAG·초안) → 서버 Decimal 단가·마진 계산 → 담당자 승인 → 별도 Mock ERP 반영</div>
+      <div class="flow-strip"><span class="flow-lbl">코어 구조</span> 견적 요청서 → Gemini(추출·규정 RAG·초안) → 서버 Decimal 계산 → 담당자 승인 → Mock ERP</div>
       <div class="card-grid">
         <div class="card-left">
           <ul>
-            <li><b>AI 초안 vs 서버 계산 vs 사람 승인:</b> Gemini는 문서 해석·규정 검색(RAG)·초안을 맡고, 단가·마진은 서버의 정밀(<code>Decimal</code>) 계산이, 저마진 예외 승인과 거래 확정은 권한 있는 담당자가 직접 실행합니다.</li>
-            <li><b>중복 발주 방지 &amp; 예약 실패 차단:</b> 모의 ERP에 같은 발주를 재시도해도 중복 등록되지 않게 멱등 키로 차단하고, 재고 예약이 실패하면 수주를 확정하지 않아 주문과 재고가 어긋나지 않게 설계했습니다.</li>
+            <li><b>AI 초안 vs 서버 계산 vs 승인:</b> Gemini는 문서 해석·규정 검색(RAG)·초안을 맡고 가격은 서버의 <code>Decimal</code> 계산이, 저마진 예외 승인과 거래 확정은 권한 있는 담당자가 처리합니다.</li>
+            <li><b>중복 발주·예약 실패 차단:</b> 모의 ERP에 같은 발주를 재시도해도 중복 등록되지 않게 막고, 재고 예약이 실패하면 수주를 확정하지 않아 주문·재고 불일치를 차단합니다.</li>
           </ul>
-          <div class="pt-box"><span class="pt-lbl">핵심 포인트</span> AI는 읽고 제안하지만 돈을 계산하거나 거래를 확정하지 않습니다. Gemini는 실제 API, ERP는 별도 모의 연동으로 검증했습니다.</div>
+          <div class="pt-box"><span class="pt-lbl">핵심 포인트</span> AI는 읽고 제안하지만 돈을 계산하거나 거래를 확정하지 않습니다. Gemini는 실제 API, ERP는 모의 연동입니다.</div>
         </div>
         <div class="card-right">
           <div>
@@ -461,7 +493,7 @@
               <span class="tag">Docker Compose</span><span class="tag">별도 Mock ERP</span>
             </div>
           </div>
-          <div class="verify-box"><b>검증 범위:</b> 자동 테스트 215건(Backend 186 · Mock ERP 29) · RAG Dev/Held-Out 통과 · PII 유출 0건 · 9단계 실호출</div>
+          <div class="verify-box"><b>검증 범위:</b> 테스트 215건(Backend 186 · Mock ERP 29) · RAG Dev/Held-Out 통과 · PII 유출 0 · 9단계 시연</div>
         </div>
       </div>
     </article>
