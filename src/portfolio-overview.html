@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>전우석 — 기업 IT 인프라 및 현장·업무 시스템 5대 포트폴리오 종합 요약</title>
+<title>전우석 포트폴리오 — 제조·물류 기업 전산부터 현장 시스템까지</title>
 <style>
   @page { size: A4; margin: 0; }
   :root {
@@ -13,83 +13,81 @@
     --line: #d8dee8;
     --soft: #f4f7fb;
     --brand: #0b5cad;
-    --brand-bg: #e7f1fb;
 
-    --c1: #0b5cad; --c1-bg: #eaf2fb;
-    --c2: #0f766e; --c2-bg: #e6f6f4;
-    --c3: #0369a1; --c3-bg: #e0f2fe;
-    --c4: #4338ca; --c4-bg: #eef2ff;
-    --c5: #b45309; --c5-bg: #fef3c7;
+    --c1: #0b5cad; --c1-bg: #eaf2fb; --c1-bd: #bfd6f2;
+    --c2: #0369a1; --c2-bg: #e0f2fe; --c2-bd: #bae6fd;
+    --c3: #4338ca; --c3-bg: #eef2ff; --c3-bd: #c7d2fe;
+    --c4: #0f766e; --c4-bg: #e6f6f4; --c4-bd: #b4e4de;
+    --c5: #b45309; --c5-bg: #fef3c7; --c5-bd: #fde68a;
   }
   * { box-sizing: border-box; }
   html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   body {
     margin: 0; background: #e9edf2; color: var(--ink);
     font-family: "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
-    font-size: 8.3pt; line-height: 1.44; word-break: keep-all;
+    font-size: 8.1pt; line-height: 1.4; word-break: keep-all;
   }
   .page {
-    width: 210mm; height: 297mm; padding: 9.5mm 11.5mm 8mm; margin: 0 auto;
+    width: 210mm; height: 297mm; padding: 8.5mm 11mm 7.5mm; margin: 0 auto;
     background: #fff; overflow: hidden; position: relative;
-    display: flex; flex-direction: column; gap: 2.6mm;
+    display: flex; flex-direction: column; gap: 2.1mm;
   }
   .page.first { page-break-after: always; break-after: page; }
   @media screen { .page { margin: 14px auto; box-shadow: 0 4px 24px rgba(15, 23, 42, 0.12); } }
   @media print { body { background: #fff; } .page { margin: 0; box-shadow: none; } }
 
-  h1 { margin: 0; font-size: 16pt; line-height: 1.22; letter-spacing: -0.02em; }
+  h1 { margin: 0; font-size: 15.2pt; line-height: 1.22; letter-spacing: -0.02em; }
   h2 {
-    margin: 0 0 1.3mm; font-size: 9.6pt; padding-left: 2.2mm;
-    border-left: 3px solid var(--brand); line-height: 1.25; color: var(--ink);
+    margin: 0 0 1.1mm; font-size: 9.2pt; padding-left: 2.1mm;
+    border-left: 3px solid var(--brand); line-height: 1.22; color: var(--ink);
   }
   p { margin: 0; }
-  ul { margin: 0; padding-left: 3.8mm; }
+  ul { margin: 0; padding-left: 3.6mm; }
   li { margin-bottom: 0.45mm; }
   a { text-decoration: none; font-weight: 700; }
   a:hover { text-decoration: underline; }
   code {
     font-family: "Consolas", "Noto Sans Mono CJK KR", monospace;
-    font-size: 7.2pt; background: var(--soft); border: 1px solid var(--line);
-    border-radius: 3px; padding: 0 0.6mm; color: var(--ink);
+    font-size: 7pt; background: var(--soft); border: 1px solid var(--line);
+    border-radius: 3px; padding: 0 0.5mm; color: var(--ink);
   }
   .muted { color: var(--muted); }
-  .small { font-size: 7.2pt; }
   .nowrap { white-space: nowrap; }
 
-  .head { border-bottom: 2.2px solid var(--brand); padding-bottom: 2mm; }
-  .eyebrow-row { display: flex; justify-content: space-between; align-items: center; gap: 3mm; margin-bottom: 0.5mm; }
-  .eyebrow { font-size: 7.5pt; font-weight: 700; color: var(--brand); letter-spacing: 0.05em; }
-  .top-links { display: flex; gap: 1.5mm; align-items: center; }
+  .head { border-bottom: 2px solid var(--brand); padding-bottom: 1.7mm; }
+  .eyebrow-row { display: flex; justify-content: space-between; align-items: center; gap: 3mm; margin-bottom: 0.4mm; }
+  .eyebrow { font-size: 7.3pt; font-weight: 700; color: var(--brand); letter-spacing: 0.05em; }
+  .top-links { display: flex; gap: 1.4mm; align-items: center; }
   .top-pill {
-    display: inline-flex; align-items: center; gap: 0.6mm;
-    padding: 0.5mm 2.2mm; border-radius: 99px;
+    display: inline-flex; align-items: center; gap: 0.5mm;
+    padding: 0.45mm 2.1mm; border-radius: 99px;
     background: var(--soft); border: 1px solid var(--line);
-    color: var(--ink) !important; font-size: 7pt; font-weight: 700; white-space: nowrap;
+    color: var(--ink) !important; font-size: 6.9pt; font-weight: 700; white-space: nowrap;
   }
   .top-pill.primary { background: var(--brand); border-color: var(--brand); color: #fff !important; }
-  .sub { font-size: 8.9pt; color: var(--ink-2); margin-top: 0.7mm; }
+  .sub { font-size: 8.6pt; color: var(--ink-2); margin-top: 0.55mm; }
 
   .guide-bar {
     background: #f0f6fd; border: 1px solid #bfdbfe; border-left: 3.5px solid var(--brand);
-    border-radius: 4px; padding: 1.4mm 2.5mm; font-size: 7.75pt; color: var(--ink-2);
+    border-radius: 4px; padding: 1.1mm 2.3mm; font-size: 7.45pt; color: var(--ink-2);
     display: flex; justify-content: space-between; align-items: center; gap: 2mm;
   }
   .guide-bar b { color: var(--brand); }
 
-  table.overview { width: 100%; border-collapse: collapse; font-size: 7.5pt; }
+  table.overview { width: 100%; border-collapse: collapse; font-size: 7.3pt; }
   table.overview th, table.overview td {
-    border: 1px solid var(--line); padding: 1mm 1.5mm; text-align: left; vertical-align: middle;
+    border: 1px solid var(--line); padding: 0.85mm 1.35mm; text-align: left; vertical-align: middle;
   }
-  table.overview th { background: #eaf1f9; font-weight: 700; color: var(--ink); font-size: 7.4pt; }
+  table.overview th { background: #eaf1f9; font-weight: 700; color: var(--ink); font-size: 7.2pt; }
   table.overview td.c, table.overview th.c { text-align: center; }
-  .tbl-pdf-btn {
-    display: inline-block; padding: 0.45mm 1.9mm; border-radius: 99px;
-    color: #fff !important; font-size: 6.9pt; font-weight: 700; white-space: nowrap;
+  .tbl-btn {
+    display: inline-block; padding: 0.38mm 1.7mm; border-radius: 99px;
+    color: #fff !important; font-size: 6.75pt; font-weight: 700; white-space: nowrap;
   }
 
   .card {
-    border: 1px solid var(--line); border-radius: 6px; padding: 2.1mm 2.7mm;
-    background: #fff; border-top-width: 2.6px;
+    border: 1px solid var(--line); border-radius: 6px; padding: 1.75mm 2.4mm;
+    background: #fff; border-top-width: 2.5px; display: flex; flex-direction: column; gap: 1.1mm;
   }
   .card.c1 { border-top-color: var(--c1); }
   .card.c2 { border-top-color: var(--c2); }
@@ -99,23 +97,24 @@
 
   .card-head {
     display: flex; justify-content: space-between; align-items: flex-start; gap: 2mm;
-    padding-bottom: 1.3mm; border-bottom: 1px solid #e6ebf2; margin-bottom: 1.4mm;
+    padding-bottom: 0.9mm; border-bottom: 1px solid #e6ebf2;
   }
-  .card-title-wrap { display: flex; flex-direction: column; gap: 0.35mm; }
-  .card-kicker { font-size: 7pt; font-weight: 800; letter-spacing: 0.03em; }
-  .c1 .card-kicker { color: var(--c1); }
-  .c2 .card-kicker { color: var(--c2); }
-  .c3 .card-kicker { color: var(--c3); }
-  .c4 .card-kicker { color: var(--c4); }
-  .c5 .card-kicker { color: var(--c5); }
-  .card-title { font-size: 9.8pt; font-weight: 800; color: var(--ink); line-height: 1.2; }
-  .card-role { font-size: 7.2pt; color: var(--ink-2); }
+  .card-title-wrap { display: flex; flex-direction: column; gap: 0.25mm; }
+  .card-kicker { font-size: 6.8pt; font-weight: 800; letter-spacing: 0.03em; }
+  .c1 .card-kicker, .c1 .flow-lbl, .c1 .pt-lbl { color: var(--c1); }
+  .c2 .card-kicker, .c2 .flow-lbl, .c2 .pt-lbl { color: var(--c2); }
+  .c3 .card-kicker, .c3 .flow-lbl, .c3 .pt-lbl { color: var(--c3); }
+  .c4 .card-kicker, .c4 .flow-lbl, .c4 .pt-lbl { color: var(--c4); }
+  .c5 .card-kicker, .c5 .flow-lbl, .c5 .pt-lbl { color: var(--c5); }
 
-  .card-btns { display: flex; flex-wrap: nowrap; gap: 1.2mm; align-items: center; flex-shrink: 0; }
+  .card-title { font-size: 9.4pt; font-weight: 800; color: var(--ink); line-height: 1.2; }
+  .card-role { font-size: 7.05pt; color: var(--ink-2); }
+
+  .card-btns { display: flex; flex-wrap: nowrap; gap: 1.1mm; align-items: center; flex-shrink: 0; }
   .btn-pdf {
-    display: inline-flex; align-items: center; gap: 0.6mm;
-    padding: 0.7mm 2.3mm; border-radius: 99px; color: #fff !important;
-    font-size: 7.1pt; font-weight: 700; white-space: nowrap;
+    display: inline-flex; align-items: center; gap: 0.5mm;
+    padding: 0.6mm 2.1mm; border-radius: 99px; color: #fff !important;
+    font-size: 6.95pt; font-weight: 700; white-space: nowrap;
   }
   .c1 .btn-pdf, .bg-c1 { background: var(--c1); }
   .c2 .btn-pdf, .bg-c2 { background: var(--c2); }
@@ -124,35 +123,58 @@
   .c5 .btn-pdf, .bg-c5 { background: var(--c5); }
 
   .btn-sec {
-    display: inline-flex; align-items: center; gap: 0.5mm;
-    padding: 0.6mm 1.8mm; border-radius: 99px;
+    display: inline-flex; align-items: center; gap: 0.45mm;
+    padding: 0.52mm 1.7mm; border-radius: 99px;
     background: var(--soft); border: 1px solid var(--line);
-    color: var(--ink) !important; font-size: 6.9pt; font-weight: 700; white-space: nowrap;
+    color: var(--ink) !important; font-size: 6.8pt; font-weight: 700; white-space: nowrap;
   }
 
-  .card-body { display: grid; grid-template-columns: 1.32fr 1fr; gap: 2.8mm; }
-  .sec-lbl {
-    font-size: 7.1pt; font-weight: 800; color: var(--muted);
-    letter-spacing: 0.02em; margin-bottom: 0.6mm;
+  .flow-strip {
+    border-radius: 4px; padding: 0.85mm 1.8mm; font-size: 7.15pt; line-height: 1.32;
+    border: 1px solid var(--line); background: var(--soft); color: var(--ink);
   }
-  .card-left ul { font-size: 7.45pt; line-height: 1.42; color: var(--ink-2); }
+  .c1 .flow-strip { background: #f3f8fe; border-color: var(--c1-bd); }
+  .c2 .flow-strip { background: #f0f9ff; border-color: var(--c2-bd); }
+  .c3 .flow-strip { background: #f4f5ff; border-color: var(--c3-bd); }
+  .c4 .flow-strip { background: #effaf8; border-color: var(--c4-bd); }
+  .c5 .flow-strip { background: #fffbeb; border-color: var(--c5-bd); }
+  .flow-lbl { font-weight: 800; margin-right: 1mm; }
+
+  .card-body { display: grid; grid-template-columns: 1.38fr 1fr; gap: 2.5mm; }
+  .card-left { display: flex; flex-direction: column; gap: 0.9mm; }
+  .card-left ul { font-size: 7.2pt; line-height: 1.38; color: var(--ink-2); }
   .card-left b { color: var(--ink); }
 
-  .card-right { display: flex; flex-direction: column; gap: 1.2mm; }
-  .pills { display: flex; flex-wrap: wrap; gap: 0.9mm; }
+  .pt-box {
+    border-left: 2.5px solid var(--brand); background: #f8fafc;
+    border-radius: 0 4px 4px 0; padding: 0.85mm 1.6mm; font-size: 7.1pt; line-height: 1.36; color: var(--ink);
+  }
+  .c1 .pt-box { border-left-color: var(--c1); }
+  .c2 .pt-box { border-left-color: var(--c2); }
+  .c3 .pt-box { border-left-color: var(--c3); }
+  .c4 .pt-box { border-left-color: var(--c4); }
+  .c5 .pt-box { border-left-color: var(--c5); }
+  .pt-lbl { font-weight: 800; margin-right: 0.8mm; }
+
+  .card-right { display: flex; flex-direction: column; gap: 1mm; justify-content: space-between; }
+  .sec-lbl {
+    font-size: 6.85pt; font-weight: 800; color: var(--muted);
+    letter-spacing: 0.02em; margin-bottom: 0.45mm;
+  }
+  .pills { display: flex; flex-wrap: wrap; gap: 0.75mm; }
   .pill {
-    font-size: 6.75pt; font-weight: 700; padding: 0.25mm 1.5mm; border-radius: 4px;
+    font-size: 6.55pt; font-weight: 700; padding: 0.2mm 1.35mm; border-radius: 4px;
     background: var(--soft); border: 1px solid var(--line); color: var(--ink);
   }
-  .c1 .pill { background: var(--c1-bg); border-color: #bfd6f2; color: #0a498a; }
-  .c2 .pill { background: var(--c2-bg); border-color: #b4e4de; color: #0c5e57; }
-  .c3 .pill { background: var(--c3-bg); border-color: #bae6fd; color: #075985; }
-  .c4 .pill { background: var(--c4-bg); border-color: #c7d2fe; color: #3730a3; }
-  .c5 .pill { background: var(--c5-bg); border-color: #fde68a; color: #92400e; }
+  .c1 .pill { background: var(--c1-bg); border-color: var(--c1-bd); color: #0a498a; }
+  .c2 .pill { background: var(--c2-bg); border-color: var(--c2-bd); color: #075985; }
+  .c3 .pill { background: var(--c3-bg); border-color: var(--c3-bd); color: #3730a3; }
+  .c4 .pill { background: var(--c4-bg); border-color: var(--c4-bd); color: #0c5e57; }
+  .c5 .pill { background: var(--c5-bg); border-color: var(--c5-bd); color: #92400e; }
 
   .verify-box {
     background: var(--soft); border: 1px solid var(--line); border-radius: 4px;
-    padding: 1.2mm 1.8mm; font-size: 7.2pt; line-height: 1.4; color: var(--ink-2);
+    padding: 0.95mm 1.5mm; font-size: 6.95pt; line-height: 1.36; color: var(--ink-2);
   }
   .verify-box b { color: var(--ink); }
 
@@ -160,26 +182,26 @@
 
   .p2-head {
     display: flex; justify-content: space-between; align-items: center;
-    border-bottom: 1.6px solid var(--brand); padding-bottom: 1.3mm;
+    border-bottom: 1.6px solid var(--brand); padding-bottom: 1.1mm;
   }
-  .p2-title { font-size: 8.8pt; font-weight: 700; color: var(--ink); }
+  .p2-title { font-size: 8.6pt; font-weight: 700; color: var(--ink); }
 
-  .principles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2mm; }
-  .pr-box {
+  .focus-strip { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.7mm; }
+  .fc-box {
     border: 1px solid var(--line); border-radius: 5px; background: var(--soft);
-    padding: 1.5mm 2mm;
+    padding: 1.2mm 1.5mm; text-align: center;
   }
-  .pr-box .t { font-size: 7.6pt; font-weight: 800; color: var(--brand); margin-bottom: 0.4mm; }
-  .pr-box .d { font-size: 7pt; color: var(--ink-2); line-height: 1.38; }
+  .fc-box .n { font-size: 7.25pt; font-weight: 800; color: var(--ink); margin-bottom: 0.25mm; }
+  .fc-box .d { font-size: 6.95pt; font-weight: 700; }
 
   .honest-note {
     border: 1px solid #cbd5e1; border-left: 3px solid var(--muted); border-radius: 4px;
-    background: #f8fafc; padding: 1.3mm 2.2mm; font-size: 7.15pt; color: var(--ink-2); line-height: 1.38;
+    background: #f8fafc; padding: 1.1mm 2mm; font-size: 6.95pt; color: var(--ink-2); line-height: 1.36;
   }
 
   .foot {
-    margin-top: auto; border-top: 1px solid var(--line); padding-top: 1.2mm;
-    display: flex; justify-content: space-between; font-size: 7pt; color: var(--muted);
+    margin-top: auto; border-top: 1px solid var(--line); padding-top: 1mm;
+    display: flex; justify-content: space-between; font-size: 6.9pt; color: var(--muted);
   }
 </style>
 </head>
@@ -189,106 +211,103 @@
 <section class="page first">
   <header class="head">
     <div class="eyebrow-row">
-      <div class="eyebrow">PORTFOLIO OVERVIEW · 전우석 (jeonking@gmail.com) · 1인 설계·구축·검증</div>
+      <div class="eyebrow">PORTFOLIO · 전우석 (jeonking@gmail.com) · 1인 기획·설계·검증</div>
       <div class="top-links">
-        <a class="top-pill primary" href="https://jeonking80.github.io/portfolio/">🌐 온라인 허브 ↗</a>
+        <a class="top-pill primary" href="https://jeonking80.github.io/portfolio/">🌐 온라인 포트폴리오 ↗</a>
         <a class="top-pill" href="https://github.com/jeonking80">GitHub ↗</a>
       </div>
     </div>
-    <h1>기업 IT 인프라 및 현장·업무 시스템 포트폴리오 종합 요약</h1>
-    <div class="sub">전산 인프라부터 생산·품질·창고·해외영업까지 — 업무별 역할·기술 스택·아키텍처 통제 구조를 한눈에 정리한 5대 포트폴리오</div>
+    <h1>전우석 포트폴리오 — 제조·물류 기업 전산부터 현장 시스템까지</h1>
+    <div class="sub">인프라 · 품질 · 창고 · 설비 · 해외영업 업무의 사고를 방화벽·DB·서버 구조로 막도록 설계·검증했습니다.</div>
   </header>
 
   <div class="guide-bar">
-    <span><b>열람 안내:</b> 각 프로젝트의 <b>[2쪽 상세 PDF ↗]</b>를 클릭하면 아키텍처·핵심 화면·트러블슈팅·검증 결과가 담긴 2쪽 요약 문서가 브라우저에서 바로 열립니다.</span>
-    <span class="nowrap"><b>시연 영상 · 데모 · GitHub</b> 병행 제공</span>
+    <span><b>안내:</b> 각 프로젝트의 <b>[상세 내용 ↗]</b>을 클릭하면 아키텍처·실제 화면·검증 근거가 담긴 상세 문서가 브라우저에서 바로 열립니다.</span>
+    <span class="nowrap"><b>시연 영상 · 공개 데모 · GitHub</b> 병행 제공</span>
   </div>
 
   <div>
-    <h2>5대 포트폴리오 한눈에 보기 (담당자 · 하는 일 · 기술 · 상세 문서)</h2>
+    <h2>프로젝트 한눈에 보기</h2>
     <table class="overview">
       <colgroup>
-        <col style="width:14%"><col style="width:15%"><col style="width:41%"><col style="width:19%"><col style="width:11%">
+        <col style="width:13%"><col style="width:15%"><col style="width:45%"><col style="width:16%"><col style="width:11%">
       </colgroup>
       <thead>
-        <tr><th>프로젝트</th><th>대상 사용자</th><th>핵심 역할 (쉬운 설명)</th><th>대표 기술</th><th class="c">상세 문서</th></tr>
+        <tr><th>프로젝트</th><th>대상 사용자</th><th>무엇을 하는 시스템인가</th><th>핵심 초점</th><th class="c">상세 내용</th></tr>
       </thead>
       <tbody>
         <tr>
           <td><b>IT Ops Lab</b></td>
           <td class="nowrap">전산 담당자</td>
-          <td>서버·네트워크·계정 상태를 보고, 공유폴더 접속 장애를 찾아 복구</td>
-          <td>Hyper-V 8VM · OPNsense · AD · FastAPI</td>
-          <td class="c"><a class="tbl-pdf-btn bg-c1" href="https://jeonking80.github.io/portfolio/pdfs/it-ops-lab-2p.pdf">2쪽 PDF ↗</a></td>
-        </tr>
-        <tr>
-          <td><b>HMI-MES</b></td>
-          <td class="nowrap">생산 작업자·설비 담당자</td>
-          <td>설비 상태를 보고, 작업을 제어하고, 알람·생산 실적을 확인 <i>(시뮬레이터 시연)</i></td>
-          <td>Python · OPC UA · React 19 · PostgreSQL</td>
-          <td class="c"><a class="tbl-pdf-btn bg-c2" href="https://jeonking80.github.io/portfolio/pdfs/hmi-mes-2p.pdf">2쪽 PDF ↗</a></td>
+          <td>서버·네트워크·계정 상태를 확인하고 공유폴더 접속 장애를 진단·복구</td>
+          <td class="nowrap">접근 통제 · 장애 복구</td>
+          <td class="c"><a class="tbl-btn bg-c1" href="https://jeonking80.github.io/portfolio/pdfs/it-ops-lab.pdf">상세 보기 ↗</a></td>
         </tr>
         <tr>
           <td><b>QC Trace</b></td>
           <td class="nowrap">품질 검사자·출하 담당자</td>
-          <td>검사 결과를 기록하고, 합격·승인 수량만 출하 <i>(예: 95 합격 시 100 출하 차단)</i></td>
-          <td>.NET 8 · SQL Server SP · Docker</td>
-          <td class="c"><a class="tbl-pdf-btn bg-c3" href="https://jeonking80.github.io/portfolio/pdfs/qc-trace-2p.pdf">2쪽 PDF ↗</a></td>
+          <td>검사 결과를 기록하고 합격·승인 수량만 출하 <i>(95 합격 시 100 출하 차단)</i></td>
+          <td class="nowrap">검사 · 출하 규칙</td>
+          <td class="c"><a class="tbl-btn bg-c2" href="https://jeonking80.github.io/portfolio/pdfs/qc-trace.pdf">상세 보기 ↗</a></td>
         </tr>
         <tr>
           <td><b>WMS Lite</b></td>
           <td class="nowrap">창고·물류 담당자</td>
-          <td>물건이 어디에 몇 개 있는지 관리하고, 입고·피킹·포장·출고를 처리</td>
-          <td>Next.js 16 · PostgreSQL RLS · Claude</td>
-          <td class="c"><a class="tbl-pdf-btn bg-c4" href="https://jeonking80.github.io/portfolio/pdfs/wms-lite-2p.pdf">2쪽 PDF ↗</a></td>
+          <td>품목별 위치·수량을 관리하고 입고·피킹·포장·출고 흐름을 통제</td>
+          <td class="nowrap">실물 · 재고 일치</td>
+          <td class="c"><a class="tbl-btn bg-c3" href="https://jeonking80.github.io/portfolio/pdfs/wms-lite.pdf">상세 보기 ↗</a></td>
+        </tr>
+        <tr>
+          <td><b>HMI-MES</b></td>
+          <td class="nowrap">생산 작업자·설비 담당자</td>
+          <td>설비 감시·운전 제어·알람·생산 실적 정산 <i>(시뮬레이터 시연)</i></td>
+          <td class="nowrap">설비 명령 · 실적</td>
+          <td class="c"><a class="tbl-btn bg-c4" href="https://jeonking80.github.io/portfolio/pdfs/hmi-mes.pdf">상세 보기 ↗</a></td>
         </tr>
         <tr>
           <td><b>TradeFlow AI</b></td>
           <td class="nowrap">해외영업·구매 담당자</td>
-          <td>견적 요청서를 읽고 견적·발주·송장 초안을 만듦 <i>(ERP 연동은 모의 검증)</i></td>
-          <td>Next.js · FastAPI · pgvector · Gemini</td>
-          <td class="c"><a class="tbl-pdf-btn bg-c5" href="https://jeonking80.github.io/portfolio/pdfs/tradeflow-ai-2p.pdf">2쪽 PDF ↗</a></td>
+          <td>영문 견적요청서를 판독해 견적·발주·송장 초안 생성 <i>(모의 ERP 검증)</i></td>
+          <td class="nowrap">AI · 승인 경계</td>
+          <td class="c"><a class="tbl-btn bg-c5" href="https://jeonking80.github.io/portfolio/pdfs/tradeflow-ai.pdf">상세 보기 ↗</a></td>
         </tr>
       </tbody>
     </table>
   </div>
 
   <div>
-    <h2>5대 시스템 기업 업무 영역 배치도 (인프라 기반 + 현장·업무 4영역)</h2>
-    <svg viewBox="0 0 720 100" width="100%" role="img" aria-label="5대 시스템 기업 업무 영역 배치도">
-      <!-- Top Row: 4 Operational Domains -->
-      <rect x="6" y="4" width="168" height="44" rx="6" fill="#e6f6f4" stroke="#0f766e" stroke-width="1.2"/>
-      <text x="90" y="20" text-anchor="middle" font-size="9" font-weight="700" fill="#0c5e57">02 · 생산·설비 (HMI-MES)</text>
-      <text x="90" y="33" text-anchor="middle" font-size="7.4" fill="#334155">설비 감시·제어 · 알람 · 작업실적</text>
-      <text x="90" y="43" text-anchor="middle" font-size="6.8" fill="#0f766e">암호화 OPC UA · 시뮬레이터 분리</text>
+    <h2>업무 영역별 시스템 구성</h2>
+    <svg viewBox="0 0 720 88" width="100%" role="img" aria-label="업무 영역별 시스템 구성도">
+      <rect x="6" y="3" width="168" height="40" rx="6" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.2"/>
+      <text x="90" y="18" text-anchor="middle" font-size="8.7" font-weight="700" fill="#075985">02 · 품질·출하 (QC Trace)</text>
+      <text x="90" y="30" text-anchor="middle" font-size="7.1" fill="#334155">LOT 검사 · 본인승인·과출하 차단</text>
+      <text x="90" y="39" text-anchor="middle" font-size="6.6" fill="#0369a1">SQL Server 저장 프로시저 단일 통제</text>
 
-      <rect x="186" y="4" width="168" height="44" rx="6" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.2"/>
-      <text x="270" y="20" text-anchor="middle" font-size="9" font-weight="700" fill="#075985">03 · 품질·출하 (QC Trace)</text>
-      <text x="270" y="33" text-anchor="middle" font-size="7.4" fill="#334155">LOT 검사 · 본인승인·과출하 차단</text>
-      <text x="270" y="43" text-anchor="middle" font-size="6.8" fill="#0369a1">SQL Server SP + 불변 Ledger</text>
+      <rect x="186" y="3" width="168" height="40" rx="6" fill="#eef2ff" stroke="#4338ca" stroke-width="1.2"/>
+      <text x="270" y="18" text-anchor="middle" font-size="8.7" font-weight="700" fill="#3730a3">03 · 창고·물류 (WMS Lite)</text>
+      <text x="270" y="30" text-anchor="middle" font-size="7.1" fill="#334155">실물·장부 일치 · 과납 격리 · 출고</text>
+      <text x="270" y="39" text-anchor="middle" font-size="6.6" fill="#4338ca">PostgreSQL RLS · 불변 원장</text>
 
-      <rect x="366" y="4" width="168" height="44" rx="6" fill="#eef2ff" stroke="#4338ca" stroke-width="1.2"/>
-      <text x="450" y="20" text-anchor="middle" font-size="9" font-weight="700" fill="#3730a3">04 · 창고·물류 (WMS Lite)</text>
-      <text x="450" y="33" text-anchor="middle" font-size="7.4" fill="#334155">위치별 재고 · 입출고 · 관제타워</text>
-      <text x="450" y="43" text-anchor="middle" font-size="6.8" fill="#4338ca">FORCE RLS + 7지표 불변 원장</text>
+      <rect x="366" y="3" width="168" height="40" rx="6" fill="#e6f6f4" stroke="#0f766e" stroke-width="1.2"/>
+      <text x="450" y="18" text-anchor="middle" font-size="8.7" font-weight="700" fill="#0c5e57">04 · 생산·설비 (HMI-MES)</text>
+      <text x="450" y="30" text-anchor="middle" font-size="7.1" fill="#334155">설비 감시·제어 · 알람 · 작업실적</text>
+      <text x="450" y="39" text-anchor="middle" font-size="6.6" fill="#0f766e">시뮬레이터 ↔ 실제 암호화 OPC UA</text>
 
-      <rect x="546" y="4" width="168" height="44" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.2"/>
-      <text x="630" y="20" text-anchor="middle" font-size="9" font-weight="700" fill="#92400e">05 · 해외영업·구매 (TradeFlow AI)</text>
-      <text x="630" y="33" text-anchor="middle" font-size="7.4" fill="#334155">영문 RFQ 판독 · 견적/PO/CI 초안</text>
-      <text x="630" y="43" text-anchor="middle" font-size="6.8" fill="#b45309">AI/서버계산/승인 분리 + Mock ERP</text>
+      <rect x="546" y="3" width="168" height="40" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.2"/>
+      <text x="630" y="18" text-anchor="middle" font-size="8.7" font-weight="700" fill="#92400e">05 · 해외영업 (TradeFlow AI)</text>
+      <text x="630" y="30" text-anchor="middle" font-size="7.1" fill="#334155">견적서 해석 · 단가·승인 · 모의 발주</text>
+      <text x="630" y="39" text-anchor="middle" font-size="6.6" fill="#b45309">Gemini 판독/초안 · 서버 계산 분리</text>
 
-      <!-- Connectors down to Infrastructure Layer -->
-      <line x1="90" y1="48" x2="90" y2="57" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="2 2"/>
-      <line x1="270" y1="48" x2="270" y2="57" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="2 2"/>
-      <line x1="450" y1="48" x2="450" y2="57" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="2 2"/>
-      <line x1="630" y1="48" x2="630" y2="57" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="2 2"/>
+      <line x1="90" y1="43" x2="90" y2="51" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="2 2"/>
+      <line x1="270" y1="43" x2="270" y2="51" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="2 2"/>
+      <line x1="450" y1="43" x2="450" y2="51" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="2 2"/>
+      <line x1="630" y1="43" x2="630" y2="51" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="2 2"/>
 
-      <!-- Foundation Row: Infrastructure -->
-      <rect x="6" y="57" width="708" height="28" rx="6" fill="#eaf2fb" stroke="#0b5cad" stroke-width="1.4"/>
-      <text x="360" y="70" text-anchor="middle" font-size="9" font-weight="700" fill="#0b5cad">01 · 사내 전산 인프라·보안·백업·복구 기반 (IT Ops Lab)</text>
-      <text x="360" y="81" text-anchor="middle" font-size="7.3" fill="#334155">Hyper-V 8대 VM · OPNsense 8-VLAN 망분리(OT/창고/DB/사무/VPN) · AD/RBAC/SACL · 비도메인 Pull 백업 · DR 3종 · 운영 포털</text>
+      <rect x="6" y="51" width="708" height="25" rx="5" fill="#eaf2fb" stroke="#0b5cad" stroke-width="1.3"/>
+      <text x="360" y="62.5" text-anchor="middle" font-size="8.6" font-weight="700" fill="#0b5cad">01 · 사내 전산 운영 인프라 (IT Ops Lab)</text>
+      <text x="360" y="72.5" text-anchor="middle" font-size="7" fill="#334155">OPNsense 망분리(사무·서버·DB·설비·창고 VLAN) · AD/SMB·NTFS 이중 권한 · 비도메인 Pull 백업 · DR 3종 · 운영 포털</text>
 
-      <text x="360" y="96" text-anchor="middle" font-size="6.9" fill="#64748b">※ 5개 시스템은 각 업무 영역별로 독립 설계·구축·검증한 개별 포트폴리오입니다 (단일 통합 운영 ERP 아님 · 가상화 랩/시뮬레이터/모의 ERP 실증).</text>
+      <text x="360" y="85" text-anchor="middle" font-size="6.7" fill="#64748b">※ 각 프로젝트는 업무 영역별로 독립 설계·검증한 포트폴리오이며 단일 통합 상용 ERP가 아닙니다 (가상 실습망·시뮬레이터·모의 ERP 실증).</text>
     </svg>
   </div>
 
@@ -296,83 +315,78 @@
   <article class="card c1">
     <div class="card-head">
       <div class="card-title-wrap">
-        <div class="card-kicker">01 · 사내 전산 인프라 · 보안 · 재해복구</div>
-        <div class="card-title">IT Ops Lab — Hyper-V 8-VLAN 인프라 · 장애·DR 운영 자동화</div>
-        <div class="card-role"><b>전산 담당자</b> — 서버·네트워크·계정 상태를 보고, 공유폴더 접속 장애를 찾아 복구</div>
+        <div class="card-kicker">01 · 사내 전산 운영 · 접근 통제 · 장애 복구</div>
+        <div class="card-title">IT Ops Lab — 사내 네트워크 분리 · 권한 통제 · DR 복구 자동화</div>
+        <div class="card-role"><b>전산 담당자</b> — 서버·네트워크·계정 상태를 확인하고 공유폴더 접속 장애를 진단·복구</div>
       </div>
       <div class="card-btns">
-        <a class="btn-pdf" href="https://jeonking80.github.io/portfolio/pdfs/it-ops-lab-2p.pdf">📄 2쪽 상세 PDF ↗</a>
+        <a class="btn-pdf" href="https://jeonking80.github.io/portfolio/pdfs/it-ops-lab.pdf">📄 상세 내용 ↗</a>
         <a class="btn-sec" href="https://jeonking80.github.io/corp-it-ops-lab/">▶ 시연 영상 ↗</a>
         <a class="btn-sec" href="https://github.com/jeonking80/corp-it-ops-lab">GitHub ↗</a>
       </div>
     </div>
+    <div class="flow-strip"><span class="flow-lbl">코어 구조</span> 운영 포털(웹) → FastAPI → PowerShell Direct · SSH → Hyper-V 8대 VM / OPNsense 방화벽 / AD·파일·DB 서버</div>
     <div class="card-body">
       <div class="card-left">
-        <div class="sec-lbl">시스템 구조 및 핵심 통제</div>
         <ul>
-          <li><b>OPNsense 8-VLAN 망 분리:</b> 관리·서버·DB·사무·현장 OT·보세창고·게스트·WireGuard VPN을 802.1Q 트렁크로 격리하고 인터페이스별 <b>Default Deny</b> 적용(현장 OT·창고 인터넷 차단, PC→DB 1433 차단).</li>
-          <li><b>AD · 최소 권한(RBAC) · SACL 감사:</b> AD 보안 그룹 6개와 7개 공유폴더 상속 차단을 자동화하고 기밀 폴더 감사(4663/4670)와 입·퇴사 직무 분리(SoD)를 적용. 장애 복구 시 누락 권한 1건만 최소 복원.</li>
-          <li><b>비도메인 Pull 백업 &amp; 통합 포털:</b> 도메인 비가입(WORKGROUP) <code>CORP-BK-01</code>이 파일·ACL·SQL 백업을 당겨와 무결성 보호. FastAPI(27 API)·PowerShell Direct·SSH 포털에서 VM·DR 3종 실행.</li>
+          <li><b>구역별 망 분리 · 이중 파일 권한:</b> OPNsense로 사무·서버·DB·설비·창고 등 8개 VLAN을 나누어 필요한 통신만 허용(67/67 통과)하고, AD 계정·그룹과 <b>SMB 공유 권한 + NTFS 권한</b>으로 파일 접근을 이중 통제했습니다.</li>
+          <li><b>별도 감시·격리 백업 · 복구 실증:</b> Uptime Kuma 감시와 도메인 미가입(<code>WORKGROUP</code>) 백업 서버를 분리 운영하며, 파일·ACL(<code>11.8초</code>), SQL DB(<code>9.3초</code>), 방화벽 설정(<code>2분 29초</code>, 무손실) 복구를 각각 시험했습니다.</li>
         </ul>
+        <div class="pt-box"><span class="pt-lbl">핵심 포인트</span> 웹 포털은 여러 도구를 한곳에서 조회·조작하는 화면이며, 실제 차단은 방화벽과 서버가 수행합니다. (검증: Windows 11 단일 PC 가상 실습망)</div>
       </div>
       <div class="card-right">
         <div>
-          <div class="sec-lbl">주요 기술 스택</div>
+          <div class="sec-lbl">핵심 기술</div>
           <div class="pills">
-            <span class="pill">Hyper-V (8 VMs)</span><span class="pill">OPNsense 26.7</span><span class="pill">WireGuard</span>
-            <span class="pill">AD DS · GPO · DNS</span><span class="pill">NTFS RBAC · SACL</span><span class="pill">SQL Server 2022</span>
-            <span class="pill">Uptime Kuma · Webhook</span><span class="pill">FastAPI · PowerShell · Pester</span>
+            <span class="pill">Windows 11 · Hyper-V</span><span class="pill">OPNsense · VLAN</span><span class="pill">Active Directory · GPO</span>
+            <span class="pill">SMB · NTFS 권한</span><span class="pill">PowerShell · SSH</span><span class="pill">FastAPI</span>
+            <span class="pill">Uptime Kuma</span><span class="pill">SQL Server 2022</span>
           </div>
         </div>
-        <div class="verify-box">
-          <b>실기 검증 (단일 PC Hyper-V 랩):</b> 방화벽 매트릭스 <b>67/67 PASS</b> · 7공유 ACL 불일치 <b>0건</b> · Kuma <b>7/7</b> · Pester <b>86/86</b> · <b>DR-01(11.8s)·DR-02(9.3s)·DR-03(149.2s, RPO 0)</b> 실측 통과
-        </div>
+        <div class="verify-box"><b>실기 검증:</b> 방화벽 매트릭스 67/67 PASS · 7개 공유폴더 ACL 불일치 0건 · Kuma 7/7 · Pester 86/86 · DR 3종 실측 통과</div>
       </div>
     </div>
   </article>
 
-  <!-- CARD 02: HMI-MES -->
+  <!-- CARD 02: QC TRACE -->
   <article class="card c2">
     <div class="card-head">
       <div class="card-title-wrap">
-        <div class="card-kicker">02 · 생산 현장 감시제어 · 설비 실행</div>
-        <div class="card-title">HMI-MES — 암호화 OPC UA 설비 감시·제어 및 작업실적 정산</div>
-        <div class="card-role"><b>생산 작업자·설비 담당자</b> — 설비 상태 감시, 작업 제어, 알람·생산 실적 확인 <i>(시뮬레이터 시연)</i></div>
+        <div class="card-kicker">02 · 제조 품질 검사 · 승인 · 출하 수량 통제</div>
+        <div class="card-title">QC Trace — LOT 검사·승인·출하 이력 및 DB 규칙 강제</div>
+        <div class="card-role"><b>품질 검사자·출하 담당자</b> — 검사 결과를 기록하고 합격·승인 수량만 출하 (95 합격 시 100 출하 차단)</div>
       </div>
       <div class="card-btns">
-        <a class="btn-pdf" href="https://jeonking80.github.io/portfolio/pdfs/hmi-mes-2p.pdf">📄 2쪽 상세 PDF ↗</a>
-        <a class="btn-sec" href="https://hmi-mes.vercel.app/portfolio/demo.html">▶ 시연 영상 ↗</a>
-        <a class="btn-sec" href="https://hmi-mes.vercel.app/">공개 데모 ↗</a>
-        <a class="btn-sec" href="https://github.com/jeonking80/HMI-MES">GitHub ↗</a>
+        <a class="btn-pdf" href="https://jeonking80.github.io/portfolio/pdfs/qc-trace.pdf">📄 상세 내용 ↗</a>
+        <a class="btn-sec" href="https://jeonking80.github.io/QC-Trace-Demo/">▶ 시연 영상 ↗</a>
+        <a class="btn-sec" href="https://github.com/jeonking80/QC-Trace-Demo">GitHub ↗</a>
       </div>
     </div>
+    <div class="flow-strip"><span class="flow-lbl">코어 구조</span> 검사·승인·출하 화면 → ASP.NET Core → SQL Server 저장 프로시저(트랜잭션) → 현재 수량 갱신 + 불변 이력 동시 기록</div>
     <div class="card-body">
       <div class="card-left">
-        <div class="sec-lbl">시스템 구조 및 핵심 통제</div>
         <ul>
-          <li><b>운영 앱(App A) ↔ 설비 시뮬레이터(App B) 완전 분리:</b> 두 앱이 DB·메모리를 공유하지 않고 <code>asyncua</code> <b>OPC UA(Basic256Sha256 서명·암호화)</b>와 커밋 ACK 기반 HTTPS API로만 연동.</li>
-          <li><b>명령 접수·실행 분리 &amp; 단절 불명 처리:</b> 제어 명령의 최종 허용은 가상 Master PLC가 판정하고 원래 <code>command_id</code>로 결과 추적. 통신 단절 구간을 0이나 정상으로 메우지 않고 <code>UNKNOWN</code>으로 보존.</li>
-          <li><b>중복 사건 차단 · 작업지시 정산:</b> I/O 게이트웨이 SQLite FIFO 버퍼 + 정렬된 권고 잠금으로 중복 사건을 배제하고 재공 0 · 최종 대조 완료 후에만 다음 작업으로 전환.</li>
+          <li><b>저장 프로시저 단일 경로 &amp; 쓰기 차단:</b> 조회는 EF Core, 핵심 수량 변경은 저장 프로시저만 통과합니다. 앱 계정(<code>qctrace_app</code>)은 수량·이력 테이블에 직접 쓸 수 없어 화면을 우회해도 규칙을 넘을 수 없습니다.</li>
+          <li><b>현장 사고 차단 &amp; 비파괴 정정:</b> 본인 검사 LOT 승인, 승인량 초과 출하, 동일 요청 중복 반영을 DB에서 막습니다. 정정 시에도 과거 기록을 덮어쓰지 않고 새 이력으로 남기며 외부 대조 콘솔이 합계를 재검증합니다.</li>
         </ul>
+        <div class="pt-box"><span class="pt-lbl">핵심 포인트</span> 화면 버튼만 막는 게 아니라 DB 단계까지 가도 95개 승인에 100개 출하는 실패하도록 강제했습니다. (검증: 실제 SQL Server 컨테이너)</div>
       </div>
       <div class="card-right">
         <div>
-          <div class="sec-lbl">주요 기술 스택</div>
+          <div class="sec-lbl">핵심 기술</div>
           <div class="pills">
-            <span class="pill">Python 3.12 · FastAPI</span><span class="pill">asyncua (OPC UA)</span><span class="pill">React 19 · TypeScript</span>
-            <span class="pill">PostgreSQL 17 · Alembic</span><span class="pill">SQLite FIFO</span><span class="pill">WebSocket / 폴링</span>
-            <span class="pill">Playwright · Docker</span><span class="pill">Vercel + Neon</span>
+            <span class="pill">C# · .NET 8</span><span class="pill">ASP.NET Razor Pages</span><span class="pill">Minimal API</span>
+            <span class="pill">EF Core (조회)</span><span class="pill">SQL Server 2022</span><span class="pill">저장 프로시저 · 트랜잭션</span>
+            <span class="pill">ClosedXML</span><span class="pill">Docker · Testcontainers</span>
           </div>
         </div>
-        <div class="verify-box">
-          <b>검증 범위 (시뮬레이터 기반):</b> CI 자동 시험 <b>Python 2,897 + 웹 101건</b> 0 실패 · PostgreSQL 테이블 62/트리거 48 · 로컬 실측 30분 단절 복구 <b>208.3초</b> · 공개 데모 3건 정산 완료
-        </div>
+        <div class="verify-box"><b>자동 검증:</b> 규칙 81 + 실제 SQL 통합 156 + Playwright E2E 7건 · 동시 20건 경합 통과 · 독립 대조 불일치 0건</div>
       </div>
     </div>
   </article>
 
   <div class="foot">
-    <span>전우석 · 기업 IT 인프라 및 현장·업무 시스템 5대 포트폴리오 종합 요약</span>
+    <span>전우석 포트폴리오 — 제조·물류 기업 전산부터 현장 시스템까지</span>
     <span>1 / 2</span>
   </div>
 </section>
@@ -380,88 +394,85 @@
 <!-- ======================== PAGE 2 ======================== -->
 <section class="page">
   <div class="p2-head">
-    <div class="p2-title">5대 포트폴리오 상세 — 품질 · 창고 · 해외영업 및 공통 설계 원칙 (계속)</div>
+    <div class="p2-title">전우석 포트폴리오 — 창고 · 설비 · 해외영업 상세 및 핵심 초점</div>
     <div class="top-links">
-      <a class="top-pill primary" href="https://jeonking80.github.io/portfolio/">🌐 온라인 허브 ↗</a>
+      <a class="top-pill primary" href="https://jeonking80.github.io/portfolio/">🌐 온라인 포트폴리오 ↗</a>
       <a class="top-pill" href="https://github.com/jeonking80">GitHub ↗</a>
     </div>
   </div>
 
-  <!-- CARD 03: QC TRACE -->
+  <!-- CARD 03: WMS LITE -->
   <article class="card c3">
     <div class="card-head">
       <div class="card-title-wrap">
-        <div class="card-kicker">03 · 품질 검사 · 승인 · 출하 수량 통제</div>
-        <div class="card-title">QC Trace — 제조 LOT 검사·출하 이력 및 DB 규칙 강제 시스템</div>
-        <div class="card-role"><b>품질 검사자·출하 담당자</b> — 검사 결과를 기록하고, 합격·승인 수량만 출하 <i>(예: 95 합격 시 100 출하 차단)</i></div>
+        <div class="card-kicker">03 · 창고 · 재고 정합성 · 멀티테넌트 운영</div>
+        <div class="card-title">WMS Lite — 불변 원장 · RLS 회사 격리 기반 창고 관리 SaaS</div>
+        <div class="card-role"><b>창고·물류 담당자</b> — 품목별 위치·수량을 관리하고 입고·피킹·포장·출고 흐름을 통제</div>
       </div>
       <div class="card-btns">
-        <a class="btn-pdf" href="https://jeonking80.github.io/portfolio/pdfs/qc-trace-2p.pdf">📄 2쪽 상세 PDF ↗</a>
-        <a class="btn-sec" href="https://jeonking80.github.io/QC-Trace-Demo/">▶ 시연 영상 ↗</a>
-        <a class="btn-sec" href="https://github.com/jeonking80/QC-Trace-Demo">GitHub ↗</a>
-      </div>
-    </div>
-    <div class="card-body">
-      <div class="card-left">
-        <div class="sec-lbl">시스템 구조 및 핵심 통제</div>
-        <ul>
-          <li><b>저장 프로시저 11개 단일 쓰기 &amp; 최소 권한 계정:</b> 앱 계정(<code>qctrace_app</code>)은 테이블 직접 쓰기를 <code>DENY</code>(오류 229)하고 오직 <code>EXEC SP</code>만 허용해 UI 우회 API 호출에도 DB 규칙(R1~R11)이 작동.</li>
-          <li><b>본인 승인 차단(R5) · 과출하 차단(R7):</b> 검사자가 직접 판정한 LOT은 승인 차단. <code>UPDLOCK, ROWLOCK</code> 행 잠금 + <code>SHA-256 Idempotency-Key</code>로 동시 출하 시에도 승인 잔량 초과(95→100)를 즉시 거절.</li>
-          <li><b>불변 원장 · 자동화 · 앱 밖 대조:</b> <code>Ledger</code> 트리거가 수정·삭제를 거부하며, Hosted Service(<code>QcAutomation</code>)가 1분 지연탐지·08:00 엑셀 생성, 외부 콘솔 <code>tools/Reconcile</code>이 수량 일치 재검증.</li>
-        </ul>
-      </div>
-      <div class="card-right">
-        <div>
-          <div class="sec-lbl">주요 기술 스택</div>
-          <div class="pills">
-            <span class="pill">.NET 8 LTS (C#)</span><span class="pill">ASP.NET Core Razor</span><span class="pill">Minimal API</span>
-            <span class="pill">EF Core (조회)</span><span class="pill">SQL Server 2022 SP</span><span class="pill">ASP.NET Identity (5역할)</span>
-            <span class="pill">ClosedXML</span><span class="pill">Testcontainers · Playwright</span>
-          </div>
-        </div>
-        <div class="verify-box">
-          <b>검증 범위 (로컬 Docker · 가상 데이터):</b> 규칙 <b>81</b> + 실제 SQL Server 통합 <b>156</b> + E2E <b>7건</b> 통과 · 동시 20건 멱등/경합 시험 통과 · 독립 대조 33건 불일치 <b>0건</b>
-        </div>
-      </div>
-    </div>
-  </article>
-
-  <!-- CARD 04: WMS LITE -->
-  <article class="card c4">
-    <div class="card-head">
-      <div class="card-title-wrap">
-        <div class="card-kicker">04 · 창고 입출고 · 멀티테넌트 SaaS 관제</div>
-        <div class="card-title">WMS Lite — 7지표 불변 원장 · RLS 기반 창고 운영 관제 SaaS</div>
-        <div class="card-role"><b>창고·물류 담당자</b> — 물건이 어디에 몇 개 있는지 관리하고, 입고·피킹·포장·출고를 처리</div>
-      </div>
-      <div class="card-btns">
-        <a class="btn-pdf" href="https://jeonking80.github.io/portfolio/pdfs/wms-lite-2p.pdf">📄 2쪽 상세 PDF ↗</a>
+        <a class="btn-pdf" href="https://jeonking80.github.io/portfolio/pdfs/wms-lite.pdf">📄 상세 내용 ↗</a>
         <a class="btn-sec" href="https://wms-saa-s-platform.vercel.app/portfolio/demo.html">▶ 시연 영상 ↗</a>
         <a class="btn-sec" href="https://wms-saa-s-platform.vercel.app/dashboard/v2">공개 데모 ↗</a>
         <a class="btn-sec" href="https://github.com/jeonking80/WMS-SaaS-Platform">GitHub ↗</a>
       </div>
     </div>
+    <div class="flow-strip"><span class="flow-lbl">코어 구조</span> 창고 작업 화면 → Next.js API → 예약→피킹→포장→출고 상태 전이 → PostgreSQL(RLS) 현재고·이력 원장 동시 확정</div>
     <div class="card-body">
       <div class="card-left">
-        <div class="sec-lbl">시스템 구조 및 핵심 통제</div>
         <ul>
-          <li><b>운영 관제 타워 &amp; 7지표 불변 원장:</b> 납기 초과·입고 지연·품절 예측(28일 출하 가중)을 한눈에 집계. 모든 입출고·이동을 불변 원장에 기록하고 <code>H=S+P+Q+B</code>(총실물·정상·피킹·검수·보류) 매 트랜잭션 자동 대사.</li>
-          <li><b>멀티테넌트 PostgreSQL FORCE RLS · 멱등성:</b> 인증 세션 소속 회사·창고 컨텍스트를 DB에 주입해 타사 데이터 혼입 원천 차단. <code>FOR UPDATE</code> 잠금과 <code>SHA-256</code> 해시로 재시도 중복 반영 방지.</li>
-          <li><b>직무 분리(SoD) &amp; 읽기 전용 AI 도우미:</b> 과납 인수·실사 조정·잔량 마감은 다른 승인권자만 확정. Claude Tool Use <b>7개 조회 도구</b>만 허용하고 사용자·회사 Rate Limit으로 비용 남용 방어.</li>
+          <li><b>순서 통제 · 동시성 · 회사 데이터 격리:</b> 예약→피킹→포장→출고 순서를 서버가 강제하고, 같은 창고에 변경 요청이 겹치면 순서대로 직렬 처리합니다. DB의 행 수준 보안(RLS)으로 고객사 데이터를 완전 분리했습니다.</li>
+          <li><b>과납 실물 격리 &amp; AI 권한 분리:</b> 100개 예정에 105개가 도착하면 실물 105개를 남기고 초과 5개는 보류 격리 후 다른 승인권자만 확정합니다. Claude는 조회·설명만 수행하며 품절 예측 수치도 서버가 계산합니다.</li>
         </ul>
+        <div class="pt-box"><span class="pt-lbl">핵심 포인트</span> 화면 구성보다 창고의 실물 수량, 전산 현재고, 이동 이력이 언제나 서로 일치하도록 맞추는 구조가 본질입니다.</div>
       </div>
       <div class="card-right">
         <div>
-          <div class="sec-lbl">주요 기술 스택</div>
+          <div class="sec-lbl">핵심 기술</div>
           <div class="pills">
-            <span class="pill">Next.js 16 (App Router)</span><span class="pill">React 19 · TypeScript 7</span><span class="pill">Better Auth</span>
-            <span class="pill">PostgreSQL 17 (FORCE RLS)</span><span class="pill">Claude API (Tool Use 7)</span><span class="pill">Vitest · Playwright</span>
-            <span class="pill">GitHub Actions CI</span><span class="pill">Vercel + Neon · Docker</span>
+            <span class="pill">Next.js · React · TypeScript</span><span class="pill">Better Auth</span><span class="pill">PostgreSQL</span>
+            <span class="pill">RLS (행 수준 회사 격리)</span><span class="pill">Claude API (조회 전용)</span><span class="pill">Vercel · Neon</span>
+            <span class="pill">Vitest · Playwright</span>
           </div>
         </div>
-        <div class="verify-box">
-          <b>검증 범위 (공개 데모 · 로컬 PG17):</b> GitHub Actions CI <b>단위 375 + 시뮬레이터 55건</b> 통과 · Oxlint 0경고 · Playwright E2E · <i>창고 전체 잠금 트레이드오프 측정 및 개선안 문서화</i>
+        <div class="verify-box"><b>검증 범위:</b> GitHub Actions CI 430+건(단위 375 · 시뮬레이터 55) · 공개 데모 · 창고 잠금 병목 측정 및 개선안 문서화</div>
+      </div>
+    </div>
+  </article>
+
+  <!-- CARD 04: HMI-MES -->
+  <article class="card c4">
+    <div class="card-head">
+      <div class="card-title-wrap">
+        <div class="card-kicker">04 · 설비 감시·제어 · 생산 실적 정산</div>
+        <div class="card-title">HMI-MES — 암호화 OPC UA 기반 설비 제어·생산 정산 시스템</div>
+        <div class="card-role"><b>생산 작업자·설비 담당자</b> — 설비 상태 감시, 운전 제어, 알람 조치 및 생산 실적 정산 (시뮬레이터 시연)</div>
+      </div>
+      <div class="card-btns">
+        <a class="btn-pdf" href="https://jeonking80.github.io/portfolio/pdfs/hmi-mes.pdf">📄 상세 내용 ↗</a>
+        <a class="btn-sec" href="https://hmi-mes.vercel.app/portfolio/demo.html">▶ 시연 영상 ↗</a>
+        <a class="btn-sec" href="https://hmi-mes.vercel.app/">공개 데모 ↗</a>
+        <a class="btn-sec" href="https://github.com/jeonking80/HMI-MES">GitHub ↗</a>
+      </div>
+    </div>
+    <div class="flow-strip"><span class="flow-lbl">코어 구조</span> 설비 시뮬레이터(가상 PLC) ↔ 암호화 OPC UA ↔ I/O 게이트웨이(SQLite 버퍼) ↔ 운영 API·DB ↔ 웹 HMI/MES</div>
+    <div class="card-body">
+      <div class="card-left">
+        <ul>
+          <li><b>DB 비공유 · 양방향 OPC UA 연동:</b> 설비 앱과 운영 앱은 서로의 DB를 직접 건드리지 않습니다. 센서 값·생산 사건은 게이트웨이가 수집해 저장하고, 제어 명령은 반대 방향으로 전달해 가상 PLC 응답을 확인합니다.</li>
+          <li><b>중복 정산 차단 · ACK 기반 버퍼:</b> 생산 사건 고유 ID로 중복 집계를 막고, 게이트웨이의 SQLite 버퍼는 운영 DB 저장이 최종 확인된 뒤에만 비워 통신이 끊겨도 실적이 누락되지 않도록 설계했습니다.</li>
+        </ul>
+        <div class="pt-box"><span class="pt-lbl">핵심 포인트</span> ‘화면에서 명령을 보냈다’와 ‘설비에서 실제로 실행됐다’를 끝까지 구분합니다. 설비는 시뮬레이터지만 통신은 실제 암호화 OPC UA입니다.</div>
+      </div>
+      <div class="card-right">
+        <div>
+          <div class="sec-lbl">핵심 기술</div>
+          <div class="pills">
+            <span class="pill">React · TypeScript · Vite</span><span class="pill">Python · FastAPI</span><span class="pill">asyncua · OPC UA</span>
+            <span class="pill">PostgreSQL · SQLite</span><span class="pill">WebSocket / 폴링</span><span class="pill">Docker · Playwright</span>
+            <span class="pill">Vercel · Neon</span>
+          </div>
         </div>
+        <div class="verify-box"><b>검증 범위:</b> CI 자동 시험 2,998건(Python 2,897 · 웹 101, 실패 0) · 30분 단절 208.3초 복구(로컬 실측) · 공개 데모</div>
       </div>
     </div>
   </article>
@@ -470,70 +481,57 @@
   <article class="card c5">
     <div class="card-head">
       <div class="card-title-wrap">
-        <div class="card-kicker">05 · 해외영업 견적 · 발주 · AI 규정 검색 · 모의 ERP</div>
-        <div class="card-title">TradeFlow AI — 선박 부품 B2B 무역 견적·발주 자동화 워크스페이스</div>
-        <div class="card-role"><b>해외영업·구매 담당자</b> — 견적 요청서를 읽고 견적·발주·송장 초안을 만듦 <i>(ERP 연동은 모의 검증)</i></div>
+        <div class="card-kicker">05 · 해외영업 견적 · 발주 · AI 승인 경계</div>
+        <div class="card-title">TradeFlow AI — 선박 부품 무역 견적·발주·모의 ERP 워크스페이스</div>
+        <div class="card-role"><b>해외영업·구매 담당자</b> — 영문 견적 요청서를 판독해 견적·발주·송장 초안 생성 (모의 ERP 검증)</div>
       </div>
       <div class="card-btns">
-        <a class="btn-pdf" href="https://jeonking80.github.io/portfolio/pdfs/tradeflow-ai-2p.pdf">📄 2쪽 상세 PDF ↗</a>
+        <a class="btn-pdf" href="https://jeonking80.github.io/portfolio/pdfs/tradeflow-ai.pdf">📄 상세 내용 ↗</a>
         <a class="btn-sec" href="https://drive.google.com/file/d/1AE4ENLVjhU9wE1WrPfcELbJ_vzBJ5BKd/view?usp=drivesdk">▶ 시연 영상 ↗</a>
         <a class="btn-sec" href="https://github.com/jeonking80/TradeFlow-AI">GitHub ↗</a>
       </div>
     </div>
+    <div class="flow-strip"><span class="flow-lbl">코어 구조</span> 견적 요청서 → Gemini(품목 추출·사내규정 RAG·초안) → 서버 Decimal 단가·마진 계산 → 담당자 승인 → 별도 Mock ERP 반영</div>
     <div class="card-body">
       <div class="card-left">
-        <div class="sec-lbl">시스템 구조 및 핵심 통제</div>
         <ul>
-          <li><b>AI 추론 · 정밀 계산 · 사람 승인 3계층 분리:</b> Gemini가 영문 RFQ 구조화·초안·사내규정 RAG를 담당하고, 단가·마크업·마진은 서버 <code>Decimal(ROUND_HALF_UP)</code>만 계산. 저마진 승인·확정은 담당자/부서장 전용.</li>
-          <li><b>도구 경계(12 허용 / 11 차단) · PII 마스킹:</b> 거래 미연결 시 범용 조회 3종만 허용(<code>CASE_CONTEXT_REQUIRED</code>), 확정·발송 도구 11종 차단. LLM 호출 전 이메일·전화·계좌·주민번호 4종 가역 치환.</li>
-          <li><b>4-컨테이너 &amp; 멱등 모의 ERP 연동:</b> 분리된 <code>mock-erp</code> 서비스(PG 총 32테이블)와 UUID <code>Idempotency-Key</code>로 재고 예약(Fail-Closed)·503 장애 재시도 중복 발주 차단. 영문 PDF 4종(SRFQ·견적·PO·CI) 발행.</li>
+          <li><b>AI 초안 vs 서버 계산 vs 사람 승인:</b> Gemini는 문서 해석·규정 검색(RAG)·초안을 맡고, 단가·마진은 서버의 정밀(<code>Decimal</code>) 계산이, 저마진 예외 승인과 거래 확정은 권한 있는 담당자가 직접 실행합니다.</li>
+          <li><b>중복 발주 방지 &amp; 예약 실패 차단:</b> 모의 ERP에 같은 발주를 재시도해도 중복 등록되지 않게 멱등 키로 차단하고, 재고 예약이 실패하면 수주를 확정하지 않아 주문과 재고가 어긋나지 않게 설계했습니다.</li>
         </ul>
+        <div class="pt-box"><span class="pt-lbl">핵심 포인트</span> AI는 읽고 제안하지만 돈을 계산하거나 거래를 확정하지 않습니다. Gemini는 실제 API, ERP는 별도 모의 연동으로 검증했습니다.</div>
       </div>
       <div class="card-right">
         <div>
-          <div class="sec-lbl">주요 기술 스택</div>
+          <div class="sec-lbl">핵심 기술</div>
           <div class="pills">
-            <span class="pill">Next.js · TypeScript</span><span class="pill">Python 3.12 · FastAPI</span><span class="pill">SQLAlchemy 2.0 · ReportLab</span>
-            <span class="pill">PostgreSQL 16 + pgvector</span><span class="pill">Gemini Flash-Lite / Embedding-2</span><span class="pill">Docker Compose (4컨테이너)</span>
-            <span class="pill">Mock ERP API</span>
+            <span class="pill">Next.js · TypeScript</span><span class="pill">Python · FastAPI · SQLAlchemy</span>
+            <span class="pill">PostgreSQL · pgvector</span><span class="pill">Gemini API (실호출)</span>
+            <span class="pill">Docker Compose</span><span class="pill">별도 Mock ERP</span>
           </div>
         </div>
-        <div class="verify-box">
-          <b>검증 범위 (모의 ERP · 가상 데이터):</b> 자동 테스트 <b>215건</b>(Backend 186 + Mock ERP 29) 통과 · RAG <b>Dev 8/8·5/5, Held-Out 25/25·10/10</b> · PII 원문 유출 <b>0/6건</b> · 9단계 실호출 시연
-        </div>
+        <div class="verify-box"><b>검증 범위:</b> 자동 테스트 215건(Backend 186 · Mock ERP 29) · RAG Dev/Held-Out 통과 · PII 유출 0건 · 9단계 실호출</div>
       </div>
     </div>
   </article>
 
-  <!-- COMMON PRINCIPLES STRIP -->
+  <!-- ONE-LINE DIFFERENTIATOR STRIP -->
   <div>
-    <h2>5개 프로젝트 공통 설계 원칙 — 업무가 달라도 지키는 일관된 엔지니어링 기준</h2>
-    <div class="principles">
-      <div class="pr-box">
-        <div class="t">① 원천 계층 차단 (Fail-Closed)</div>
-        <div class="d">화면 검사에 기대지 않고 방화벽 Default Deny · DB SP/트리거 · FORCE RLS · AI 허용 도구 경계로 우회 시도를 원천 차단</div>
-      </div>
-      <div class="pr-box">
-        <div class="t">② 직무 분리(SoD) &amp; 불변 감사</div>
-        <div class="d">AD 권한 분리와 SACL 4663/4670, 본인 검사/실사 자기 승인 차단, <code>UPDATE/DELETE</code> 불가 원장으로 책임 추적성 확보</div>
-      </div>
-      <div class="pr-box">
-        <div class="t">③ 장애·재시도 복원력</div>
-        <div class="d"><code>SHA-256</code> 멱등 키·행 잠금·SQLite FIFO 버퍼·비도메인 Pull 백업과 DR 3종 실측으로 끊김·중복·장애에도 정합성 유지</div>
-      </div>
-      <div class="pr-box">
-        <div class="t">④ 재현성 · 정직한 범위 표기</div>
-        <div class="d">Hyper-V 랩·Docker Compose 재현과 다층 자동 검증·시연 영상을 공개하고, 시뮬레이터·모의 ERP 등 검증 한계를 투명하게 구분</div>
-      </div>
+    <h2>한 줄로 구분하는 프로젝트별 핵심 초점</h2>
+    <div class="focus-strip">
+      <div class="fc-box" style="border-top:2px solid var(--c1)"><div class="n">IT Ops Lab</div><div class="d" style="color:var(--c1)">접근 통제 · 장애 복구</div></div>
+      <div class="fc-box" style="border-top:2px solid var(--c2)"><div class="n">QC Trace</div><div class="d" style="color:var(--c2)">검사 · 출하 규칙</div></div>
+      <div class="fc-box" style="border-top:2px solid var(--c3)"><div class="n">WMS Lite</div><div class="d" style="color:var(--c3)">실물 · 재고 정합성</div></div>
+      <div class="fc-box" style="border-top:2px solid var(--c4)"><div class="n">HMI-MES</div><div class="d" style="color:var(--c4)">설비 명령 · 실적</div></div>
+      <div class="fc-box" style="border-top:2px solid var(--c5)"><div class="n">TradeFlow AI</div><div class="d" style="color:var(--c5)">AI · 사람 승인 경계</div></div>
     </div>
   </div>
 
   <div class="honest-note">
-    <b>검증 범위 안내:</b> 본 문서의 5개 시스템은 전산 인프라(Hyper-V 가상화 홈랩)부터 생산(설비 시뮬레이터)·품질(가상 데이터 Docker 데모)·창고(공개 SaaS 데모·시뮬레이터)·해외영업(가상 데이터·Mock ERP)까지 각 직무 시나리오의 핵심 위험을 해결하기 위해 <b>1인 기획·설계 및 AI 코딩 도구 협업으로 독립 구축·검증</b>한 포트폴리오입니다. 상용 현장 운영 실적이나 단일 통합 ERP와 구분하여 표기했습니다.
+    <b>검증 환경 구분 안내:</b> 모든 프로젝트는 1인 기획·설계 및 AI 코딩 도구 협업으로 구축했으며, 각기 독립된 환경(PC 단일 Hyper-V 가상 실습망 · 실제 SQL Server 컨테이너 · 공개 SaaS/시뮬레이터 · 암호화 OPC UA 시뮬레이터 · 가상 데이터 및 별도 Mock ERP)에서 검증했습니다.
   </div>
 
   <div class="foot">
-    <span>전우석 · jeonking@gmail.com · <a href="https://jeonking80.github.io/portfolio/" style="color:#0b5cad;">https://jeonking80.github.io/portfolio/</a></span>
+    <span>전우석 · jeonking@gmail.com · <a href="https://jeonking80.github.io/portfolio/" style="color:var(--brand)">https://jeonking80.github.io/portfolio/</a></span>
     <span>2 / 2</span>
   </div>
 </section>

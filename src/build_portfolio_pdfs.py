@@ -1,4 +1,4 @@
-"""Build print-ready A4 portfolio PDFs and verify URIs, page counts, and cleanliness."""
+"""Build print-ready A4 portfolio PDFs and verify URIs, page counts, and prohibited terms."""
 
 from __future__ import annotations
 
@@ -18,34 +18,34 @@ PDF_DIR = ROOT_DIR / "docs" / "pdfs"
 EXPECTED_OVERVIEW_URIS = [
     "https://jeonking80.github.io/portfolio/",
     "https://github.com/jeonking80",
-    "https://jeonking80.github.io/portfolio/pdfs/it-ops-lab-2p.pdf",
-    "https://jeonking80.github.io/portfolio/pdfs/hmi-mes-2p.pdf",
-    "https://jeonking80.github.io/portfolio/pdfs/qc-trace-2p.pdf",
-    "https://jeonking80.github.io/portfolio/pdfs/wms-lite-2p.pdf",
-    "https://jeonking80.github.io/portfolio/pdfs/tradeflow-ai-2p.pdf",
+    "https://jeonking80.github.io/portfolio/pdfs/it-ops-lab.pdf",
+    "https://jeonking80.github.io/portfolio/pdfs/qc-trace.pdf",
+    "https://jeonking80.github.io/portfolio/pdfs/wms-lite.pdf",
+    "https://jeonking80.github.io/portfolio/pdfs/hmi-mes.pdf",
+    "https://jeonking80.github.io/portfolio/pdfs/tradeflow-ai.pdf",
     "https://jeonking80.github.io/corp-it-ops-lab/",
-    "https://hmi-mes.vercel.app/portfolio/demo.html",
-    "https://hmi-mes.vercel.app/",
     "https://jeonking80.github.io/QC-Trace-Demo/",
     "https://wms-saa-s-platform.vercel.app/portfolio/demo.html",
     "https://wms-saa-s-platform.vercel.app/dashboard/v2",
+    "https://hmi-mes.vercel.app/portfolio/demo.html",
+    "https://hmi-mes.vercel.app/",
     "https://drive.google.com/file/d/1AE4ENLVjhU9wE1WrPfcELbJ_vzBJ5BKd/view?usp=drivesdk",
     "https://github.com/jeonking80/corp-it-ops-lab",
-    "https://github.com/jeonking80/HMI-MES",
     "https://github.com/jeonking80/QC-Trace-Demo",
     "https://github.com/jeonking80/WMS-SaaS-Platform",
+    "https://github.com/jeonking80/HMI-MES",
     "https://github.com/jeonking80/TradeFlow-AI",
 ]
 
 TARGETS = [
     {
-        "html": SRC_DIR / "hmi-mes-2p.html",
-        "pdf": PDF_DIR / "hmi-mes-2p.pdf",
+        "html": SRC_DIR / "hmi-mes.html",
+        "pdf": PDF_DIR / "hmi-mes.pdf",
         "required_uris": ["https://hmi-mes.vercel.app/portfolio/demo.html"],
     },
     {
-        "html": SRC_DIR / "qc-trace-2p.html",
-        "pdf": PDF_DIR / "qc-trace-2p.pdf",
+        "html": SRC_DIR / "qc-trace.html",
+        "pdf": PDF_DIR / "qc-trace.pdf",
         "required_uris": [
             "https://jeonking80.github.io/QC-Trace-Demo/",
             "https://github.com/jeonking80/QC-Trace-Demo",
@@ -57,6 +57,12 @@ TARGETS = [
         "required_uris": EXPECTED_OVERVIEW_URIS,
     },
 ]
+
+FORBIDDEN_ALL = re.compile(
+    r"사람인|saramin|2쪽|2page|-2p|5대|종합\s*PDF|종합\s*요약|종합\s*안내|PDF\s*바로\s*열기",
+    re.I,
+)
+FORBIDDEN_JOBSITE = re.compile(r"사람인|saramin", re.I)
 
 
 def count_pdf_pages(pdf_path: pathlib.Path) -> int:
@@ -136,26 +142,50 @@ def build_all() -> int:
                     f"broken=0 uris={len(found_uris)} missing={len(missing)} size={size_kb:.1f}KB"
                 )
                 if pages != 2:
-                    raise RuntimeError(f"Expected exactly 2 pages for {pdf_path.name}, got {pages}")
+                    raise RuntimeError(f"Expected 2 pages for {pdf_path.name}, got {pages}")
                 if missing:
                     raise RuntimeError(f"Missing URIs in {pdf_path.name}: {missing}")
         finally:
             browser.close()
 
-    root_copy = ROOT_DIR / "전우석_포트폴리오_종합요약.pdf"
+    root_copy = ROOT_DIR / "전우석_포트폴리오.pdf"
     shutil.copy2(PDF_DIR / "jeon-wooseok-portfolio-overview.pdf", root_copy)
-    print(f"[OK] Copied master PDF to {root_copy.name}")
+    print(f"[OK] Copied main PDF to {root_copy.name}")
 
+    owned_text_files = [
+        SRC_DIR / "portfolio-overview.html",
+        SRC_DIR / "qc-trace.html",
+        SRC_DIR / "hmi-mes.html",
+        ROOT_DIR / "docs" / "index.html",
+        ROOT_DIR / "README.md",
+    ]
+    for fp in owned_text_files:
+        txt = fp.read_text(encoding="utf-8", errors="replace")
+        bad = FORBIDDEN_ALL.findall(txt)
+        if bad:
+            raise RuntimeError(f"Prohibited wording in {fp}: {bad}")
+        print(f"[TEXT CLEAN] {fp.relative_to(ROOT_DIR)}: forbidden=0")
+
+    strict_owned_pdfs = {
+        "jeon-wooseok-portfolio-overview.pdf",
+        "qc-trace.pdf",
+        "hmi-mes.pdf",
+        "전우석_포트폴리오.pdf",
+    }
     all_pdfs = sorted(PDF_DIR.glob("*.pdf")) + [root_copy]
     for pdf in all_pdfs:
         pages = count_pdf_pages(pdf)
         txt = subprocess.check_output(["pdftotext", str(pdf), "-"], text=True, errors="replace")
-        bad = re.findall(r"사람인|saramin", txt, re.I)
         if pages != 2:
-            raise RuntimeError(f"{pdf.name} is {pages} pages, expected 2")
-        if bad:
-            raise RuntimeError(f"Prohibited wording in {pdf.name}: {bad}")
-        print(f"[AUDIT PASS] {pdf.name}: pages={pages} | forbidden_words=0 | size={pdf.stat().st_size/1024:.1f}KB")
+            raise RuntimeError(f"{pdf.name} has {pages} pages, expected 2")
+        bad_job = FORBIDDEN_JOBSITE.findall(txt)
+        if bad_job:
+            raise RuntimeError(f"Job-site wording in {pdf.name}: {bad_job}")
+        if pdf.name in strict_owned_pdfs:
+            bad_all = FORBIDDEN_ALL.findall(txt)
+            if bad_all:
+                raise RuntimeError(f"Prohibited wording in {pdf.name}: {bad_all}")
+        print(f"[PDF PASS] {pdf.name}: pages={pages} | clean=True | size={pdf.stat().st_size/1024:.1f}KB")
 
     return 0
 
