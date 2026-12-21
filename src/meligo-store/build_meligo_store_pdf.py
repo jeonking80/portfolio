@@ -18,7 +18,7 @@ OUT_PDF = ROOT_DIR / "docs" / "meligo-store" / "pdfs" / "meligo-asset-store-port
 REQUIRED_URI = "https://jeonking80.github.io/portfolio/meligo-store/"
 
 FORBIDDEN_RE = re.compile(
-    r"사람인|saramin|2쪽|2page|-2p|5대|7대|종합\s*PDF|3사\s*백업|개인정보\s*0|마이그레이션\s*112|마이그레이션\s*18|1,126개|E2E\s*파일\s*58",
+    r"사람인|saramin|2쪽|2page|-2p|5대|7대|종합\s*PDF|3사\s*백업|개인정보\s*0|마이그레이션\s*112|마이그레이션\s*18|1,126개|E2E\s*파일\s*58|필더세임\s*스토어",
     re.I,
 )
 
