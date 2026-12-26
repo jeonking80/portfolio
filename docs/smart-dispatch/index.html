@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>스마트배차 포트폴리오 — 전우석</title>
-<meta name="description" content="건설폐기물 배차·관제·정산 실시간 상태 연동 시스템 데모. 배출자 웹 ↔ 기사 모바일 웹 2자 원사이클, 동시 배차 경합 제어, 불변 정산 원장을 설계·검증한 포트폴리오.">
+<meta name="description" content="배출업체·운송 기사·운영 관리자 3자 거래의 중복 배차·증빙 누락·정산 변조 사고를 DB 제약과 서버 트랜잭션으로 막도록 설계·검증한 B2B 현장 배차·정산 플랫폼 포트폴리오.">
 <style>
   :root {
     --bg: #f1f5f9;
@@ -483,14 +483,14 @@
           <circle cx="11" cy="22" r="3" fill="#0f2744" stroke="#fff" stroke-width="1.6"/>
           <circle cx="22.5" cy="22" r="3" fill="#0f2744" stroke="#fff" stroke-width="1.6"/>
         </svg>
-        전우석 · AI Product Builder · 건설폐기물 배차·관제·정산 시스템
+        전우석 · AI Product Builder · B2B 현장 배차·정산 플랫폼
       </div>
-      <span class="hero-tag">main @ e20be03 · 가상 데이터 데모</span>
+      <span class="hero-tag">main @ e20be03 · 가상 데이터 · 송금 시뮬레이션</span>
     </div>
-    <h1>스마트배차 — 실시간 3자 상태 연동 · 동시 경합 제어 · 불변 정산 원장</h1>
-    <p>배출자(업체 웹) ↔ 기사(모바일 웹) 2자 정상 원사이클과 관리자(백오피스) 예외·분쟁 전담 구조를 설계하고 자동화 시험으로 실증한 포트폴리오 프로젝트입니다.</p>
+    <h1>스마트배차 — 현장 배차부터 완료 검증·운송 정산까지</h1>
+    <p>업체·기사·관리자 3자 거래에서 생기는 <strong>중복 배차·증빙 누락·정산 변조 사고</strong>를 DB 제약과 서버 트랜잭션으로 막도록 설계·검증했습니다.</p>
     <div class="hero-role">
-      <b>담당 역할:</b> 도메인·업무 규칙 설계 · 멀티 AI 에이전트(구현/독립검수) 개발 총괄 · 실무 예외·정합성 검증(M8~M10 재설계)
+      <b>작업 방식 · 역할:</b> 현장 배차·정산 규칙과 예외 기준을 직접 정의하고, 멀티 AI 에이전트(구현·독립검수)로 개발한 뒤 동시 경합·실패 시나리오를 검증했습니다(M8~M10 재설계).
     </div>
     <div class="hero-actions">
       <a class="btn-main" href="./pdfs/smart-dispatch-portfolio.pdf" download="전우석_스마트배차_포트폴리오.pdf">⬇ 2페이지 요약 PDF 저장</a>
@@ -516,6 +516,35 @@
       </div>
     </div>
   </header>
+
+  <h2 class="sec-title">
+    <span>프로젝트 한눈에 보기</span>
+    <span class="sec-sub">비개발자·채용 담당자를 위한 업무 범위 요약</span>
+  </h2>
+  <div class="panel">
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:120px;">프로젝트</th>
+            <th style="width:180px;">대상 사용자</th>
+            <th>무엇을 하는 시스템인가</th>
+            <th style="width:155px;">핵심 초점</th>
+            <th style="width:215px;">핵심 기술</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>스마트배차</strong></td>
+            <td>배출업체 · 운송 기사 · 운영 관리자</td>
+            <td>배차 모집·선착순 수락·현장 완료 보고·운송료 정산 흐름 통제 <em>(정원 초과·중복 배차 차단 · 송금 시뮬레이션)</em></td>
+            <td><strong>동시 배차 · 정산 무결성</strong></td>
+            <td>PostgreSQL 행 잠금 · 불변 원장 · 권한 격리 SSE</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
 
   <h2 class="sec-title">
     <span>3자 역할 분리 업무 구조 &amp; 4단계 서버 안전 파이프라인</span>
