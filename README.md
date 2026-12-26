@@ -13,6 +13,7 @@
 | **WMS Lite** | 창고·물류 담당자 | 품목별 위치·수량을 관리하고 입고·피킹·포장·출고 흐름을 통제 | 실물 · 재고 일치 | [상세 보기](./docs/pdfs/wms-lite.pdf) | [시연 영상](https://wms-saa-s-platform.vercel.app/portfolio/demo.html) · [GitHub](https://github.com/jeonking80/WMS-SaaS-Platform) |
 | **HMI-MES** | 생산 작업자·설비 담당자 | 설비 감시·운전 제어·알람·생산 실적 정산 *(시뮬레이터 시연)* | 설비 명령 · 실적 | [상세 보기](./docs/pdfs/hmi-mes.pdf) | [시연 영상](https://hmi-mes.vercel.app/portfolio/demo.html) · [GitHub](https://github.com/jeonking80/HMI-MES) |
 | **TradeFlow AI** | 해외영업·구매 담당자 | 영문 견적요청서를 판독해 견적·발주·송장 초안 생성 *(모의 ERP 검증)* | AI · 승인 경계 | [상세 보기](./docs/pdfs/tradeflow-ai.pdf) | [시연 영상](https://drive.google.com/file/d/1AE4ENLVjhU9wE1WrPfcELbJ_vzBJ5BKd/view?usp=drivesdk) · [GitHub](https://github.com/jeonking80/TradeFlow-AI) |
+| **DemandLens AI** | 발주·영업 담당자 | 자체 구축 로컬 LLM으로 판매를 자연어 조회하고, 판매량 예측과 가상 재고로 발주 검토량 계산 | 로컬 LLM · SQL 안전 | [상세 보기](./docs/pdfs/demandlens-ai.pdf) | [시연 영상](https://drive.google.com/file/d/1jhPjgvAXC06UWlPPkNPJer-m8l2zsDN8/view?usp=drivesdk) · [GitHub](https://github.com/jeonking80/demandlens-ai) |
 
 > ※ 각 프로젝트는 업무 영역별로 독립 설계·검증한 포트폴리오이며 단일 통합 상용 ERP가 아닙니다.
 
