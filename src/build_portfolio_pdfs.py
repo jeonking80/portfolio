@@ -53,7 +53,7 @@ TARGETS = [
     },
     {
         "html": SRC_DIR / "portfolio-overview.html",
-        "pdf": PDF_DIR / "jeon-wooseok-portfolio-overview.pdf",
+        "pdf": PDF_DIR / "enterprise-field-systems-portfolio.pdf",
         "required_uris": EXPECTED_OVERVIEW_URIS,
         "strict_layout": True,
     },
@@ -191,9 +191,14 @@ def build_all() -> int:
         finally:
             browser.close()
 
-    root_copy = ROOT_DIR / "전우석_포트폴리오.pdf"
-    shutil.copy2(PDF_DIR / "jeon-wooseok-portfolio-overview.pdf", root_copy)
+    root_copy = ROOT_DIR / "전우석_기업현장시스템_포트폴리오.pdf"
+    shutil.copy2(PDF_DIR / "enterprise-field-systems-portfolio.pdf", root_copy)
     print(f"[OK] Copied main PDF to {root_copy.name}")
+
+    # Keep the previously shared GitHub Pages URL alive (Pages cannot redirect a PDF).
+    legacy_copy = PDF_DIR / "jeon-wooseok-portfolio-overview.pdf"
+    shutil.copy2(PDF_DIR / "enterprise-field-systems-portfolio.pdf", legacy_copy)
+    print(f"[OK] Copied main PDF to {legacy_copy.name}")
 
     owned_text_files = [
         SRC_DIR / "portfolio-overview.html",
@@ -210,10 +215,11 @@ def build_all() -> int:
         print(f"[TEXT CLEAN] {fp.relative_to(ROOT_DIR)}: forbidden=0")
 
     strict_owned_pdfs = {
+        "enterprise-field-systems-portfolio.pdf",
         "jeon-wooseok-portfolio-overview.pdf",
         "qc-trace.pdf",
         "hmi-mes.pdf",
-        "전우석_포트폴리오.pdf",
+        "전우석_기업현장시스템_포트폴리오.pdf",
     }
     all_pdfs = sorted(PDF_DIR.glob("*.pdf")) + [root_copy]
     for pdf in all_pdfs:
