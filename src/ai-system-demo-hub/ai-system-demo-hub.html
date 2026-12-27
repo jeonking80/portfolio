@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<title>산업별 AI·시스템 데모 포트폴리오</title>
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  html, body {
+    width: 210mm;
+    background: #FFFFFF;
+    color: #0F172A;
+    font-family: "Noto Sans CJK KR", "Noto Sans KR", "Apple SD Gothic Neo", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .page {
+    width: 210mm;
+    height: 297mm;
+    padding: 12mm 13.5mm 10.5mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    page-break-after: always;
+    background: #FFFFFF;
+  }
+  .page:last-child {
+    page-break-after: auto;
+  }
+
+  .p-body {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  /* ===== Hero Banner ===== */
+  .hero {
+    background: linear-gradient(135deg, #0B192C 0%, #102A43 100%);
+    color: #FFFFFF;
+    border-radius: 12px;
+    padding: 19px 22px 17px;
+  }
+  .hero-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 7px;
+  }
+  .hero-eyebrow {
+    font-size: 9pt;
+    font-weight: 700;
+    color: #5EEAD4;
+  }
+  .hero-badge {
+    font-size: 7.7pt;
+    font-weight: 600;
+    color: #E2E8F0;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 999px;
+    padding: 3.5px 11px;
+  }
+  .hero h1 {
+    font-size: 20.5pt;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.18;
+    margin-bottom: 7px;
+  }
+  .hero p {
+    font-size: 8.7pt;
+    line-height: 1.48;
+    color: #CBD5E1;
+    word-break: keep-all;
+  }
+
+  /* ===== Section Header ===== */
+  .sec-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 1.5px solid #0F172A;
+    padding-bottom: 5px;
+  }
+  .sec-head h2 {
+    font-size: 11.4pt;
+    font-weight: 800;
+    color: #0F172A;
+    letter-spacing: -0.015em;
+  }
+  .sec-head .sub {
+    font-size: 7.9pt;
+    font-weight: 600;
+    color: #64748B;
+  }
+
+  /* ===== Project Cards ===== */
+  .card {
+    background: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    border-radius: 10px;
+    padding: 13px 15px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8.5px;
+  }
+  .card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .card-title {
+    font-size: 11.2pt;
+    font-weight: 800;
+    color: #0F172A;
+    letter-spacing: -0.015em;
+  }
+  .status {
+    font-size: 7.5pt;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .status.blue {
+    background: #DBEAFE;
+    color: #1D4ED8;
+  }
+  .status.teal {
+    background: #CCFBF1;
+    color: #0F766E;
+  }
+  .status.amber {
+    background: #FEF3C7;
+    color: #B45309;
+  }
+  .status.slate {
+    background: #E2E8F0;
+    color: #334155;
+  }
+  .card-desc {
+    font-size: 8.4pt;
+    line-height: 1.46;
+    color: #334155;
+    word-break: keep-all;
+  }
+
+  /* ===== Sub-table (Card 01) ===== */
+  table.mini-tbl {
+    width: 100%;
+    border-collapse: collapse;
+    border: 1px solid #E2E8F0;
+    border-radius: 7px;
+    overflow: hidden;
+    font-size: 8.15pt;
+  }
+  table.mini-tbl thead th {
+    background: #F1F5F9;
+    color: #334155;
+    font-weight: 800;
+    text-align: left;
+    padding: 6.5px 9px;
+    border-bottom: 1px solid #CBD5E1;
+  }
+  table.mini-tbl tbody td {
+    padding: 6.8px 9px;
+    border-bottom: 1px solid #E2E8F0;
+    color: #334155;
+    vertical-align: middle;
+  }
+  table.mini-tbl tbody tr:last-child td {
+    border-bottom: none;
+  }
+  table.mini-tbl td.name {
+    font-weight: 800;
+    color: #0F172A;
+    white-space: nowrap;
+    width: 18%;
+  }
+  table.mini-tbl td.links {
+    white-space: nowrap;
+    width: 28%;
+    font-size: 7.7pt;
+    font-weight: 700;
+  }
+  table.mini-tbl td.links a {
+    color: #1D4ED8;
+  }
+  table.mini-tbl td.links .sep {
+    color: #94A3B8;
+    margin: 0 3px;
+    font-weight: 400;
+  }
+
+  /* ===== Metric Strip (Cards 02, 03, 04) ===== */
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+  .metric-box {
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 7px;
+    padding: 8px 8px;
+    text-align: center;
+  }
+  .metric-val {
+    font-size: 11.6pt;
+    font-weight: 800;
+    color: #0F172A;
+    letter-spacing: -0.02em;
+    margin-bottom: 2px;
+  }
+  .metric-lbl {
+    font-size: 7.15pt;
+    font-weight: 600;
+    color: #64748B;
+    line-height: 1.25;
+  }
+
+  /* ===== Link Pills Row ===== */
+  .link-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+    padding-top: 2px;
+  }
+  .row-lbl {
+    font-size: 7.8pt;
+    font-weight: 800;
+    color: #475569;
+    margin-right: 2px;
+  }
+  .pill-link {
+    display: inline-flex;
+    align-items: center;
+    font-size: 7.65pt;
+    font-weight: 700;
+    padding: 4px 10.5px;
+    border-radius: 5px;
+    white-space: nowrap;
+  }
+  .pill-link.blue {
+    background: #EFF6FF;
+    color: #1D4ED8;
+    border: 1px solid #BFDBFE;
+  }
+  .pill-link.teal {
+    background: #F0FDFA;
+    color: #0F766E;
+    border: 1px solid #99F6E4;
+  }
+  .pill-link.slate {
+    background: #F8FAFC;
+    color: #1E293B;
+    border: 1px solid #CBD5E1;
+  }
+
+  /* ===== Bullets & Tags (Cards 05, 06) ===== */
+  .bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-left: 1px;
+  }
+  .bullets li {
+    font-size: 8.2pt;
+    line-height: 1.44;
+    color: #334155;
+    padding-left: 11px;
+    position: relative;
+    word-break: keep-all;
+  }
+  .bullets li::before {
+    content: "•";
+    position: absolute;
+    left: 1px;
+    color: #64748B;
+    font-weight: 800;
+  }
+  .tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .tag {
+    font-size: 7.3pt;
+    font-weight: 700;
+    color: #334155;
+    background: #F1F5F9;
+    border: 1px solid #CBD5E1;
+    border-radius: 4px;
+    padding: 2.5px 8px;
+  }
+
+  /* ===== Principles Grid (Page 2 Bottom) ===== */
+  .prin-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  .prin-card {
+    background: #F8FAFC;
+    border: 1px solid #CBD5E1;
+    border-radius: 9px;
+    padding: 13px 14px 12px;
+  }
+  .prin-eyebrow {
+    font-size: 7pt;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: #0F766E;
+    margin-bottom: 4px;
+  }
+  .prin-title {
+    font-size: 9.6pt;
+    font-weight: 800;
+    color: #0F172A;
+    margin-bottom: 6px;
+  }
+  .prin-body {
+    font-size: 8pt;
+    line-height: 1.48;
+    color: #475569;
+    word-break: keep-all;
+  }
+
+  /* ===== Footer ===== */
+  .footer {
+    border-top: 1px solid #E2E8F0;
+    padding-top: 7px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 7.7pt;
+    color: #64748B;
+  }
+  .footer .pnum {
+    font-weight: 700;
+    color: #334155;
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== PAGE 1 ==================== -->
+<section class="page">
+  <div class="p-body">
+    <header class="hero">
+      <div class="hero-top">
+        <span class="hero-eyebrow">전우석 | AI Product Builder</span>
+        <span class="hero-badge">Hub · ai-system-demo-hub.pdf</span>
+      </div>
+      <h1>산업별 AI·시스템 데모 포트폴리오</h1>
+      <p>기업·현장 운영 시스템부터 동시성 물류 배차, 로컬 LLM 데이터 분석, 근거 검증 법률 AI까지 검증된 수치와 동작 데모로 정리한 요약 허브입니다. 모든 파란색·청록색 링크는 PDF 내에서 바로 클릭할 수 있습니다.</p>
+    </header>
+
+    <div class="sec-head">
+      <h2>프로젝트 (01–03)</h2>
+      <span class="sub">구현·검증 완료 및 통합 요약본</span>
+    </div>
+
+    <!-- 01 -->
+    <article class="card">
+      <div class="card-head">
+        <div class="card-title">01 · 기업·현장 시스템 (5개 프로젝트 통합 요약)</div>
+        <span class="status blue">통합 요약 완료</span>
+      </div>
+      <p class="card-desc">인프라 운영, 제조 품질 추적, 창고 재고, 공정 제어, 무역 자동화 등 현장 업무의 병목과 기록 누락을 해소하기 위해 설계·구현한 5개 시스템의 통합 포트폴리오입니다.</p>
+      <table class="mini-tbl">
+        <thead>
+          <tr>
+            <th>시스템명</th>
+            <th>핵심 역할 및 기능 요약</th>
+            <th>개별 자료 링크</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="name">IT Ops Lab</td>
+            <td>인프라·운영 장애 모니터링 및 대응 절차 검증 실습 시스템</td>
+            <td class="links">
+              <a href="https://jeonking80.github.io/portfolio/pdfs/it-ops-lab.pdf">개별 PDF</a><span class="sep">·</span><a href="https://jeonking80.github.io/corp-it-ops-lab/">시연 영상</a><span class="sep">·</span><a href="https://github.com/jeonking80/corp-it-ops-lab">GitHub</a>
+            </td>
+          </tr>
+          <tr>
+            <td class="name">QC Trace</td>
+            <td>제조·품질 검사 이력 추적 및 로트별 불량 원인 역추적 관리</td>
+            <td class="links">
+              <a href="https://jeonking80.github.io/portfolio/pdfs/qc-trace.pdf">개별 PDF</a><span class="sep">·</span><a href="https://jeonking80.github.io/QC-Trace-Demo/">시연 영상</a><span class="sep">·</span><a href="https://github.com/jeonking80/QC-Trace-Demo">GitHub</a>
+            </td>
+          </tr>
+          <tr>
+            <td class="name">WMS Lite</td>
+            <td>입출고·재고 위치·실사 흐름을 경량화한 창고 관리 시스템</td>
+            <td class="links">
+              <a href="https://jeonking80.github.io/portfolio/pdfs/wms-lite.pdf">개별 PDF</a><span class="sep">·</span><a href="https://wms-saa-s-platform.vercel.app/portfolio/demo.html">시연 영상</a><span class="sep">·</span><a href="https://github.com/jeonking80/WMS-SaaS-Platform">GitHub</a>
+            </td>
+          </tr>
+          <tr>
+            <td class="name">HMI-MES</td>
+            <td>현장 설비 상태 모니터링과 작업 지시·실적 수집 연동 화면</td>
+            <td class="links">
+              <a href="https://jeonking80.github.io/portfolio/pdfs/hmi-mes.pdf">개별 PDF</a><span class="sep">·</span><a href="https://hmi-mes.vercel.app/portfolio/demo.html">시연 영상</a><span class="sep">·</span><a href="https://github.com/jeonking80/HMI-MES">GitHub</a>
+            </td>
+          </tr>
+          <tr>
+            <td class="name">TradeFlow AI</td>
+            <td>무역·수출입 업무 9단계 흐름을 자동화한 AI 워크플로우</td>
+            <td class="links">
+              <a href="https://jeonking80.github.io/portfolio/pdfs/tradeflow-ai.pdf">개별 PDF</a><span class="sep">·</span><a href="https://drive.google.com/file/d/1AE4ENLVjhU9wE1WrPfcELbJ_vzBJ5BKd/view?usp=drivesdk">시연 영상</a><span class="sep">·</span><a href="https://github.com/jeonking80/TradeFlow-AI">GitHub</a>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="link-row">
+        <span class="row-lbl">통합 링크</span>
+        <a class="pill-link blue" href="https://jeonking80.github.io/portfolio/">통합 요약 웹페이지</a>
+        <a class="pill-link teal" href="https://jeonking80.github.io/portfolio/pdfs/enterprise-field-systems-portfolio.pdf">통합 요약 PDF</a>
+      </div>
+    </article>
+
+    <!-- 02 -->
+    <article class="card">
+      <div class="card-head">
+        <div class="card-title">02 · 물류·배차 플랫폼 | 스마트배차</div>
+        <span class="status teal">구현·검증 완료</span>
+      </div>
+      <p class="card-desc">다중 기사·배차 요청이 동시에 몰리는 환경에서 중복 수락, 정합성 붕괴, 데드락을 방지하도록 설계한 실시간 물류·배차 데모 플랫폼입니다. 트랜잭션 잠금 전략과 E2E 자동화 테스트로 동시성 신뢰성을 수치로 검증했습니다.</p>
+      <div class="metrics">
+        <div class="metric-box">
+          <div class="metric-val">213건</div>
+          <div class="metric-lbl">단위·통합 테스트</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val">70건</div>
+          <div class="metric-lbl">PG16 병렬 동시성</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val">47건</div>
+          <div class="metric-lbl">E2E 시나리오 검증</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val">0건</div>
+          <div class="metric-lbl">교착(Deadlock) 발생</div>
+        </div>
+      </div>
+      <div class="link-row">
+        <span class="row-lbl">산출물</span>
+        <a class="pill-link blue" href="https://jeonking80.github.io/portfolio/smart-dispatch/pdfs/smart-dispatch-portfolio.pdf">포트폴리오 요약서 PDF</a>
+        <a class="pill-link slate" href="https://github.com/jeonking80/waste-dispatch-demo">GitHub 저장소</a>
+        <a class="pill-link teal" href="https://drive.google.com/file/d/1NW42ivJNkss30MO9swZtDfFvjOXoUmEk/view?usp=drivesdk">시연 영상 (v13)</a>
+      </div>
+    </article>
+
+    <!-- 03 -->
+    <article class="card">
+      <div class="card-head">
+        <div class="card-title">03 · 데이터·AI 엔지니어링 | DemandLens AI</div>
+        <span class="status teal">구현·검증 완료</span>
+      </div>
+      <p class="card-desc">로컬 14B GPU 추론 환경과 CI 자동 검증 파이프라인을 결합한 수요·데이터 분석 AI 시스템입니다. 정상 질의 응답 정확도와 위험 질의·오남용 차단 정책을 분리 측정하여 운영 안전성과 실무 적용 가능성을 확보했습니다.</p>
+      <div class="metrics">
+        <div class="metric-box">
+          <div class="metric-val">642 / 118</div>
+          <div class="metric-lbl">CI Backend / Frontend</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val">39/45 (86.7%)</div>
+          <div class="metric-lbl">정상 케이스 통과</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val">18/18</div>
+          <div class="metric-lbl">위험 차단율 100%</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val">로컬 14B</div>
+          <div class="metric-lbl">온프레미스 GPU 추론</div>
+        </div>
+      </div>
+      <div class="link-row">
+        <span class="row-lbl">산출물</span>
+        <a class="pill-link blue" href="https://jeonking80.github.io/portfolio/pdfs/demandlens-ai.pdf">포트폴리오 PDF</a>
+        <a class="pill-link slate" href="https://github.com/jeonking80/demandlens-ai">GitHub 저장소</a>
+        <a class="pill-link teal" href="https://drive.google.com/file/d/1jhPjgvAXC06UWlPPkNPJer-m8l2zsDN8/view">시연 영상</a>
+      </div>
+    </article>
+  </div>
+
+  <footer class="footer">
+    <span>전우석 | AI Product Builder · ai-system-demo-hub.pdf</span>
+    <span class="pnum">1 / 2</span>
+  </footer>
+</section>
+
+<!-- ==================== PAGE 2 ==================== -->
+<section class="page">
+  <div class="p-body">
+    <div class="sec-head">
+      <h2>프로젝트 (04–06)</h2>
+      <span class="sub">구현·검증 완료 · 진행 중 · 아키텍처 기획 완료</span>
+    </div>
+
+    <!-- 04 LegalAI Workspace (Updated!) -->
+    <article class="card">
+      <div class="card-head">
+        <div class="card-title">04 · 리걸테크·문서 AI | LegalAI Workspace</div>
+        <span class="status teal">구현·검증 완료</span>
+      </div>
+      <p class="card-desc">계약서 개인정보를 로컬에서 가명화·즉시 파기하고, 하이브리드 RAG·6단계 원문 대조·2차 독립 검증·직무 분리 승인까지 통합한 법률 업무 AI 워크스페이스입니다.</p>
+      <div class="metrics">
+        <div class="metric-box">
+          <div class="metric-val">599건 통과</div>
+          <div class="metric-lbl">Backend 536 · FE 35 · E2E 28</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val">47/50 (94.0%)</div>
+          <div class="metric-lbl">질의응답 · 보류 100%</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val">0건 (100%)</div>
+          <div class="metric-lbl">미검증 주장 노출 차단</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val">100% / 95.5%</div>
+          <div class="metric-lbl">로컬 PII 정밀도 · 재현율</div>
+        </div>
+      </div>
+      <div class="link-row">
+        <span class="row-lbl">산출물</span>
+        <a class="pill-link blue" href="https://jeonking80.github.io/portfolio/pdfs/legal-ai-workspace.pdf">포트폴리오 PDF</a>
+        <a class="pill-link slate" href="https://github.com/jeonking80/legal-ai-workspace">GitHub 저장소</a>
+        <a class="pill-link teal" href="https://drive.google.com/file/d/1lHjR1_oMi4GIBqIWrre2FcOf2oHbIrWI/view?usp=drivesdk">시연 영상</a>
+      </div>
+    </article>
+
+    <!-- 05 Campus Data Platform -->
+    <article class="card">
+      <div class="card-head">
+        <div class="card-title">05 · 교육·데이터 플랫폼 | Campus Data Platform</div>
+        <span class="status amber">개발 중</span>
+      </div>
+      <p class="card-desc">캠퍼스 운영·학습 데이터를 표준화된 지표로 통합 수집하고, 부서·역할별 대시보드로 의사결정을 지원하는 교육 데이터 플랫폼입니다.</p>
+      <ul class="bullets">
+        <li>이기종 학사·참여 로그의 스키마 정합성 검증 및 단계별 ETL 파이프라인 구축</li>
+        <li>권한 기반 조회 범위 분리와 집계 지표 재현성을 중심으로 개발 진행 중</li>
+      </ul>
+      <div class="tag-row">
+        <span class="tag">데이터 파이프라인</span>
+        <span class="tag">지표 표준화</span>
+        <span class="tag">권한 분리</span>
+      </div>
+    </article>
+
+    <!-- 06 PortTrust -->
+    <article class="card">
+      <div class="card-head">
+        <div class="card-title">06 · 항만물류·블록체인 | PortTrust</div>
+        <span class="status slate">기획 완료</span>
+      </div>
+      <p class="card-desc">항만물류 이해관계자 간 선하증권·통관·반출입 이력의 위변조 방지와 신뢰 가능한 데이터 공유를 목표로 한 컨소시엄 블록체인 아키텍처 기획안입니다.</p>
+      <ul class="bullets">
+        <li>네트워크 기준 스택 확정: <strong>Hyperledger Fabric 2.5.17 · Fabric CA 1.5.22</strong></li>
+        <li>참여 기관별 MSP 인증·채널 분리, 감사 로그 추적, 단계별 PoC 검증 기준을 기획서(v2.1)에 명문화</li>
+      </ul>
+      <div class="tag-row">
+        <span class="tag">Hyperledger Fabric 2.5.17</span>
+        <span class="tag">Fabric CA 1.5.22</span>
+        <span class="tag">항만물류 신뢰망</span>
+      </div>
+      <div class="link-row">
+        <span class="row-lbl">기획 문서</span>
+        <a class="pill-link blue" href="https://drive.google.com/file/d/1_4brqaqISQL_tzNqqpZDWeK1miOujfJh/view?usp=drivesdk">PortTrust 기획서 원본 MD v2.1</a>
+      </div>
+    </article>
+
+    <!-- Common Principles -->
+    <div class="sec-head" style="margin-top:6px;">
+      <h2>공통 개발 원칙</h2>
+      <span class="sub">모든 데모·설계에 일관되게 적용한 3가지 기준</span>
+    </div>
+    <div class="prin-grid">
+      <div class="prin-card">
+        <div class="prin-eyebrow">PRINCIPLE 01</div>
+        <div class="prin-title">정량 검증 우선</div>
+        <p class="prin-body">구현 완료를 주장하기 전에 테스트 건수, 동시성 교착 여부, 정상 통과율과 위험 차단율을 재현 가능한 수치로 남깁니다.</p>
+      </div>
+      <div class="prin-card">
+        <div class="prin-eyebrow">PRINCIPLE 02</div>
+        <div class="prin-title">안전한 AI 통제</div>
+        <p class="prin-body">로컬 모델 추론, 근거 인용 분리, 위험 질의 차단 정책을 기본 설계에 포함해 운영 환경의 환각과 보안 리스크를 낮춥니다.</p>
+      </div>
+      <div class="prin-card">
+        <div class="prin-eyebrow">PRINCIPLE 03</div>
+        <div class="prin-title">현장 재현성과 문서화</div>
+        <p class="prin-body">단순 코드 저장을 넘어 요약 PDF, 시연 영상, 아키텍처 기획서를 한 세트로 묶어 비개발 의사결정자도 흐름을 즉시 확인할 수 있게 합니다.</p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <span>전우석 | AI Product Builder · ai-system-demo-hub.pdf</span>
+    <span class="pnum">2 / 2</span>
+  </footer>
+</section>
+
+</body>
+</html>

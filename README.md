@@ -16,6 +16,7 @@
 | **HMI-MES** | 생산 작업자·설비 담당자 | 설비 감시·운전 제어·알람·생산 실적 정산 *(시뮬레이터 시연)* | 설비 명령 · 실적 | [상세 보기](./docs/pdfs/hmi-mes.pdf) | [시연 영상](https://hmi-mes.vercel.app/portfolio/demo.html) · [GitHub](https://github.com/jeonking80/HMI-MES) |
 | **TradeFlow AI** | 해외영업·구매 담당자 | 영문 견적요청서를 판독해 견적·발주·송장 초안 생성 *(모의 ERP 검증)* | AI · 승인 경계 | [상세 보기](./docs/pdfs/tradeflow-ai.pdf) | [시연 영상](https://drive.google.com/file/d/1AE4ENLVjhU9wE1WrPfcELbJ_vzBJ5BKd/view?usp=drivesdk) · [GitHub](https://github.com/jeonking80/TradeFlow-AI) |
 | **DemandLens AI** | 발주·영업 담당자 | 자체 구축 로컬 LLM으로 판매를 자연어 조회하고, 판매량 예측과 가상 재고로 발주 검토량 계산 | 로컬 LLM · SQL 안전 | [상세 보기](./docs/pdfs/demandlens-ai.pdf) | [시연 영상](https://drive.google.com/file/d/1jhPjgvAXC06UWlPPkNPJer-m8l2zsDN8/view?usp=drivesdk) · [GitHub](https://github.com/jeonking80/demandlens-ai) |
+| **LegalAI Workspace** | 법무·계약 담당자 | 계약서 개인정보를 로컬에서 가명화·파기하고, 법령 근거 검증 Q&A·서면 초안·직무 분리 승인을 통합 | 로컬 PII · 근거 검증 | [상세 보기](./docs/pdfs/legal-ai-workspace.pdf) | [시연 영상](https://drive.google.com/file/d/1lHjR1_oMi4GIBqIWrre2FcOf2oHbIrWI/view?usp=drivesdk) · [GitHub](https://github.com/jeonking80/legal-ai-workspace) |
 
 > ※ 각 프로젝트는 업무 영역별로 독립 설계·검증한 포트폴리오이며 단일 통합 상용 ERP가 아닙니다.
 
@@ -25,3 +26,4 @@
 - [QC-Trace 설계·규칙 문서](./QC-Trace/)
 - [WMS Lite 문서 및 전체 PDF](./WMS/)
 - [포트폴리오 PDF 소스 (`src/`)](./src/) · [배포 PDF (`docs/pdfs/`)](./docs/pdfs/)
+- [LegalAI Workspace PDF 소스 (`src/legal-ai/`)](./src/legal-ai/) · [산업별 AI·시스템 데모 허브 PDF 소스 (`src/ai-system-demo-hub/`)](./src/ai-system-demo-hub/)
