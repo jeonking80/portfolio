@@ -5,6 +5,7 @@
 
 - **온라인 포트폴리오:** <https://jeonking80.github.io/portfolio/>
 - **포트폴리오 PDF:** [`enterprise-field-systems-portfolio.pdf`](./docs/pdfs/enterprise-field-systems-portfolio.pdf)
+- **산업별 AI·시스템 데모 포트폴리오:** [`ai-system-demo-hub.pdf`](./docs/pdfs/ai-system-demo-hub.pdf)
 - **스마트배차 포트폴리오:** [온라인 페이지](https://jeonking80.github.io/portfolio/smart-dispatch/) · [`smart-dispatch-portfolio.pdf`](./docs/smart-dispatch/pdfs/smart-dispatch-portfolio.pdf)
 
 | 프로젝트 | 대상 사용자 | 무엇을 하는 시스템인가 | 핵심 초점 | 상세 내용 | 시연 · 저장소 |
