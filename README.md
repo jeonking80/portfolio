@@ -4,7 +4,8 @@
 현장 업무 규칙과 검증 기준을 직접 정의하고, AI 도구로 구현한 뒤 정상 흐름과 실패 시나리오를 테스트했습니다.
 
 - **온라인 포트폴리오:** <https://jeonking80.github.io/portfolio/>
-- **포트폴리오 PDF:** [`전우석_기업현장시스템_포트폴리오.pdf`](./전우석_기업현장시스템_포트폴리오.pdf) · [`enterprise-field-systems-portfolio.pdf`](./docs/pdfs/enterprise-field-systems-portfolio.pdf)
+- **포트폴리오 PDF:** [`enterprise-field-systems-portfolio.pdf`](./docs/pdfs/enterprise-field-systems-portfolio.pdf)
+- **스마트배차 포트폴리오:** [온라인 페이지](https://jeonking80.github.io/portfolio/smart-dispatch/) · [`smart-dispatch-portfolio.pdf`](./docs/smart-dispatch/pdfs/smart-dispatch-portfolio.pdf)
 
 | 프로젝트 | 대상 사용자 | 무엇을 하는 시스템인가 | 핵심 초점 | 상세 내용 | 시연 · 저장소 |
 | --- | --- | --- | --- | --- | --- |
