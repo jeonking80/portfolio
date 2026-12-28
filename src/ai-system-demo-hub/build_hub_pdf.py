@@ -45,6 +45,11 @@ REQUIRED_URIS = [
     "https://jeonking80.github.io/portfolio/pdfs/legal-ai-workspace.pdf",
     "https://github.com/jeonking80/legal-ai-workspace",
     "https://drive.google.com/file/d/1lHjR1_oMi4GIBqIWrre2FcOf2oHbIrWI/view?usp=drivesdk",
+    # 05
+    "https://jeonking80.github.io/portfolio/pdfs/campus-data-platform.pdf",
+    "https://campus-data-platform-lac.vercel.app/",
+    "https://github.com/jeonking80/campus-data-platform",
+    "https://drive.google.com/file/d/1m8jPB8_WeRnoCJsWcMNaqTUHsWMlBycM/view?usp=drivesdk",
     # 06
     "https://drive.google.com/file/d/1_4brqaqISQL_tzNqqpZDWeK1miOujfJh/view?usp=drivesdk",
 ]
