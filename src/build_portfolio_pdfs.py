@@ -27,7 +27,7 @@ EXPECTED_OVERVIEW_URIS = [
     "https://jeonking80.github.io/QC-Trace-Demo/",
     "https://drive.google.com/file/d/1-YvkuorrMYQOaOQkMk6DwNKEiM2UMlZ_/view?usp=drivesdk",
     "https://drive.google.com/file/d/1g53471ZBH0BxsWQyyBarxEuFO4-pbnA2/view?usp=drivesdk",
-    "https://drive.google.com/file/d/1AE4ENLVjhU9wE1WrPfcELbJ_vzBJ5BKd/view?usp=drivesdk",
+    "https://drive.google.com/file/d/1mzi9GklYZ433kotFdPNf3qRVenlJAI4m/view?usp=drivesdk",
     "https://github.com/jeonking80/corp-it-ops-lab",
     "https://github.com/jeonking80/QC-Trace-Demo",
     "https://github.com/jeonking80/portfolio/tree/main/WMS",

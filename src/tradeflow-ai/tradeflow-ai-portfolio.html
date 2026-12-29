@@ -1,0 +1,143 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>TradeFlow AI — 포트폴리오</title>
+<link rel="stylesheet" href="../porttrust/assets/fonts/pretendard.css">
+<style>
+@page{size:A4 portrait;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Pretendard Variable",Pretendard,sans-serif;color:#0f172a;word-break:keep-all;-webkit-print-color-adjust:exact;print-color-adjust:exact;font-size:8.8pt;line-height:1.48}
+.page{width:210mm;height:297mm;padding:10mm 13mm 7.5mm;display:flex;flex-direction:column;overflow:hidden;page-break-after:always}
+.page:last-child{page-break-after:auto}
+.stack{flex:1;display:flex;flex-direction:column;justify-content:space-between;padding-bottom:4mm}
+a{color:#1d4ed8;text-decoration:none;font-weight:600}
+.hero{background:linear-gradient(90deg,#3b82f6 5px,transparent 5px),linear-gradient(135deg,#0f172a,#172554);color:#e2e8f0;border-radius:10px;padding:15px 19px 13px 24px}
+.hero .top{display:flex;justify-content:space-between;align-items:flex-start}
+.tag{font-size:7.4pt;font-weight:700;letter-spacing:.07em;color:#93c5fd}
+.hero h1{font-size:22pt;line-height:1.2;letter-spacing:-.02em;color:#fff;font-weight:750}
+.who{text-align:right;font-size:8pt;color:#cbd5e1;line-height:1.5}.who b{font-size:10pt;color:#fff}
+.hero p{font-size:10pt;margin-top:3px}
+.hero .meta{margin-top:9px;padding-top:8px;border-top:1px solid rgba(148,163,184,.3);display:flex;gap:16px;font-size:8.2pt;color:#cbd5e1}
+.hero .meta b{color:#fff}.hero a{color:#bfdbfe}
+.sec{display:flex;flex-direction:column;gap:2.2mm}
+h2{display:flex;align-items:center;gap:7px;font-size:12pt;letter-spacing:-.02em;padding-bottom:3px;border-bottom:1.5px solid #e2e8f0}
+h2::before{content:"";width:4px;height:13px;border-radius:2px;background:#1d4ed8}
+h2 small{margin-left:auto;font-size:8pt;font-weight:500;color:#526075;letter-spacing:0}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:9px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.card{border:1px solid #cbd5e1;border-radius:8px;padding:9px 12px;background:#f8fafc}
+.card h3{font-size:9.4pt;line-height:1.35;margin-bottom:3px}
+.bad{background:#fef2f2;border-color:#fecaca;box-shadow:inset 0 3px #dc2626}.bad h3{color:#991b1b}
+.good{background:#eff6ff;border-color:#bfdbfe;box-shadow:inset 0 3px #1d4ed8}.good h3{color:#1e40af}
+ul{list-style:none;display:flex;flex-direction:column;gap:3px}li{padding-left:10px;position:relative}li::before{content:"•";position:absolute;left:0;color:#1d4ed8;font-weight:700}.bad li::before{color:#dc2626}
+.flow{border:1px solid #cbd5e1;border-radius:8px;background:#f8fafc;padding:7px 9px}
+svg{display:block;width:100%;height:auto;font-family:inherit}
+.row{display:grid;gap:9px}.r1{grid-template-columns:65.3mm 1fr}.r2{grid-template-columns:1fr 71mm}
+.shot{border:1px solid #cbd5e1;border-radius:8px;overflow:hidden;background:#f8fafc}.shot img{display:block;width:100%;padding:7px 8px;background:#fff}
+.cap{border-top:1px solid #e2e8f0;padding:6px 9px;font-size:8.1pt;line-height:1.42;background:#f8fafc;color:#334155}.cap b{color:#0f172a;display:block;font-size:8.7pt}
+.pills{display:flex;justify-content:space-between}.pill{white-space:nowrap;font-size:7.3pt;font-weight:600;color:#1e3a8a;background:#eff6ff;border:1px solid #bfdbfe;border-radius:4px;padding:1px 5px}
+.tc{background:#fff;box-shadow:inset 0 3px #1d4ed8}
+.head{display:flex;justify-content:space-between;align-items:center;background:#0f172a;color:#fff;border-radius:8px;padding:9px 15px}.head b{font-size:11.5pt}.head span{font-size:8.2pt;color:#cbd5e1}
+.kpi b{display:block;font-size:15pt;line-height:1.2;color:#1d4ed8;letter-spacing:-.02em}.kpi strong{display:block;font-size:8.7pt}.kpi span{font-size:7.9pt;line-height:1.4;color:#526075;display:block}
+.story{border-left:4px solid #d97706;background:#fffbeb;border-color:#fcd34d;border-left-color:#d97706}
+.story .g3{gap:14px;margin-top:4px}.story h4{font-size:8.6pt;color:#92400e}
+table{width:100%;border-collapse:collapse;font-size:8.3pt;line-height:1.42}td,th{text-align:left;padding:4.2px 9px;border-top:1px solid #e2e8f0;vertical-align:top}th{background:#0f172a;color:#f8fafc;border:0}tr td:first-child{font-weight:650;white-space:nowrap}
+.role{background:#eff6ff;border-color:#bfdbfe}
+code{font-family:ui-monospace,"DejaVu Sans Mono",monospace;font-size:.88em}
+.foot{display:flex;justify-content:space-between;padding-top:5px;border-top:1px solid #e2e8f0;font-size:7.8pt;color:#526075}
+</style></head><body>
+<div class="page"><div class="stack">
+<header class="hero"><div class="top"><div><div class="tag">AI WORKFLOW · B2B TRADE</div><h1>TradeFlow AI</h1></div>
+<div class="who"><b>전우석 · AI Product Builder</b><br>개인 프로젝트 · 2026.12</div></div>
+<p>영문 견적 요청서부터 송장까지, <b>AI가 읽고 서버가 계산하고 사람이 결정하는</b> 무역 업무 시스템</p>
+<div class="meta"><span><b>GitHub</b> <a href="https://github.com/jeonking80/TradeFlow-AI">github.com/jeonking80/TradeFlow-AI</a></span><span><b>시연 영상</b> <a href="https://drive.google.com/file/d/1mzi9GklYZ433kotFdPNf3qRVenlJAI4m/view?usp=drivesdk">Google Drive (2분 59초)</a></span><span><b>사용자</b> 해외영업 · 구매 담당자 · 부서장</span></div></header>
+
+<section class="sec"><h2>왜 만들었나<small>같은 숫자를 여러 문서에 옮겨 적는 일</small></h2>
+<div class="g2"><div class="card bad"><h3>지금의 문제</h3><ul>
+<li><b>반복해서 옮겨 적기:</b> 요청서의 품목과 수량을 견적서, 발주서, 송장에 다시 입력합니다.</li>
+<li><b>놓치기 쉬운 손해:</b> 단가나 이익률을 잘못 계산해도 견적이 나간 뒤에야 알게 됩니다.</li>
+<li><b>불안한 재시도:</b> ERP가 멈췄을 때 다시 누르면 같은 발주가 두 번 들어갈 수 있습니다.</li></ul></div>
+<div class="card good"><h3>TradeFlow AI의 해결 방법</h3><ul>
+<li><b>한 번 확인하고 계속 사용:</b> AI가 요청서를 읽어 채우고, 담당자가 확인한 값이 송장까지 이어집니다.</li>
+<li><b>기준 미달이면 승인 잠금:</b> 금액은 서버가 계산하고, 이익률 15% 미만은 담당자가 승인할 수 없습니다.</li>
+<li><b>다시 보내도 한 건:</b> 발주마다 고유 번호를 붙여, 재시도해도 ERP에는 한 건만 등록됩니다.</li></ul></div></div></section>
+
+<section class="sec"><h2>어떻게 동작하나<small>업무 흐름과 시스템 구조</small></h2>
+<div class="flow"><svg viewBox="0 0 1000 300">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+<g stroke="#475569" stroke-width="1.8" fill="none"><path d="M214 34H258" marker-end="url(#a)"/><path d="M474 34H518" marker-end="url(#a)"/><path d="M734 34H778" marker-end="url(#a)"/><path d="M627 62V84H598" stroke-dasharray="5 4" marker-end="url(#a)"/></g>
+<g font-size="17" font-weight="700" text-anchor="middle" fill="#fff">
+<rect x="4" y="6" width="210" height="56" rx="8" fill="#0c2440"/><text x="109" y="29">1. 접수</text>
+<rect x="262" y="6" width="210" height="56" rx="8" fill="#0b3b3a"/><text x="367" y="29">2. 비교</text>
+<rect x="522" y="6" width="210" height="56" rx="8" fill="#1d4ed8"/><text x="627" y="29">3. 견적</text>
+<rect x="782" y="6" width="214" height="56" rx="8" fill="#0b6b3f"/><text x="889" y="29">4. 발주</text></g>
+<g font-size="14" text-anchor="middle" fill="#e2e8f0"><text x="109" y="50">AI가 읽고 담당자가 확인</text><text x="367" y="50">재고 · 공급업체 단가와 납기</text><text x="627" y="50">서버가 계산, 사람이 승인</text><text x="889" y="50">ERP 등록 → 송장 발행</text></g>
+<text x="588" y="89" font-size="14.2" fill="#92400e" text-anchor="end"><tspan font-weight="700">이익률이 15%보다 낮으면:</tspan> 담당자 승인 잠금 → 금액을 고치거나 부서장이 예외 승인</text>
+<path d="M4 106H996" stroke="#cbd5e1" stroke-dasharray="4 4"/>
+<g stroke-width="1.6"><rect x="4" y="120" width="250" height="96" rx="9" fill="#eef4fb" stroke="#0c2440"/><rect x="330" y="120" width="340" height="96" rx="9" fill="#fff" stroke="#1d4ed8"/><rect x="746" y="120" width="250" height="96" rx="9" fill="#eaf6f3" stroke="#0b3b3a"/><rect x="4" y="252" width="536" height="42" rx="9" fill="#f3f0fb" stroke="#2a2250"/><rect x="576" y="252" width="420" height="42" rx="9" fill="#f8fafc" stroke="#475569"/></g>
+<g font-size="17" font-weight="700" text-anchor="middle"><text x="129" y="145">화면</text><text x="500" y="145">업무 서버</text><text x="871" y="145">모의 ERP</text></g>
+<g font-size="14.5" text-anchor="middle" fill="#1e293b"><text x="129" y="171">거래 한 건을 한 화면에서</text><text x="129" y="197" font-weight="700" fill="#0c2440">다음 할 일을 안내</text>
+<text x="500" y="171">금액 계산 · 권한 확인 · 진행 단계 검사</text><text x="500" y="197" font-weight="700" fill="#1d4ed8">AI에게는 조회와 초안 도구 12종만 허용</text>
+<text x="871" y="171">재고 예약 · 발주 등록</text><text x="871" y="197" font-weight="700" fill="#0b3b3a">따로 떨어진 서버</text>
+<text x="272" y="278"><tspan font-weight="700">외부 AI(Gemini)</tspan>: 개인정보 4종을 가린 뒤 문서 읽기 · 초안 작성</text>
+<text x="786" y="278"><tspan font-weight="700">데이터베이스</tspan>: 거래 기록 · 사내 규정 검색</text></g>
+<g stroke="#475569" stroke-width="1.8" fill="none"><path d="M258 168H326" marker-start="url(#a)" marker-end="url(#a)"/><path d="M674 168H742" marker-start="url(#a)" marker-end="url(#a)"/><path d="M420 220V248" marker-start="url(#a)" marker-end="url(#a)"/><path d="M623 220V248" marker-start="url(#a)" marker-end="url(#a)"/></g>
+</svg></div></section>
+
+<section class="sec"><h2>실제 화면<small>회사·품목·금액은 모두 가상, AI가 읽은 값은 시연용 재현</small></h2>
+<div class="row r1">
+<div class="shot"><img src="./assets/extract.png"><div class="cap"><b>접수: AI가 채운 거래 조건</b>영문 요청서와 대조한 뒤 저장합니다.</div></div>
+<div class="shot"><img src="./assets/compare.png"><div class="cap"><b>비교: 총액과 납기를 나란히</b>서버가 순위를 매기고, 원산지가 다르면 경고합니다. 선정은 담당자가 합니다.</div></div></div>
+<div class="row r2">
+<div class="shot"><img src="./assets/margin.png"><div class="cap"><b>견적: 기준보다 낮으면 승인 잠금</b>이익률이 9.09%로 떨어지자 담당자의 승인 버튼이 잠겼습니다.</div></div>
+<div class="shot"><img src="./assets/retry.png"><div class="cap"><b>발주: 실패 뒤 재시도</b>같은 중복 방지 키로 다시 보내 완료했습니다.</div></div>
+</div></section>
+</div><footer class="foot"><span>TradeFlow AI · 전우석 (AI Product Builder)</span><b>1 / 2</b></footer></div>
+
+<div class="page"><div class="stack">
+<div class="head"><b>TradeFlow AI — 기술 구현 · 검증 · 본인 역할</b><span>전우석 · AI Product Builder · 2026.12</span></div>
+
+<section class="sec"><h2>핵심 구현<small>화면 · 업무 서버 · 모의 ERP · 데이터베이스를 나눈 구조</small></h2>
+<div class="pills"><span class="pill">Next.js 15</span><span class="pill">React 19</span><span class="pill">TypeScript</span><span class="pill">Python 3.12</span><span class="pill">FastAPI</span><span class="pill">PostgreSQL 16</span><span class="pill">pgvector</span><span class="pill">Gemini API</span><span class="pill">Tesseract OCR</span><span class="pill">Docker Compose</span></div>
+<div class="g2">
+<div class="card tc"><h3>금액은 서버만 계산</h3>원가, 판매가, 이익률은 Python <code>Decimal</code>로 계산하고 정해진 규칙으로 반올림합니다. AI는 단가를 읽기만 하고 계산하지 않습니다.</div>
+<div class="card tc"><h3>AI의 권한 제한</h3>AI는 조회와 초안 도구 12종만 쓸 수 있습니다. 승인, 발주, 메일 발송 같은 11종은 호출해도 서버가 막고 기록을 남깁니다.</div>
+<div class="card tc"><h3>중복 발주 차단</h3>발주마다 고유 키(<code>Idempotency-Key</code>)를 저장하고 재시도에 같은 키를 씁니다. ERP도 같은 발주 번호를 두 번 받지 않습니다.</div>
+<div class="card tc"><h3>근거 있는 답변과 개인정보 보호</h3>규정 답변에는 문서 이름과 쪽 번호를 붙입니다. 이메일, 전화, 계좌, 주민번호는 가린 뒤 외부 AI로 보냅니다.</div>
+</div></section>
+
+<section class="sec"><h2>검수에서 찾아 고친 결함<small>ERP가 꺼져 있어도 주문이 확정됨</small></h2>
+<div class="card story"><div class="g3" style="margin-top:0">
+<div><h4>증상</h4>모의 ERP를 끄고 주문 확정을 누르면 성공으로 처리됐습니다. 재고 예약은 0건이라, 같은 재고가 다른 거래에 또 팔릴 수 있었습니다.</div>
+<div><h4>원인</h4>재고가 부족할 때는 주문을 막았지만, ERP에 연결되지 않을 때는 실패 기록만 남기고 다음 단계로 넘어갔습니다.</div>
+<div><h4>해결과 재발 방지</h4>예약이 확인되지 않으면 <code>503</code>으로 거부하고 승인 상태를 유지합니다. 연결 끊김과 ERP 오류 상황을 자동 시험에 추가했습니다.</div>
+</div></div></section>
+
+<section class="sec"><h2>검증 결과<small>자동 시험은 2026.12.29 재실행, 실제 Gemini 시험은 개발 단계 기록</small></h2>
+<div class="g4">
+<div class="card kpi"><b>215건</b><strong>자동 시험 모두 통과</strong><span>업무 서버 186건, 모의 ERP 29건</span></div>
+<div class="card kpi"><b>1건</b><strong>장애 뒤 ERP 발주</strong><span>오류 뒤 재시도하고 ERP 데이터베이스에서 직접 확인</span></div>
+<div class="card kpi"><b>35 / 35</b><strong>규정 질문 구분</strong><span>실제 Gemini 시험. 관련 25개 통과, 무관 10개 거절</span></div>
+<div class="card kpi"><b>0 / 6</b><strong>개인정보 원문 전송</strong><span>실제 Gemini 시험. 요청서 속 6개를 모두 가림</span></div>
+</div>
+<div style="border:1px solid #cbd5e1;border-radius:8px;overflow:hidden"><table>
+<tr><th>상황</th><th>확인한 결과</th></tr>
+<tr><td>이익률 9.09% 견적을 담당자가 승인</td><td>화면에서 버튼을 잠그고 서버도 거부(<code>403</code>), 부서장만 예외 승인 가능</td></tr>
+<tr><td>AI가 승인 · 발주 · 메일 발송을 시도</td><td>금지한 11종 모두 차단(<code>BLOCKED</code>)하고 기록, 업무 데이터 변화 없음</td></tr>
+<tr><td>같은 요청서를 다시 업로드</td><td>중복으로 안내하고 새 거래를 만들지 않음</td></tr>
+<tr><td>규정에 없는 내용을 질문</td><td>근거가 부족하면 답변을 만들지 않고, 찾을 수 없다고 안내</td></tr>
+</table></div></section>
+
+<section class="sec"><h2>본인 역할과 개발 방식<small>AI 코딩 에이전트 협업</small></h2>
+<p>구현, 테스트, 문서 작성에는 AI 코딩 에이전트를 활용했습니다. 본인은 기획 방향, 검수 운영, 주요 의사결정을 맡았습니다.</p>
+<div class="g3">
+<div class="card role"><h3>1. 기획과 기술 선택</h3>무역 견적·발주 업무를 주제로 기획서를 준비하고, 시스템이 사용할 AI 모델을 정했습니다.</div>
+<div class="card role"><h3>2. 단계별 검수 운영</h3>10단계로 나눠 만들고, 구현한 AI와 다른 AI에게 검수를 맡긴 뒤 다음 단계로 넘어갔습니다.</div>
+<div class="card role"><h3>3. 보안 방향 결정</h3>자체 AI 서버는 중소기업에 부담이 크다고 보고, 외부 AI를 쓰되 보안을 강화하게 했습니다.</div>
+</div></section>
+
+<section class="sec"><h2>범위와 한계<small>실제 회사에 도입한 사례는 아님</small></h2>
+<div class="card"><ul class="g2" style="display:grid;gap:3px 18px">
+<li><b>데이터와 ERP:</b> 모두 가상이며, 상용 ERP가 아니라 직접 만든 모의 ERP로 확인했습니다.</li>
+<li><b>시연 영상:</b> AI 답변 장면은 재현입니다. 금액 계산, 승인 잠금, 발주는 실제로 실행한 화면입니다.</li>
+<li><b>개인정보 가리기:</b> 이름, 회사명, 주소는 가리는 대상이 아닙니다.</li>
+<li><b>제외한 기능:</b> 메일은 초안까지만 만들고, 견적 통화는 미국 달러만 지원합니다.</li>
+</ul></div></section>
+</div><footer class="foot"><span>GitHub: <a href="https://github.com/jeonking80/TradeFlow-AI">github.com/jeonking80/TradeFlow-AI</a> · 설계 문서와 시험 기록 포함</span><b>2 / 2</b></footer></div>
+</body></html>

@@ -29,7 +29,7 @@ REQUIRED_URIS = [
     "https://drive.google.com/file/d/1g53471ZBH0BxsWQyyBarxEuFO4-pbnA2/view?usp=drivesdk",
     "https://github.com/jeonking80/portfolio/tree/main/HMI-MES",
     "https://jeonking80.github.io/portfolio/pdfs/tradeflow-ai.pdf",
-    "https://drive.google.com/file/d/1AE4ENLVjhU9wE1WrPfcELbJ_vzBJ5BKd/view?usp=drivesdk",
+    "https://drive.google.com/file/d/1mzi9GklYZ433kotFdPNf3qRVenlJAI4m/view?usp=drivesdk",
     "https://github.com/jeonking80/TradeFlow-AI",
     "https://jeonking80.github.io/portfolio/",
     "https://jeonking80.github.io/portfolio/pdfs/enterprise-field-systems-portfolio.pdf",
