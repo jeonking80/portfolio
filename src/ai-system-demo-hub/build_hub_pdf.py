@@ -51,7 +51,8 @@ REQUIRED_URIS = [
     "https://github.com/jeonking80/campus-data-platform",
     "https://drive.google.com/file/d/1ym655BTc4tasnIhEL9Ey5F22wg7_z7vK/view?usp=drivesdk",
     # 06
-    "https://drive.google.com/file/d/1_4brqaqISQL_tzNqqpZDWeK1miOujfJh/view?usp=drivesdk",
+    "https://jeonking80.github.io/portfolio/pdfs/porttrust.pdf",
+    "https://github.com/jeonking80/PortTrust",
 ]
 
 FORBIDDEN_JOBSITE = re.compile(r"사람인|saramin", re.I)

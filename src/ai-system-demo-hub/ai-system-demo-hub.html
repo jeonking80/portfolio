@@ -372,7 +372,7 @@
         <span class="hero-badge">Hub · ai-system-demo-hub.pdf</span>
       </div>
       <h1>산업별 AI·시스템 데모 포트폴리오</h1>
-      <p>기업·현장 운영 시스템부터 동시성 물류 배차, 로컬 LLM 데이터 분석, 근거 검증 법률 AI, 대학 성과관리(IR) 데이터 플랫폼까지 검증된 수치와 동작 데모로 정리한 요약 허브입니다. 모든 파란색·청록색 링크는 PDF 내에서 바로 클릭할 수 있습니다.</p>
+      <p>기업·현장 운영 시스템부터 동시성 물류 배차, 로컬 LLM 데이터 분석, 근거 검증 법률 AI, 대학 성과관리(IR) 데이터 플랫폼, 항만 인계 블록체인까지 검증된 수치와 동작 데모로 정리한 요약 허브입니다. 모든 파란색·청록색 링크는 PDF 내에서 바로 클릭할 수 있습니다.</p>
     </header>
 
     <div class="sec-head">
@@ -518,7 +518,7 @@
   <div class="p-body">
     <div class="sec-head">
       <h2>프로젝트 (04–06)</h2>
-      <span class="sub">구현·검증 완료 · 아키텍처 기획 완료</span>
+      <span class="sub">구현·검증 완료</span>
     </div>
 
     <!-- 04 LegalAI Workspace (Updated!) -->
@@ -592,21 +592,31 @@
     <article class="card">
       <div class="card-head">
         <div class="card-title">06 · 항만물류·블록체인 | PortTrust</div>
-        <span class="status slate">기획 완료</span>
+        <span class="status teal">구현·검증 완료</span>
       </div>
-      <p class="card-desc">항만물류 이해관계자 간 선하증권·통관·반출입 이력의 위변조 방지와 신뢰 가능한 데이터 공유를 목표로 한 컨소시엄 블록체인 아키텍처 기획안입니다.</p>
-      <ul class="bullets">
-        <li>네트워크 기준 스택 확정: <strong>Hyperledger Fabric 2.5.17 · Fabric CA 1.5.22</strong></li>
-        <li>참여 기관별 MSP 인증·채널 분리, 감사 로그 추적, 단계별 PoC 검증 기준을 기획서(v2.1)에 명문화</li>
-      </ul>
-      <div class="tag-row">
-        <span class="tag">Hyperledger Fabric 2.5.17</span>
-        <span class="tag">Fabric CA 1.5.22</span>
-        <span class="tag">항만물류 신뢰망</span>
+      <p class="card-desc">항만 컨테이너를 넘겨줄 때 터미널과 운송사가 같은 기록을 각자 보관하고 함께 승인하는 인수·인계 시스템입니다. Hyperledger Fabric으로 구현해 로컬 네트워크에서 동시 요청, 사진 변조, 서버 중단까지 시험했습니다.</p>
+      <div class="metrics">
+        <div class="metric-box">
+          <div class="metric-val">323건 통과</div>
+          <div class="metric-lbl">단위·화면 243 · 시나리오 80</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val">54 / 54</div>
+          <div class="metric-lbl">규칙 위반 요청 거부</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val">10 / 10</div>
+          <div class="metric-lbl">동시 요청 중 한 건만 성공</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val">52 / 52</div>
+          <div class="metric-lbl">양측 원장 블록 일치</div>
+        </div>
       </div>
       <div class="link-row">
-        <span class="row-lbl">기획 문서</span>
-        <a class="pill-link blue" href="https://drive.google.com/file/d/1_4brqaqISQL_tzNqqpZDWeK1miOujfJh/view?usp=drivesdk">PortTrust 기획서 원본 MD v2.1</a>
+        <span class="row-lbl">산출물</span>
+        <a class="pill-link blue" href="https://jeonking80.github.io/portfolio/pdfs/porttrust.pdf">포트폴리오 PDF</a>
+        <a class="pill-link slate" href="https://github.com/jeonking80/PortTrust">GitHub 저장소</a>
       </div>
     </article>
 
