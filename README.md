@@ -18,7 +18,7 @@
 | **DemandLens AI** | 발주·영업 담당자 | 자체 구축 로컬 LLM으로 판매를 자연어 조회하고, 판매량 예측과 가상 재고로 발주 검토량 계산 | 로컬 LLM · SQL 안전 | [상세 보기](./docs/pdfs/demandlens-ai.pdf) | [시연 영상](https://drive.google.com/file/d/1t5JPX5Sh3PY6FEB9UJa4TPCQBAMssXqE/view?usp=drivesdk) · [GitHub](https://github.com/jeonking80/demandlens-ai) |
 | **LegalAI Workspace** | 법무·계약 담당자 | 계약서 개인정보를 로컬에서 가명화·파기하고, 법령 근거 검증 Q&A·서면 초안·직무 분리 승인을 통합 | 로컬 PII · 근거 검증 | [상세 보기](./docs/pdfs/legal-ai-workspace.pdf) | [시연 영상](https://drive.google.com/file/d/1agjylNMrYPKZfYocdaDO18DO8b8SjfUk/view?usp=drivesdk) · [GitHub](https://github.com/jeonking80/legal-ai-workspace) |
 | **Campus Data Platform** | 기획처·산학협력단·취업팀 | 학사·LMS·취업·산학 데이터를 매일 자동 수집·검증해 교육부 공시와 국고사업 성과를 통합 관리 | RLS 격리 · 독립 검산 | [상세 보기](./docs/pdfs/campus-data-platform.pdf) | [공개 데모](https://campus-data-platform-lac.vercel.app) · [시연 영상](https://drive.google.com/file/d/1ym655BTc4tasnIhEL9Ey5F22wg7_z7vK/view?usp=drivesdk) · [GitHub](https://github.com/jeonking80/campus-data-platform) |
-| **PortTrust** | 터미널·운송사·관제 담당자 | 항만 컨테이너 인계 때 두 회사가 같은 기록을 각자 보관하고 함께 승인 *(로컬 시연용)* | 양측 승인 · 원장 비교 | [상세 보기](./docs/pdfs/porttrust.pdf) | [GitHub](https://github.com/jeonking80/PortTrust) |
+| **PortTrust** | 터미널·운송사·관제 담당자 | 항만 컨테이너 인계 때 두 회사가 같은 기록을 각자 보관하고 함께 승인 *(로컬 시연용)* | 양측 승인 · 원장 비교 | [상세 보기](./docs/pdfs/porttrust.pdf) | [시연 영상](https://jeonking80.github.io/portfolio/porttrust/) · [GitHub](https://github.com/jeonking80/PortTrust) |
 
 > ※ 각 프로젝트는 업무 영역별로 독립 설계·검증한 포트폴리오이며 단일 통합 상용 ERP가 아닙니다.
 
