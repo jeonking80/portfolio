@@ -26,22 +26,16 @@ EXPECTED_OVERVIEW_URIS = [
     "https://jeonking80.github.io/corp-it-ops-lab/",
     "https://jeonking80.github.io/QC-Trace-Demo/",
     "https://drive.google.com/file/d/1-YvkuorrMYQOaOQkMk6DwNKEiM2UMlZ_/view?usp=drivesdk",
-    "https://hmi-mes.vercel.app/portfolio/demo.html",
+    "https://drive.google.com/file/d/1g53471ZBH0BxsWQyyBarxEuFO4-pbnA2/view?usp=drivesdk",
     "https://drive.google.com/file/d/1AE4ENLVjhU9wE1WrPfcELbJ_vzBJ5BKd/view?usp=drivesdk",
     "https://github.com/jeonking80/corp-it-ops-lab",
     "https://github.com/jeonking80/QC-Trace-Demo",
     "https://github.com/jeonking80/portfolio/tree/main/WMS",
-    "https://github.com/jeonking80/HMI-MES",
+    "https://github.com/jeonking80/portfolio/tree/main/HMI-MES",
     "https://github.com/jeonking80/TradeFlow-AI",
 ]
 
 TARGETS = [
-    {
-        "html": SRC_DIR / "hmi-mes.html",
-        "pdf": PDF_DIR / "hmi-mes.pdf",
-        "required_uris": ["https://hmi-mes.vercel.app/portfolio/demo.html"],
-        "strict_layout": False,
-    },
     {
         "html": SRC_DIR / "qc-trace.html",
         "pdf": PDF_DIR / "qc-trace.pdf",
@@ -199,7 +193,7 @@ def build_all() -> int:
     owned_text_files = [
         SRC_DIR / "portfolio-overview.html",
         SRC_DIR / "qc-trace.html",
-        SRC_DIR / "hmi-mes.html",
+        SRC_DIR / "hmi-mes" / "hmi-mes-portfolio.html",
         ROOT_DIR / "docs" / "index.html",
         ROOT_DIR / "README.md",
     ]

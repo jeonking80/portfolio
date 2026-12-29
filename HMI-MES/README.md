@@ -2,7 +2,7 @@
 
 가상 포장라인을 실제 암호화 OPC UA로 연결해, 설비 감시·제어부터 작업지시·실적 정산까지 잇는 웹 HMI·MES입니다.
 
-**[포트폴리오 PDF 다운로드](hmi-mes-portfolio.pdf)** · [공개 데모](https://hmi-mes.vercel.app)
+**[포트폴리오 PDF](https://jeonking80.github.io/portfolio/pdfs/hmi-mes.pdf)** · [상세 PDF (14쪽)](hmi-mes-portfolio.pdf) · [시연 영상 (2분 51초)](https://drive.google.com/file/d/1g53471ZBH0BxsWQyyBarxEuFO4-pbnA2/view?usp=drivesdk) · [공개 데모](https://hmi-mes.vercel.app)
 
 작성자 전우석 · 개발 기간 9일(2026.10.20 ~ 10.28) · 1인 프로젝트 (기획·운영 규칙 결정·검증 주도, AI 도구로 구현)
 
@@ -16,9 +16,9 @@
 
 ## 규모
 
-DB 테이블 62개(트리거로 수정·삭제를 막는 테이블 21개) · DB 함수 25개 · 마이그레이션 28개 · 메뉴 화면 10종 · 자동화 시험 Python 2,354건 + 화면 91건
+DB 테이블 62개(트리거로 수정·삭제를 막는 테이블 21개) · DB 함수 25개 · 마이그레이션 28개 · 메뉴 화면 10종 · 자동화 시험 Python 2,897건 + 화면 101건
 
-수치는 로컬 PostgreSQL에 마이그레이션을 적용해 센 값과, 2026-10-23 전체 로컬 검사 기록입니다.
+수치는 로컬 PostgreSQL에 마이그레이션을 적용해 센 값과, 2026-12-16 전체 자동 시험(CI) 기록입니다.
 
 ## 기술 스택
 
