@@ -1,0 +1,142 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>WMS Lite — 포트폴리오</title>
+<link rel="stylesheet" href="../porttrust/assets/fonts/pretendard.css">
+<style>
+@page{size:A4 portrait;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Pretendard Variable",Pretendard,sans-serif;color:#0f172a;word-break:keep-all;-webkit-print-color-adjust:exact;print-color-adjust:exact;font-size:8.8pt;line-height:1.48}
+.page{width:210mm;height:297mm;padding:10mm 13mm 7.5mm;display:flex;flex-direction:column;overflow:hidden;page-break-after:always}
+.page:last-child{page-break-after:auto}
+.stack{flex:1;display:flex;flex-direction:column;justify-content:space-between;padding-bottom:4mm}
+a{color:#1d4ed8;text-decoration:none;font-weight:600}
+.hero{background:linear-gradient(90deg,#3b82f6 5px,transparent 5px),linear-gradient(135deg,#0f172a,#172554);color:#e2e8f0;border-radius:10px;padding:15px 19px 13px 24px}
+.hero .top{display:flex;justify-content:space-between;align-items:flex-start}
+.tag{font-size:7.4pt;font-weight:700;letter-spacing:.07em;color:#93c5fd}
+.hero h1{font-size:22pt;line-height:1.2;letter-spacing:-.02em;color:#fff;font-weight:750}
+.who{text-align:right;font-size:8pt;color:#cbd5e1;line-height:1.5}.who b{font-size:10pt;color:#fff}
+.hero p{font-size:10pt;margin-top:3px}
+.hero .meta{margin-top:9px;padding-top:8px;border-top:1px solid rgba(148,163,184,.3);display:flex;justify-content:space-between;font-size:8.2pt;color:#cbd5e1}
+.hero .meta b{color:#fff}.hero a{color:#bfdbfe}
+.sec{display:flex;flex-direction:column;gap:2.2mm}
+h2{display:flex;align-items:center;gap:7px;font-size:12pt;letter-spacing:-.02em;padding-bottom:3px;border-bottom:1.5px solid #e2e8f0}
+h2::before{content:"";width:4px;height:13px;border-radius:2px;background:#1d4ed8}
+h2 small{margin-left:auto;font-size:8pt;font-weight:500;color:#526075;letter-spacing:0}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:9px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.card{border:1px solid #cbd5e1;border-radius:8px;padding:9px 12px;background:#f8fafc}
+.card h3{font-size:9.4pt;line-height:1.35;margin-bottom:3px}
+.bad{background:#fef2f2;border-color:#fecaca;box-shadow:inset 0 3px #dc2626}.bad h3{color:#991b1b}
+.good{background:#eff6ff;border-color:#bfdbfe;box-shadow:inset 0 3px #1d4ed8}.good h3{color:#1e40af}
+ul{list-style:none;display:flex;flex-direction:column;gap:3px}li{padding-left:10px;position:relative}li::before{content:"•";position:absolute;left:0;color:#1d4ed8;font-weight:700}.bad li::before{color:#dc2626}
+.flow{border:1px solid #cbd5e1;border-radius:8px;background:#f8fafc;padding:7px 9px}
+svg{display:block;width:100%;height:auto;font-family:inherit}
+.shot{border:1px solid #cbd5e1;border-radius:8px;overflow:hidden;background:#f8fafc}.shot img{display:block;width:100%}
+.r2{grid-template-columns:3.08fr 1.852fr}
+.cap{border-top:1px solid #e2e8f0;padding:5px 9px;font-size:8.1pt;line-height:1.42;background:#f8fafc;color:#334155}.cap b{color:#0f172a;display:block;font-size:8.7pt}
+.pills{display:flex;justify-content:space-between}.pill{white-space:nowrap;font-size:7.3pt;font-weight:600;color:#1e3a8a;background:#eff6ff;border:1px solid #bfdbfe;border-radius:4px;padding:1px 5px}
+.tc{background:#fff;box-shadow:inset 0 3px #1d4ed8}
+.head{display:flex;justify-content:space-between;align-items:center;background:#0f172a;color:#fff;border-radius:8px;padding:9px 15px}.head b{font-size:11.5pt}.head span{font-size:8.2pt;color:#cbd5e1}
+.kpi b{display:block;font-size:15pt;line-height:1.2;color:#1d4ed8;letter-spacing:-.02em}.kpi strong{display:block;font-size:8.7pt}.kpi span{font-size:7.9pt;line-height:1.4;color:#526075;display:block}
+.story{border-left:4px solid #d97706;background:#fffbeb;border-color:#fcd34d;border-left-color:#d97706}
+.story .g3{gap:14px}.story h4{font-size:8.6pt;color:#92400e}
+table{width:100%;border-collapse:collapse;font-size:8.3pt;line-height:1.42}td,th{text-align:left;padding:4.2px 9px;border-top:1px solid #e2e8f0;vertical-align:top}th{background:#0f172a;color:#f8fafc;border:0}tr td:first-child{font-weight:650;white-space:nowrap}
+.role{background:#eff6ff;border-color:#bfdbfe}
+code{font-family:ui-monospace,"DejaVu Sans Mono",monospace;font-size:.88em}
+.foot{display:flex;justify-content:space-between;padding-top:5px;border-top:1px solid #e2e8f0;font-size:7.8pt;color:#526075}
+</style></head><body>
+<div class="page"><div class="stack">
+<header class="hero"><div class="top"><div><div class="tag">WAREHOUSE · MULTI-TENANT SAAS</div><h1>WMS Lite</h1></div>
+<div class="who"><b>전우석 · AI Product Builder</b><br>개인 프로젝트 · 2026.10 – 12</div></div>
+<p>물건이 들어와 나갈 때까지 <b>장부와 실물이 어긋나지 않게</b> 지키는 창고 운영 시스템</p>
+<div class="meta"><span><b>GitHub</b> <a href="https://github.com/jeonking80/portfolio/tree/main/WMS">jeonking80/portfolio/WMS</a></span><span><b>시연 영상</b> <a href="https://drive.google.com/file/d/1-YvkuorrMYQOaOQkMk6DwNKEiM2UMlZ_/view?usp=drivesdk">Google Drive (2분 57초)</a></span><span><b>공개 데모</b> <a href="https://wms-saa-s-platform.vercel.app/dashboard/v2">바로 열기</a></span><span><b>사용자</b> 작업자 · 운영 책임자 · 관리자</span></div></header>
+
+<section class="sec"><h2>왜 만들었나<small>숫자가 틀어져도 이유를 알 수 없는 창고</small></h2>
+<div class="g2"><div class="card bad"><h3>지금의 문제</h3><ul>
+<li><b>장부와 실물이 다름:</b> 기록이 종이·엑셀·메신저에 흩어져, 누가 왜 바꿨는지 알 수 없습니다.</li>
+<li><b>두 번 반영되는 재고:</b> 통신이 끊겨 확정을 다시 누르면 같은 일이 두 번 처리되기 쉽습니다.</li>
+<li><b>늦게 발견하는 급한 일:</b> 납기가 지난 주문과 품절을 사람이 직접 찾아야 합니다.</li></ul></div>
+<div class="card good"><h3>WMS Lite의 해결 방법</h3><ul>
+<li><b>지울 수 없는 기록:</b> 모든 증감을 한 줄씩 쌓고, 그 합계가 현재 재고와 같아야 다음 작업을 받습니다.</li>
+<li><b>같은 요청은 한 번만:</b> 다시 보내도 이미 처리된 결과를 돌려주고, 재고는 움직이지 않습니다.</li>
+<li><b>급한 순서로 알림:</b> 납기 초과, 품절 예상, 입고 지연을 모아 보여주고 처리 화면으로 연결합니다.</li></ul></div></div></section>
+
+<section class="sec"><h2>어떻게 동작하나<small>업무 흐름과 시스템 구조</small></h2>
+<div class="flow"><svg viewBox="0 0 1000 262">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+<g stroke="#475569" stroke-width="1.8" fill="none"><path d="M214 32H258" marker-end="url(#a)"/><path d="M474 32H518" marker-end="url(#a)"/><path d="M734 32H778" marker-end="url(#a)"/><path d="M109 60V81H258" stroke-dasharray="5 4" marker-end="url(#a)"/></g>
+<g font-size="17" font-weight="700" text-anchor="middle" fill="#fff">
+<rect x="4" y="4" width="210" height="56" rx="8" fill="#0c2440"/><text x="109" y="27">1. 입고</text>
+<rect x="262" y="4" width="210" height="56" rx="8" fill="#0b3b3a"/><text x="367" y="27">2. 출고</text>
+<rect x="522" y="4" width="210" height="56" rx="8" fill="#1d4ed8"/><text x="627" y="27">3. 추적</text>
+<rect x="782" y="4" width="214" height="56" rx="8" fill="#0b6b3f"/><text x="889" y="27">4. 관제</text></g>
+<g font-size="14" text-anchor="middle" fill="#e2e8f0"><text x="109" y="48">수령 → 검수 → 적치</text><text x="367" y="48">예약 → 피킹 → 포장 → 인계</text><text x="627" y="48">모든 증감을 기록</text><text x="889" y="48">급한 일부터 안내</text></g>
+<text x="268" y="86" font-size="14.2" fill="#92400e"><tspan font-weight="700">예정보다 더 도착하면:</tspan> 초과분을 보류로 기록 → 요청자가 아닌 다른 책임자가 승인</text>
+<path d="M4 102H996" stroke="#cbd5e1" stroke-dasharray="4 4"/>
+<g stroke-width="1.6"><rect x="4" y="114" width="250" height="94" rx="9" fill="#eef4fb" stroke="#0c2440"/><rect x="336" y="114" width="328" height="94" rx="9" fill="#fff" stroke="#1d4ed8"/><rect x="746" y="114" width="250" height="94" rx="9" fill="#eaf6f3" stroke="#0b3b3a"/><rect x="230" y="226" width="540" height="33" rx="9" fill="#f3f0fb" stroke="#2a2250"/></g>
+<g font-size="17" font-weight="700" text-anchor="middle"><text x="129" y="138">화면</text><text x="500" y="138">서버</text><text x="871" y="138">데이터베이스</text></g>
+<g font-size="14.5" text-anchor="middle" fill="#1e293b"><text x="129" y="163">바코드 스캔 · PC와 태블릿</text><text x="129" y="188" font-weight="700" fill="#0c2440">지금 할 일을 안내</text>
+<text x="500" y="163">로그인 · 회사 · 창고 · 역할 확인</text><text x="500" y="188" font-weight="700" fill="#1d4ed8">수량 규칙과 중복 요청 검사</text>
+<text x="871" y="163">현재 재고 + 지울 수 없는 기록</text><text x="871" y="188" font-weight="700" fill="#0b3b3a">회사별로 데이터 격리</text>
+<text x="500" y="248"><tspan font-weight="700">관제 · AI 도우미(조회 전용)</tspan>: 기록을 집계해 알리고 답할 뿐, 재고는 못 바꿈</text></g>
+<g stroke="#475569" stroke-width="1.8" fill="none"><path d="M258 161H332" marker-start="url(#a)" marker-end="url(#a)"/><path d="M668 161H742" marker-start="url(#a)" marker-end="url(#a)"/><path d="M871 212V243H774" marker-end="url(#a)"/><path d="M226 243H129V212" marker-end="url(#a)"/></g>
+</svg></div></section>
+
+<section class="sec"><h2>실제 화면<small>회사·상품·사람은 모두 가상</small></h2>
+<div class="g2 r1">
+<div class="shot"><img src="./assets/inbound-scan.png"><div class="cap"><b>입고: 찍은 만큼만 채워지는 수량</b>상자를 한 번 찍으면 담긴 12개가 자동으로 입력됩니다.</div></div>
+<div class="shot"><img src="./assets/wrong-item.png"><div class="cap"><b>출고: 잘못 찍은 상품 차단</b>주문과 다른 상품을 찍으면 수량이 0에서 늘지 않습니다.</div></div></div>
+<div class="g2 r2">
+<div class="shot"><img src="./assets/ledger.png"><div class="cap"><b>추적: 언제, 누가, 무엇을 했는지</b>수량이 바뀔 때마다 한 줄씩 쌓이고 고칠 수 없습니다.</div></div>
+<div class="shot"><img src="./assets/control-tower.png"><div class="cap"><b>관제: 급한 순서로 정리된 할 일</b>‘열기’를 누르면 처리할 화면으로 갑니다.</div></div>
+</div></section>
+</div><footer class="foot"><span>WMS Lite · 전우석 (AI Product Builder)</span><b>1 / 2</b></footer></div>
+
+<div class="page"><div class="stack">
+<div class="head"><b>WMS Lite — 기술 구현 · 검증 · 본인 역할</b><span>전우석 · AI Product Builder · 2026.10 – 12</span></div>
+
+<section class="sec"><h2>핵심 구현<small>테이블 41개 · 업무 명령 40종 · API 51개</small></h2>
+<div class="pills"><span class="pill">Next.js 16</span><span class="pill">React 19</span><span class="pill">TypeScript 7</span><span class="pill">PostgreSQL · RLS</span><span class="pill">Better Auth</span><span class="pill">Claude API</span><span class="pill">Vitest</span><span class="pill">Playwright</span><span class="pill">Docker</span><span class="pill">Vercel · Neon</span></div>
+<div class="g2">
+<div class="card tc"><h3>고칠 수 없는 재고 원장</h3>수정과 삭제를 DB 트리거로 막았습니다. 명령을 실행하기 전에 원장 합계와 현재고를 대조해, 다르면 거부합니다. 잘못은 반대 방향 기록으로 바로잡습니다.</div>
+<div class="card tc"><h3>중복 요청 차단</h3>요청마다 고유 번호(<code>request_id</code>)와 내용의 해시를 저장합니다. 같은 요청은 저장한 결과를 돌려주고, 번호는 같은데 내용이 다르면 거절합니다.</div>
+<div class="card tc"><h3>동시 작업과 승인 분리</h3>같은 창고의 명령은 행 잠금으로 한 줄로 세워 이중 예약을 막습니다. 초과 입고와 실사 차이는 요청자가 아닌 책임자만 승인합니다.</div>
+<div class="card tc"><h3>회사별 격리와 AI 경계</h3>행 수준 보안(RLS)을 강제해, 코드에서 조건을 빠뜨려도 DB가 다른 회사 자료를 막습니다. AI 도우미에는 조회 도구 7개만 줬습니다.</div>
+</div></section>
+
+<section class="sec"><h2>직접 써 보며 찾아 고친 문제<small>“로딩이 너무 느리다”</small></h2>
+<div class="card story"><div class="g3">
+<div><h4>증상</h4>공개 데모에서 화면이 늦게 떴습니다. DB에 20ms 지연을 넣은 시험 환경으로 재현하니 현장 운영 화면이 뜨는 데 2.64초가 걸렸습니다.</div>
+<div><h4>원인</h4>서버가 DB와 먼 미국 동부에서 실행됐고, 요청 한 번에 DB를 22~34회 오갔습니다. 외부 글꼴도 화면 표시를 막고 있었습니다.</div>
+<div><h4>해결과 결과</h4>서버를 DB와 같은 싱가포르로 옮기고, 왕복을 13~21회로 줄이고, 글꼴을 직접 제공했습니다. 같은 시험에서 1.49초로 줄었습니다.</div>
+</div></div></section>
+
+<section class="sec"><h2>검증 결과<small>2026.12.29 로컬 환경에서 전체 실행</small></h2>
+<div class="g4">
+<div class="card kpi"><b>700건</b><strong>자동 시험 모두 통과</strong><span>단위 375 · 시뮬레이터 55 · DB 통합 223 · 브라우저 47</span></div>
+<div class="card kpi"><b>47 / 47</b><strong>브라우저 업무 흐름</strong><span>스캔 수령부터 출하, 응답 유실 복구, 권한·세션 만료</span></div>
+<div class="card kpi"><b>326 = 326</b><strong>기록 합계와 재고</strong><span>시연 작업을 마친 뒤 원장 38줄의 합계를 대조</span></div>
+<div class="card kpi"><b>2.64 → 1.49초</b><strong>현장 운영 진입</strong><span>DB 지연 20ms를 넣은 같은 조건에서 전후 비교</span></div>
+</div>
+<div style="border:1px solid #cbd5e1;border-radius:8px;overflow:hidden"><table>
+<tr><th>상황</th><th>확인한 결과</th></tr>
+<tr><td>처리 뒤 응답만 끊김</td><td>같은 요청을 다시 보내도 원장은 38줄 그대로, 재고 10개는 한 번만 이동</td></tr>
+<tr><td>다른 회사의 창고 요청</td><td>서버가 거부(<code>403 WAREHOUSE_FORBIDDEN</code>)하고, 목록에는 자기 회사 창고만 표시</td></tr>
+<tr><td>원장 직접 수정</td><td>앱 계정에는 수정·삭제 권한이 없고, DB 관리자 계정으로 고쳐도 트리거가 거부</td></tr>
+<tr><td>본인이 올린 요청을 승인</td><td>승인 버튼을 막고 다른 승인권자에게 처리하도록 안내, 서버에서도 거부</td></tr>
+</table></div></section>
+
+<section class="sec"><h2>본인 역할과 개발 방식<small>AI 코딩 에이전트 협업</small></h2>
+<p>구현, 테스트, 문서 작성에는 AI 코딩 에이전트를 활용했습니다. 본인은 업무 규칙, 결함 지적, 병합 승인을 맡았습니다.</p>
+<div class="g3">
+<div class="card role"><h3>1. 업무 규칙 결정</h3>100개 예정에 105개가 오면 막지 않고, 초과분을 보류로 기록한 뒤 따로 승인하게 했습니다.</div>
+<div class="card role"><h3>2. 직접 사용하며 검수</h3>출고 화면에 실제 배송지가 없는 것을 찾아, 거래처와 배송지를 필수로 바꾸게 했습니다.</div>
+<div class="card role"><h3>3. 승인 후 반영</h3>구현과 검증을 다른 세션에 나눠 맡기고, 승인한 변경만 운영 코드에 합쳤습니다.</div>
+</div></section>
+
+<section class="sec"><h2>범위와 한계<small>실제 창고에 도입한 사례는 아님</small></h2>
+<div class="card"><ul class="g2" style="display:grid;gap:3px 18px">
+<li><b>처리량:</b> 창고 단위로 순서를 세워 한 창고의 처리량에 한계가 있습니다. 고부하 혼잡 시험은 목표를 통과하지 못했습니다.</li>
+<li><b>장비 연동:</b> PDA, 라벨 프린터, 택배 송장과는 연결하지 않았습니다. 스캔은 키보드 입력 방식입니다.</li>
+<li><b>데이터:</b> 모두 가상이며 실제 창고에서 운영하지 않았습니다.</li>
+<li><b>제외한 기능:</b> 유통기한·LOT 관리와 여러 주문을 묶는 피킹은 넣지 않았습니다.</li>
+</ul></div></section>
+</div><footer class="foot"><span>GitHub: <a href="https://github.com/jeonking80/portfolio/tree/main/WMS">github.com/jeonking80/portfolio/WMS</a> · 설계 결정, 데이터 모델, 시험 문서 포함</span><b>2 / 2</b></footer></div>
+</body></html>
