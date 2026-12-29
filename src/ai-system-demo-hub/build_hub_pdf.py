@@ -20,7 +20,7 @@ REQUIRED_URIS = [
     "https://jeonking80.github.io/corp-it-ops-lab/",
     "https://github.com/jeonking80/corp-it-ops-lab",
     "https://jeonking80.github.io/portfolio/pdfs/qc-trace.pdf",
-    "https://jeonking80.github.io/QC-Trace-Demo/",
+    "https://drive.google.com/file/d/1pu8pubFH4eOlXEh4JupOygdOmBzM3Ze_/view?usp=drivesdk",
     "https://github.com/jeonking80/QC-Trace-Demo",
     "https://jeonking80.github.io/portfolio/pdfs/wms-lite.pdf",
     "https://drive.google.com/file/d/1-YvkuorrMYQOaOQkMk6DwNKEiM2UMlZ_/view?usp=drivesdk",

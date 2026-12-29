@@ -24,7 +24,7 @@ EXPECTED_OVERVIEW_URIS = [
     "https://jeonking80.github.io/portfolio/pdfs/hmi-mes.pdf",
     "https://jeonking80.github.io/portfolio/pdfs/tradeflow-ai.pdf",
     "https://jeonking80.github.io/corp-it-ops-lab/",
-    "https://jeonking80.github.io/QC-Trace-Demo/",
+    "https://drive.google.com/file/d/1pu8pubFH4eOlXEh4JupOygdOmBzM3Ze_/view?usp=drivesdk",
     "https://drive.google.com/file/d/1-YvkuorrMYQOaOQkMk6DwNKEiM2UMlZ_/view?usp=drivesdk",
     "https://drive.google.com/file/d/1g53471ZBH0BxsWQyyBarxEuFO4-pbnA2/view?usp=drivesdk",
     "https://drive.google.com/file/d/1mzi9GklYZ433kotFdPNf3qRVenlJAI4m/view?usp=drivesdk",
@@ -36,15 +36,6 @@ EXPECTED_OVERVIEW_URIS = [
 ]
 
 TARGETS = [
-    {
-        "html": SRC_DIR / "qc-trace.html",
-        "pdf": PDF_DIR / "qc-trace.pdf",
-        "required_uris": [
-            "https://jeonking80.github.io/QC-Trace-Demo/",
-            "https://github.com/jeonking80/QC-Trace-Demo",
-        ],
-        "strict_layout": False,
-    },
     {
         "html": SRC_DIR / "portfolio-overview.html",
         "pdf": PDF_DIR / "enterprise-field-systems-portfolio.pdf",
@@ -192,7 +183,7 @@ def build_all() -> int:
 
     owned_text_files = [
         SRC_DIR / "portfolio-overview.html",
-        SRC_DIR / "qc-trace.html",
+        SRC_DIR / "qc-trace" / "qc-trace-portfolio.html",
         SRC_DIR / "hmi-mes" / "hmi-mes-portfolio.html",
         ROOT_DIR / "docs" / "index.html",
         ROOT_DIR / "README.md",
