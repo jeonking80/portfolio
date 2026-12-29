@@ -40,7 +40,7 @@ REQUIRED_URIS = [
     # 03
     "https://jeonking80.github.io/portfolio/pdfs/demandlens-ai.pdf",
     "https://github.com/jeonking80/demandlens-ai",
-    "https://drive.google.com/file/d/1jhPjgvAXC06UWlPPkNPJer-m8l2zsDN8/view",
+    "https://drive.google.com/file/d/1t5JPX5Sh3PY6FEB9UJa4TPCQBAMssXqE/view?usp=drivesdk",
     # 04
     "https://jeonking80.github.io/portfolio/pdfs/legal-ai-workspace.pdf",
     "https://github.com/jeonking80/legal-ai-workspace",
