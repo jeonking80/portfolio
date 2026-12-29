@@ -16,7 +16,7 @@ OUT_PDF = ROOT_DIR / "docs" / "pdfs" / "legal-ai-workspace.pdf"
 
 REQUIRED_URIS = [
     "https://github.com/jeonking80/legal-ai-workspace",
-    "https://drive.google.com/file/d/1lHjR1_oMi4GIBqIWrre2FcOf2oHbIrWI/view?usp=drivesdk",
+    "https://drive.google.com/file/d/1agjylNMrYPKZfYocdaDO18DO8b8SjfUk/view?usp=drivesdk",
 ]
 
 FORBIDDEN_JOBSITE = re.compile(r"사람인|saramin", re.I)
