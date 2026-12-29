@@ -36,7 +36,7 @@ REQUIRED_URIS = [
     # 02
     "https://jeonking80.github.io/portfolio/smart-dispatch/pdfs/smart-dispatch-portfolio.pdf",
     "https://github.com/jeonking80/waste-dispatch-demo",
-    "https://drive.google.com/file/d/1NW42ivJNkss30MO9swZtDfFvjOXoUmEk/view?usp=drivesdk",
+    "https://drive.google.com/file/d/1EFJDXcRR8jW4QZ1QVT9xDvYGHpvqCLzY/view?usp=drivesdk",
     # 03
     "https://jeonking80.github.io/portfolio/pdfs/demandlens-ai.pdf",
     "https://github.com/jeonking80/demandlens-ai",
