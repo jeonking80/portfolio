@@ -53,6 +53,7 @@ REQUIRED_URIS = [
     # 06
     "https://jeonking80.github.io/portfolio/pdfs/porttrust.pdf",
     "https://github.com/jeonking80/PortTrust",
+    "https://drive.google.com/file/d/1dYHv-i75bEKVTI4BnKXsO4-NBYT9QJCS/view?usp=drivesdk",
 ]
 
 FORBIDDEN_JOBSITE = re.compile(r"사람인|saramin", re.I)
