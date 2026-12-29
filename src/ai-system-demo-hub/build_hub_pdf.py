@@ -17,7 +17,7 @@ OUT_PDF = ROOT_DIR / "docs" / "pdfs" / "ai-system-demo-hub.pdf"
 REQUIRED_URIS = [
     # 01
     "https://jeonking80.github.io/portfolio/pdfs/it-ops-lab.pdf",
-    "https://jeonking80.github.io/corp-it-ops-lab/",
+    "https://drive.google.com/file/d/1wzD9gonIddTuNBe6FIL3fSaOJjJyzUu7/view?usp=drivesdk",
     "https://github.com/jeonking80/corp-it-ops-lab",
     "https://jeonking80.github.io/portfolio/pdfs/qc-trace.pdf",
     "https://drive.google.com/file/d/1pu8pubFH4eOlXEh4JupOygdOmBzM3Ze_/view?usp=drivesdk",

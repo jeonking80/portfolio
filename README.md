@@ -10,7 +10,7 @@
 
 | 프로젝트 | 대상 사용자 | 무엇을 하는 시스템인가 | 핵심 초점 | 상세 내용 | 시연 · 저장소 |
 | --- | --- | --- | --- | --- | --- |
-| **IT Ops Lab** | 전산 담당자 | 서버·네트워크·계정 상태를 확인하고 공유폴더 접속 장애를 진단·복구 | 접근 통제 · 장애 복구 | [상세 보기](./docs/pdfs/it-ops-lab.pdf) | [시연 영상](https://jeonking80.github.io/corp-it-ops-lab/) · [GitHub](https://github.com/jeonking80/corp-it-ops-lab) |
+| **IT Ops Lab** | 전산 담당자 | 서버·네트워크·계정 상태를 확인하고 공유폴더 접속 장애를 진단·복구 | 접근 통제 · 장애 복구 | [상세 보기](./docs/pdfs/it-ops-lab.pdf) | [시연 영상](https://drive.google.com/file/d/1wzD9gonIddTuNBe6FIL3fSaOJjJyzUu7/view?usp=drivesdk) · [GitHub](https://github.com/jeonking80/corp-it-ops-lab) |
 | **QC Trace** | 품질 검사자·출하 담당자 | 검사 결과를 기록하고 합격·승인 수량만 출하 *(95 합격 시 100 출하 차단)* | 검사 · 출하 규칙 | [상세 보기](./docs/pdfs/qc-trace.pdf) | [시연 영상](https://drive.google.com/file/d/1pu8pubFH4eOlXEh4JupOygdOmBzM3Ze_/view?usp=drivesdk) · [GitHub](https://github.com/jeonking80/QC-Trace-Demo) |
 | **WMS Lite** | 창고·물류 담당자 | 품목별 위치·수량을 관리하고 입고·피킹·포장·출고 흐름을 통제 | 실물 · 재고 일치 | [상세 보기](./docs/pdfs/wms-lite.pdf) | [시연 영상](https://drive.google.com/file/d/1-YvkuorrMYQOaOQkMk6DwNKEiM2UMlZ_/view?usp=drivesdk) · [GitHub](https://github.com/jeonking80/portfolio/tree/main/WMS) |
 | **HMI-MES** | 생산 작업자·설비 담당자 | 설비 감시·운전 제어·알람·생산 실적 정산 *(시뮬레이터 시연)* | 설비 명령 · 실적 | [상세 보기](./docs/pdfs/hmi-mes.pdf) | [시연 영상](https://drive.google.com/file/d/1g53471ZBH0BxsWQyyBarxEuFO4-pbnA2/view?usp=drivesdk) · [GitHub](https://github.com/jeonking80/portfolio/tree/main/HMI-MES) |
@@ -33,5 +33,6 @@
 - [PortTrust PDF 소스 (`src/porttrust/`)](./src/porttrust/)
 - [WMS Lite PDF 소스 (`src/wms-lite/`)](./src/wms-lite/)
 - [TradeFlow AI PDF 소스 (`src/tradeflow-ai/`)](./src/tradeflow-ai/)
+- [IT Ops Lab PDF 소스 (`src/it-ops-lab/`)](./src/it-ops-lab/)
 - [QC Trace PDF 소스 (`src/qc-trace/`)](./src/qc-trace/)
 - [HMI-MES PDF 소스 (`src/hmi-mes/`)](./src/hmi-mes/)

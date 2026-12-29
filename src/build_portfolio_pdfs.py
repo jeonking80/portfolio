@@ -23,7 +23,7 @@ EXPECTED_OVERVIEW_URIS = [
     "https://jeonking80.github.io/portfolio/pdfs/wms-lite.pdf",
     "https://jeonking80.github.io/portfolio/pdfs/hmi-mes.pdf",
     "https://jeonking80.github.io/portfolio/pdfs/tradeflow-ai.pdf",
-    "https://jeonking80.github.io/corp-it-ops-lab/",
+    "https://drive.google.com/file/d/1wzD9gonIddTuNBe6FIL3fSaOJjJyzUu7/view?usp=drivesdk",
     "https://drive.google.com/file/d/1pu8pubFH4eOlXEh4JupOygdOmBzM3Ze_/view?usp=drivesdk",
     "https://drive.google.com/file/d/1-YvkuorrMYQOaOQkMk6DwNKEiM2UMlZ_/view?usp=drivesdk",
     "https://drive.google.com/file/d/1g53471ZBH0BxsWQyyBarxEuFO4-pbnA2/view?usp=drivesdk",
