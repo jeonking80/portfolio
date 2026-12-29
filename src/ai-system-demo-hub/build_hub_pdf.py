@@ -49,7 +49,7 @@ REQUIRED_URIS = [
     "https://jeonking80.github.io/portfolio/pdfs/campus-data-platform.pdf",
     "https://campus-data-platform-lac.vercel.app/",
     "https://github.com/jeonking80/campus-data-platform",
-    "https://drive.google.com/file/d/1m8jPB8_WeRnoCJsWcMNaqTUHsWMlBycM/view?usp=drivesdk",
+    "https://drive.google.com/file/d/1ym655BTc4tasnIhEL9Ey5F22wg7_z7vK/view?usp=drivesdk",
     # 06
     "https://drive.google.com/file/d/1_4brqaqISQL_tzNqqpZDWeK1miOujfJh/view?usp=drivesdk",
 ]
