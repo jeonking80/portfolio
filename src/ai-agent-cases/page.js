@@ -18,6 +18,15 @@
     } else if (ev.target.closest('.x') || ev.target.matches('dialog.sheet')) shut();
   });
   sheets.forEach(d => d.addEventListener('cancel', ev => { ev.preventDefault(); shut(); }));
+  // 지금 보이는 구역의 탭을 표시합니다. 화면 위쪽 40% 선을 지나는 구역이 기준입니다.
+  const tabs = [...document.querySelectorAll('.top a[href^="#case-"]')].map(a => [a, document.querySelector(a.hash)]);
+  const mark = () => tabs.forEach(([a, s]) => {
+    const r = s.getBoundingClientRect(), y = innerHeight * .4;
+    if (r.top <= y && r.bottom > y) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+  });
+  addEventListener('scroll', mark, { passive: true });
+  addEventListener('resize', mark);
+  mark();
   addEventListener('popstate', sync);
   addEventListener('hashchange', sync);
   addEventListener('beforeprint', () => { sheets.forEach(d => d.open && d.close()); document.querySelectorAll('img').forEach(i => { i.loading = 'eager'; }); });

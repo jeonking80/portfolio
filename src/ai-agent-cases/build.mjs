@@ -91,7 +91,7 @@ ${read('./style.css')}</style>
 </head>
 <body id="top">
 ${sprite}
-<nav class="top" aria-label="주 메뉴"><div><a class="me" href="#top">전우석</a><a href="#case-1">개발 체계</a><a href="#case-2">업무 자동화 AI</a><a href="#case-3">현장 시스템</a><a class="pill" href="${MINE}" download="${MINE_NAME}">PDF 다운로드</a></div></nav>
+<nav class="top" aria-label="주 메뉴"><div><a class="me" href="#top">전우석</a><a href="#case-1">멜리고 스토어</a><a href="#case-2">업무 자동화 AI</a><a href="#case-3">현장 시스템</a><a class="pill" href="${MINE}" download="${MINE_NAME}">PDF 다운로드</a></div></nav>
 <main>
 <header class="hero">
 <p class="eyebrow">AI 에이전트 기반 개발·업무 자동화 사례</p>

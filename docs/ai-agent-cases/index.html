@@ -30,6 +30,7 @@ h1,h2{letter-spacing:-.045em;font-weight:700;text-wrap:balance}
 .top{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.8);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(0,0,0,.08)}
 .top div{display:flex;align-items:center;gap:30px;max-width:1240px;height:52px;margin:auto;padding-inline:24px;font-size:14px}
 .top a{color:var(--ink);white-space:nowrap;padding-block:10px}
+.top a[aria-current]{color:var(--fill);box-shadow:0 2px var(--fill)}
 .top .me{margin-right:auto;font-size:18px;font-weight:700}
 .top .pill{min-height:30px;padding:0 15px;color:#fff}
 
@@ -214,7 +215,7 @@ article h3{font-size:11pt}
 </head>
 <body id="top">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-pdf" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2.8H7A2.2 2.2 0 0 0 4.8 5v14A2.2 2.2 0 0 0 7 21.2h10a2.2 2.2 0 0 0 2.2-2.2V8z"/><path d="M14 2.8V8h5.2"/></g><text x="12" y="17.3" text-anchor="middle" font-size="6.2" font-weight="800" letter-spacing="0" fill="currentColor">PDF</text></symbol><symbol id="i-down" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.5 10.8 12 15.3l4.5-4.5M5 20h14"/></g></symbol><symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.8" y="5" width="18.4" height="14" rx="2.4"/><path d="m3.5 7 8.5 6 8.5-6"/></g></symbol><symbol id="i-phone" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M10.8 18.3h2.4"/></g></symbol><symbol id="i-play" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.2"/></g><path d="M10 8.3v7.4l6-3.7z" fill="currentColor"/></symbol><symbol id="i-web" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.2"/><path d="M2.8 12h18.4M12 2.8c5 5.2 5 13.2 0 18.4-5-5.2-5-13.2 0-18.4z"/></g></symbol><symbol id="i-github" viewBox="0 0 16 16"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></symbol></svg>
-<nav class="top" aria-label="주 메뉴"><div><a class="me" href="#top">전우석</a><a href="#case-1">개발 체계</a><a href="#case-2">업무 자동화 AI</a><a href="#case-3">현장 시스템</a><a class="pill" href="../pdfs/ai-agent-cases.pdf" download="전우석_AI에이전트_자동화_사례.pdf">PDF 다운로드</a></div></nav>
+<nav class="top" aria-label="주 메뉴"><div><a class="me" href="#top">전우석</a><a href="#case-1">멜리고 스토어</a><a href="#case-2">업무 자동화 AI</a><a href="#case-3">현장 시스템</a><a class="pill" href="../pdfs/ai-agent-cases.pdf" download="전우석_AI에이전트_자동화_사례.pdf">PDF 다운로드</a></div></nav>
 <main>
 <header class="hero">
 <p class="eyebrow">AI 에이전트 기반 개발·업무 자동화 사례</p>
@@ -461,6 +462,15 @@ article h3{font-size:11pt}
     } else if (ev.target.closest('.x') || ev.target.matches('dialog.sheet')) shut();
   });
   sheets.forEach(d => d.addEventListener('cancel', ev => { ev.preventDefault(); shut(); }));
+  // 지금 보이는 구역의 탭을 표시합니다. 화면 위쪽 40% 선을 지나는 구역이 기준입니다.
+  const tabs = [...document.querySelectorAll('.top a[href^="#case-"]')].map(a => [a, document.querySelector(a.hash)]);
+  const mark = () => tabs.forEach(([a, s]) => {
+    const r = s.getBoundingClientRect(), y = innerHeight * .4;
+    if (r.top <= y && r.bottom > y) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+  });
+  addEventListener('scroll', mark, { passive: true });
+  addEventListener('resize', mark);
+  mark();
   addEventListener('popstate', sync);
   addEventListener('hashchange', sync);
   addEventListener('beforeprint', () => { sheets.forEach(d => d.open && d.close()); document.querySelectorAll('img').forEach(i => { i.loading = 'eager'; }); });

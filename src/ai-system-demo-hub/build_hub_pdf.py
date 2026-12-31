@@ -54,6 +54,8 @@ REQUIRED_URIS = [
     "https://jeonking80.github.io/portfolio/pdfs/porttrust.pdf",
     "https://github.com/jeonking80/PortTrust",
     "https://drive.google.com/file/d/1dYHv-i75bEKVTI4BnKXsO4-NBYT9QJCS/view?usp=drivesdk",
+    # 마지막 링크
+    "https://jeonking80.github.io/portfolio/ai-agent-cases/#top",
 ]
 
 FORBIDDEN_JOBSITE = re.compile(r"사람인|saramin", re.I)

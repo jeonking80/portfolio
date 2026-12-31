@@ -20,6 +20,7 @@ h1,h2{letter-spacing:-.045em;font-weight:700;text-wrap:balance}
 .top{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.8);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(0,0,0,.08)}
 .top div{display:flex;align-items:center;gap:30px;max-width:1240px;height:52px;margin:auto;padding-inline:24px;font-size:14px}
 .top a{color:var(--ink);white-space:nowrap;padding-block:10px}
+.top a[aria-current]{color:var(--fill);box-shadow:0 2px var(--fill)}
 .top .me{margin-right:auto;font-size:18px;font-weight:700}
 .top .pill{min-height:30px;padding:0 15px;color:#fff}
 
