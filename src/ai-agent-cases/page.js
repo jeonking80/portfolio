@@ -1,17 +1,26 @@
 {
-  const items = [...document.querySelectorAll('details.item')], all = document.getElementById('all');
-  const sync = () => { const open = items.every(d => d.open); all.textContent = open ? '모두 접기' : '모두 펼치기'; all.setAttribute('aria-expanded', open); };
-  const show = () => {
-    const d = items.find(x => '#' + x.id === location.hash);
-    if (d) { d.open = true; d.scrollIntoView(); d.querySelector('summary').focus({ preventScroll: true }); }
+  const sheets = [...document.querySelectorAll('dialog.sheet')];
+  let pushed = false; // 이 페이지에서 시트를 열었으면 닫을 때 뒤로 가기를 씁니다.
+  const sync = () => {
+    const want = sheets.find(d => '#' + d.id === location.hash);
+    sheets.forEach(d => { if (d.open && d !== want) d.close(); });
+    if (want && !want.open) { want.showModal(); want.scrollTop = 0; }
+    if (!want) pushed = false;
   };
-  all.onclick = () => { const open = !items.every(d => d.open); items.forEach(d => { d.open = open; }); };
-  items.forEach(d => d.addEventListener('toggle', sync));
-  addEventListener('hashchange', show);
-  // 같은 카드를 다시 눌러도(주소가 그대로여도) 펼쳐지게 합니다.
-  document.querySelectorAll('.card').forEach(a => a.addEventListener('click', () => { if (a.hash === location.hash) setTimeout(show); }));
-  show();
-  let closed = [];
-  addEventListener('beforeprint', () => { closed = items.filter(d => !d.open); closed.forEach(d => { d.open = true; }); });
-  addEventListener('afterprint', () => closed.forEach(d => { d.open = false; }));
+  const shut = () => { if (pushed) history.back(); else { history.replaceState(null, '', location.pathname + location.search); sync(); } };
+  document.addEventListener('click', ev => {
+    const a = ev.target.closest('a[data-open]');
+    if (a && !ev.metaKey && !ev.ctrlKey && !ev.shiftKey) {
+      ev.preventDefault();
+      if (a.closest('dialog')) history.replaceState(null, '', a.hash);
+      else { history.pushState(null, '', a.hash); pushed = true; }
+      sync();
+    } else if (ev.target.closest('.x') || ev.target.matches('dialog.sheet')) shut();
+  });
+  sheets.forEach(d => d.addEventListener('cancel', ev => { ev.preventDefault(); shut(); }));
+  addEventListener('popstate', sync);
+  addEventListener('hashchange', sync);
+  addEventListener('beforeprint', () => { sheets.forEach(d => d.open && d.close()); document.querySelectorAll('img').forEach(i => { i.loading = 'eager'; }); });
+  addEventListener('afterprint', sync);
+  sync();
 }
