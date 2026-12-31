@@ -100,7 +100,8 @@
 <section class="block" id="s6"><div class="bh"><h2>검증 결과</h2></div><table class="n2"><thead><tr><th scope="col">항목</th><th scope="col">확인한 결과</th></tr></thead><tbody><tr><td data-h="항목">지표 계산</td><td data-h="확인한 결과">15개 지표를 독립 검산해 <b>15개 모두 일치</b>, 분자·분모 오차 0건</td></tr><tr><td data-h="항목">권한</td><td data-h="확인한 결과">다른 대학이나 담당 밖의 정보 노출 <b>0건</b></td></tr><tr><td data-h="항목">AI 답변</td><td data-h="확인한 결과">평가 90회에서 근거 없는 숫자 <b>0건</b></td></tr><tr><td data-h="항목">응답 속도</td><td data-h="확인한 결과">대시보드 중앙값 <b>0.39초</b>. 공개 데모에서 8회 측정</td></tr><tr><td data-h="항목">웹 시험</td><td data-h="확인한 결과">E2E·접근성·보안 <b>222건</b> 통과. 39개 화면을 밝은 테마와 어두운 테마, 휴대폰 폭으로 확인, GitHub CI 14/14</td></tr></tbody></table></section>
 <section class="block" id="s7"><div class="two"><div><div class="bh"><h2>다른 분야에 쓴다면</h2></div><ul class="list"><li>대학을 지점·계열사·산하기관으로, 학생을 고객·직원으로 바꾸면 여러 기관의 성과를 함께 관리하는 플랫폼으로 쓸 수 있습니다.</li></ul></div><div><div class="bh"><h2>범위와 한계</h2></div><ul class="list"><li>가상 데이터로 만든 검증용 시스템입니다.</li><li>공개 데모는 읽기와 예시 모드입니다. 배치, 통합 로그인, AI는 로컬에서 확인했습니다.</li><li>AWS 이관용 코드는 모의 검증까지만 했습니다.</li></ul></div></div></section></main></div>
 <nav class="pager" aria-label="다른 프로젝트"><a class="prev" href="../legal-ai/"><small>← 이전</small>LegalAI Workspace</a><a class="nxt" href="../porttrust/"><small>다음 →</small>PortTrust</a></nav></div>
-<dialog aria-label="화면 크게 보기"><button type="button" aria-label="닫기">✕</button><div><img alt=""></div></dialog>
+<dialog class="zoom" aria-label="화면 크게 보기"><button type="button" aria-label="닫기">✕</button><div><img alt=""></div></dialog>
+<dialog class="player" aria-labelledby="player-t"><div class="pbar"><b id="player-t">Campus Data Platform 시연 영상</b><a target="_blank" rel="noopener">드라이브에서 열기</a><button type="button" aria-label="영상 닫기">닫기</button></div><div class="frame"></div></dialog>
 <script>
 {
   // 지금 읽는 항목을 목록에 표시합니다. 화면 위쪽 20% 선까지 올라온 마지막 항목이 기준입니다.
@@ -120,12 +121,33 @@
   addEventListener('resize', mark);
   mark();
   // 화면 사진을 누르면 크게 보여 줍니다.
-  const box = document.querySelector('dialog'), big = box.querySelector('img');
+  const box = document.querySelector('.zoom'), big = box.querySelector('img');
   for (const a of document.querySelectorAll('.shots a')) a.addEventListener('click', ev => {
     if (ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
     ev.preventDefault(); big.src = a.href; big.alt = a.firstChild.alt; box.showModal();
   });
   box.addEventListener('click', ev => { if (ev.target !== big) box.close(); });
+  // 시연 영상은 페이지를 옮기지 않고 이 창에서 재생합니다. 누를 때만 불러오고, 닫으면 지워서 소리를 멈춥니다.
+  const player = document.querySelector('.player'), frame = player.querySelector('.frame'), title = player.querySelector('b').textContent;
+  const video = document.querySelector('.links a[href*="drive.google.com/file/"]');
+  if (history.state?.video) history.replaceState(null, '');
+  video?.addEventListener('click', ev => {
+    if (ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
+    ev.preventDefault();
+    const f = document.createElement('iframe');
+    f.src = video.href.replace(/\/view.*/, '/preview');
+    f.title = title;
+    f.allow = 'autoplay; fullscreen';
+    f.allowFullscreen = true;
+    // 뒤로 가기를 누르면 목록으로 나가지 않고 영상만 닫히게 합니다.
+    history.pushState({ video: true }, '');
+    frame.replaceChildren(f);
+    player.querySelector('a').href = video.href;
+    player.showModal();
+  });
+  player.addEventListener('close', () => { frame.replaceChildren(); if (history.state?.video) history.back(); });
+  player.addEventListener('click', ev => { if (ev.target === player || ev.target.closest('button')) player.close(); });
+  addEventListener('popstate', () => { if (player.open) player.close(); });
 }
 </script>
 </body>

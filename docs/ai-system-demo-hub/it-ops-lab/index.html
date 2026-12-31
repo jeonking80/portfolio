@@ -44,7 +44,8 @@
 <section class="block" id="s6"><div class="bh"><h2>검증 결과</h2><p>2026년 12월 18일, 가상 서버를 실제로 켜고 측정</p></div><table class="n4"><thead><tr><th scope="col">일부러 만든 장애</th><th scope="col">복구에 쓴 기술</th><th scope="col">걸린 시간 / 목표</th><th scope="col">복구 후 확인</th></tr></thead><tbody><tr><td data-h="일부러 만든 장애">도면 파일 삭제, 폴더 권한 훼손</td><td data-h="복구에 쓴 기술">Robocopy 백업본, <code>icacls</code> 권한 복원</td><td data-h="걸린 시간 / 목표"><b>11.8초</b> / 30분</td><td data-h="복구 후 확인">파일 해시와 폴더 권한 일치</td></tr><tr><td data-h="일부러 만든 장애">DB 테이블 삭제</td><td data-h="복구에 쓴 기술">SHA-256 검사 후 SQL Server 복원</td><td data-h="걸린 시간 / 목표"><b>9.3초</b> / 45분</td><td data-h="복구 후 확인">데이터 일치, 다른 서버에서 조회 성공</td></tr><tr><td data-h="일부러 만든 장애">방화벽에 잘못된 차단 규칙 추가</td><td data-h="복구에 쓴 기술">OPNsense 직전 설정 파일로 되돌리기</td><td data-h="걸린 시간 / 목표"><b>2분 29초</b> / 15분</td><td data-h="복구 후 확인">설정 해시 일치, 직원 PC 접속 정상</td></tr></tbody></table></section>
 <section class="block" id="s7"><div class="two"><div><div class="bh"><h2>본인 역할</h2><p>AI 코딩 에이전트 협업</p></div><ul class="list"><li><b>기획과 범위:</b> 사내 전산 업무를 주제로 기획안을 준비하고, PC 한 대에서 실제로 돌려 보는 범위로 정했습니다.</li><li><b>AI 역할 분담:</b> 구현·시험·문서 작성에 AI 에이전트를 활용했고, 구현과 검수를 서로 다른 AI에 맡겼습니다.</li><li><b>복구 기준:</b> 모두에게 권한을 여는 AI의 대안은 제외하고, 빠진 권한 1건만 되돌리는 방법을 택했습니다.</li></ul></div><div><div class="bh"><h2>범위와 한계</h2><p>가상 환경에서 만든 시연용 시스템</p></div><ul class="list"><li>PC 한 대의 가상 환경이며 실제 회사에서 운영한 실적은 없습니다.</li><li>시험 데이터가 작아, 실제 환경에서는 복구가 더 오래 걸릴 수 있습니다.</li><li>방화벽과 Active Directory 서버의 이중화는 구성하지 않았습니다.</li><li>현장 설비·창고·방문객 구역은 가상 서버 1대의 구역을 바꿔 가며 시험했습니다.</li></ul></div></div></section></main></div>
 <nav class="pager" aria-label="다른 프로젝트"><a class="prev" href="../"><small>← 이전</small>전체 목록</a><a class="nxt" href="../qc-trace/"><small>다음 →</small>QC Trace</a></nav></div>
-<dialog aria-label="화면 크게 보기"><button type="button" aria-label="닫기">✕</button><div><img alt=""></div></dialog>
+<dialog class="zoom" aria-label="화면 크게 보기"><button type="button" aria-label="닫기">✕</button><div><img alt=""></div></dialog>
+<dialog class="player" aria-labelledby="player-t"><div class="pbar"><b id="player-t">IT Ops Lab 시연 영상</b><a target="_blank" rel="noopener">드라이브에서 열기</a><button type="button" aria-label="영상 닫기">닫기</button></div><div class="frame"></div></dialog>
 <script>
 {
   // 지금 읽는 항목을 목록에 표시합니다. 화면 위쪽 20% 선까지 올라온 마지막 항목이 기준입니다.
@@ -64,12 +65,33 @@
   addEventListener('resize', mark);
   mark();
   // 화면 사진을 누르면 크게 보여 줍니다.
-  const box = document.querySelector('dialog'), big = box.querySelector('img');
+  const box = document.querySelector('.zoom'), big = box.querySelector('img');
   for (const a of document.querySelectorAll('.shots a')) a.addEventListener('click', ev => {
     if (ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
     ev.preventDefault(); big.src = a.href; big.alt = a.firstChild.alt; box.showModal();
   });
   box.addEventListener('click', ev => { if (ev.target !== big) box.close(); });
+  // 시연 영상은 페이지를 옮기지 않고 이 창에서 재생합니다. 누를 때만 불러오고, 닫으면 지워서 소리를 멈춥니다.
+  const player = document.querySelector('.player'), frame = player.querySelector('.frame'), title = player.querySelector('b').textContent;
+  const video = document.querySelector('.links a[href*="drive.google.com/file/"]');
+  if (history.state?.video) history.replaceState(null, '');
+  video?.addEventListener('click', ev => {
+    if (ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
+    ev.preventDefault();
+    const f = document.createElement('iframe');
+    f.src = video.href.replace(/\/view.*/, '/preview');
+    f.title = title;
+    f.allow = 'autoplay; fullscreen';
+    f.allowFullscreen = true;
+    // 뒤로 가기를 누르면 목록으로 나가지 않고 영상만 닫히게 합니다.
+    history.pushState({ video: true }, '');
+    frame.replaceChildren(f);
+    player.querySelector('a').href = video.href;
+    player.showModal();
+  });
+  player.addEventListener('close', () => { frame.replaceChildren(); if (history.state?.video) history.back(); });
+  player.addEventListener('click', ev => { if (ev.target === player || ev.target.closest('button')) player.close(); });
+  addEventListener('popstate', () => { if (player.open) player.close(); });
 }
 </script>
 </body>

@@ -64,7 +64,8 @@
 <section class="block" id="s8"><div class="bh"><h2>검증 결과</h2><p>테스트는 실제 SQL Server 2022 컨테이너에서 실행</p></div><table class="n2"><thead><tr><th scope="col">동시 요청 20건 시험</th><th scope="col">확인한 결과</th></tr></thead><tbody><tr><td data-h="동시 요청 20건 시험">100개를 10개씩 승인</td><td data-h="확인한 결과">10건만 성공</td></tr><tr><td data-h="동시 요청 20건 시험">50개를 10개씩 출하</td><td data-h="확인한 결과">5건만 성공</td></tr><tr><td data-h="동시 요청 20건 시험">같은 요청</td><td data-h="확인한 결과">1번만 반영</td></tr></tbody></table></section>
 <section class="block" id="s9"><div class="two"><div><div class="bh"><h2>본인 역할</h2></div><ul class="list"><li><b>기획과 결정:</b> 주제와 업무 규칙을 정하고, 규격 밖 합격 거절·폐기 권한 같은 업무 판단을 직접 내렸습니다.</li><li><b>AI 협업:</b> 구현·테스트·문서에 Claude Code를 활용했고, 개발과 검증을 다른 세션에 나눠 맡겼습니다.</li><li><b>사용 점검:</b> 직접 써 보며 결함과 불편을 찾아 고치게 했습니다.</li></ul></div><div><div class="bh"><h2>범위와 한계</h2></div><ul class="list"><li>가상 데이터로 만든 시연용이며 실제 운영 실적은 없습니다.</li><li>계측 장비, 바코드, ERP·MES와는 연동하지 않았습니다.</li><li>성능은 측정하지 않았습니다.</li><li>DB 최고 관리자가 관련 기록을 모두 맞춰 조작하면 찾아내지 못합니다.</li></ul></div></div></section></main></div>
 <nav class="pager" aria-label="다른 프로젝트"><a class="prev" href="../it-ops-lab/"><small>← 이전</small>IT Ops Lab</a><a class="nxt" href="../wms-lite/"><small>다음 →</small>WMS Lite</a></nav></div>
-<dialog aria-label="화면 크게 보기"><button type="button" aria-label="닫기">✕</button><div><img alt=""></div></dialog>
+<dialog class="zoom" aria-label="화면 크게 보기"><button type="button" aria-label="닫기">✕</button><div><img alt=""></div></dialog>
+<dialog class="player" aria-labelledby="player-t"><div class="pbar"><b id="player-t">QC Trace 시연 영상</b><a target="_blank" rel="noopener">드라이브에서 열기</a><button type="button" aria-label="영상 닫기">닫기</button></div><div class="frame"></div></dialog>
 <script>
 {
   // 지금 읽는 항목을 목록에 표시합니다. 화면 위쪽 20% 선까지 올라온 마지막 항목이 기준입니다.
@@ -84,12 +85,33 @@
   addEventListener('resize', mark);
   mark();
   // 화면 사진을 누르면 크게 보여 줍니다.
-  const box = document.querySelector('dialog'), big = box.querySelector('img');
+  const box = document.querySelector('.zoom'), big = box.querySelector('img');
   for (const a of document.querySelectorAll('.shots a')) a.addEventListener('click', ev => {
     if (ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
     ev.preventDefault(); big.src = a.href; big.alt = a.firstChild.alt; box.showModal();
   });
   box.addEventListener('click', ev => { if (ev.target !== big) box.close(); });
+  // 시연 영상은 페이지를 옮기지 않고 이 창에서 재생합니다. 누를 때만 불러오고, 닫으면 지워서 소리를 멈춥니다.
+  const player = document.querySelector('.player'), frame = player.querySelector('.frame'), title = player.querySelector('b').textContent;
+  const video = document.querySelector('.links a[href*="drive.google.com/file/"]');
+  if (history.state?.video) history.replaceState(null, '');
+  video?.addEventListener('click', ev => {
+    if (ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
+    ev.preventDefault();
+    const f = document.createElement('iframe');
+    f.src = video.href.replace(/\/view.*/, '/preview');
+    f.title = title;
+    f.allow = 'autoplay; fullscreen';
+    f.allowFullscreen = true;
+    // 뒤로 가기를 누르면 목록으로 나가지 않고 영상만 닫히게 합니다.
+    history.pushState({ video: true }, '');
+    frame.replaceChildren(f);
+    player.querySelector('a').href = video.href;
+    player.showModal();
+  });
+  player.addEventListener('close', () => { frame.replaceChildren(); if (history.state?.video) history.back(); });
+  player.addEventListener('click', ev => { if (ev.target === player || ev.target.closest('button')) player.close(); });
+  addEventListener('popstate', () => { if (player.open) player.close(); });
 }
 </script>
 </body>

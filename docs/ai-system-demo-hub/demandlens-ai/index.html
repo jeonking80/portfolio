@@ -26,7 +26,8 @@
 <section class="block" id="s6"><div class="bh"><h2>일부러 고장 내 확인한 것</h2><p>장애 5종 모두 복구, 사용 중인 모델과 저장한 예측은 그대로 유지</p></div><div class="cards c3 fix"><div><h3>AI 서버 강제 종료</h3><p>AI 분석만 바로 중단을 알리고(503), 대시보드·예측·발주 검토는 정상으로 동작했습니다.</p></div><div><h3>학습 중 서버·DB 중단</h3><p>서버는 재시작 4초 안에 실패로 정리한 뒤 다시 학습했고, DB는 1초 안에 연결이 회복됐습니다.</p></div><div><h3>같은 작업 10건 동시 등록</h3><p>DB 제약으로 1건만 받고 나머지 9건은 거절했습니다.</p></div></div></section>
 <section class="block" id="s7"><div class="two"><div><div class="bh"><h2>본인 역할</h2><p>AI 코딩 에이전트 협업</p></div><ul class="list"><li><b>품질 규칙:</b> 구현과 검수 역할을 나눈 규칙을 직접 작성하고, 작업 1~17을 단계별로 승인했습니다.</li><li><b>로컬 AI 환경:</b> 이전에 구축한 GPU 서버를 활용하도록 정하고, 실측하며 안정 범위로 조정했습니다.</li><li><b>결과 공개:</b> 목표 미달(86.7%)과 머신러닝 미채택 결과를 그대로 공개하기로 했습니다.</li></ul></div><div><div class="bh"><h2>범위와 한계</h2></div><ul class="list"><li>재고·입고·안전재고는 가상 값이며 실제 ERP와 연동하지 않았습니다.</li><li>2010~2011년 영국 온라인 소매 공개 데이터라 현재 수요를 대표하지 않습니다.</li><li>SQL이 안전해도 의미가 틀린 답은 막지 못합니다. 그래서 SQL과 기간을 항상 보여 줍니다.</li><li>내 PC용 데모이며 인터넷에 공개해 운영하는 용도가 아닙니다.</li></ul></div></div></section></main></div>
 <nav class="pager" aria-label="다른 프로젝트"><a class="prev" href="../smart-dispatch/"><small>← 이전</small>스마트배차</a><a class="nxt" href="../legal-ai/"><small>다음 →</small>LegalAI Workspace</a></nav></div>
-<dialog aria-label="화면 크게 보기"><button type="button" aria-label="닫기">✕</button><div><img alt=""></div></dialog>
+<dialog class="zoom" aria-label="화면 크게 보기"><button type="button" aria-label="닫기">✕</button><div><img alt=""></div></dialog>
+<dialog class="player" aria-labelledby="player-t"><div class="pbar"><b id="player-t">DemandLens AI 시연 영상</b><a target="_blank" rel="noopener">드라이브에서 열기</a><button type="button" aria-label="영상 닫기">닫기</button></div><div class="frame"></div></dialog>
 <script>
 {
   // 지금 읽는 항목을 목록에 표시합니다. 화면 위쪽 20% 선까지 올라온 마지막 항목이 기준입니다.
@@ -46,12 +47,33 @@
   addEventListener('resize', mark);
   mark();
   // 화면 사진을 누르면 크게 보여 줍니다.
-  const box = document.querySelector('dialog'), big = box.querySelector('img');
+  const box = document.querySelector('.zoom'), big = box.querySelector('img');
   for (const a of document.querySelectorAll('.shots a')) a.addEventListener('click', ev => {
     if (ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
     ev.preventDefault(); big.src = a.href; big.alt = a.firstChild.alt; box.showModal();
   });
   box.addEventListener('click', ev => { if (ev.target !== big) box.close(); });
+  // 시연 영상은 페이지를 옮기지 않고 이 창에서 재생합니다. 누를 때만 불러오고, 닫으면 지워서 소리를 멈춥니다.
+  const player = document.querySelector('.player'), frame = player.querySelector('.frame'), title = player.querySelector('b').textContent;
+  const video = document.querySelector('.links a[href*="drive.google.com/file/"]');
+  if (history.state?.video) history.replaceState(null, '');
+  video?.addEventListener('click', ev => {
+    if (ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
+    ev.preventDefault();
+    const f = document.createElement('iframe');
+    f.src = video.href.replace(/\/view.*/, '/preview');
+    f.title = title;
+    f.allow = 'autoplay; fullscreen';
+    f.allowFullscreen = true;
+    // 뒤로 가기를 누르면 목록으로 나가지 않고 영상만 닫히게 합니다.
+    history.pushState({ video: true }, '');
+    frame.replaceChildren(f);
+    player.querySelector('a').href = video.href;
+    player.showModal();
+  });
+  player.addEventListener('close', () => { frame.replaceChildren(); if (history.state?.video) history.back(); });
+  player.addEventListener('click', ev => { if (ev.target === player || ev.target.closest('button')) player.close(); });
+  addEventListener('popstate', () => { if (player.open) player.close(); });
 }
 </script>
 </body>

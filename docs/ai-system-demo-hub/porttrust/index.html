@@ -44,7 +44,8 @@
 <section class="block" id="s6"><div class="bh"><h2>검증 결과</h2><p>시나리오는 실제 Fabric 네트워크를 새로 만들어 실행</p></div><table class="n2"><thead><tr><th scope="col">상황</th><th scope="col">확인한 결과</th></tr></thead><tbody><tr><td data-h="상황">한 회사만 확인한 거래</td><td data-h="확인한 결과">저장 단계에서 무효 처리(<code>ENDORSEMENT_POLICY_FAILURE</code>), 인계 상태 변화 없음</td></tr><tr><td data-h="상황">사진에 1바이트 추가 · 파일 삭제</td><td data-h="확인한 결과">변조와 유실로 구분해 탐지하고, 변조된 파일 위에 덮어쓰는 것을 거부</td></tr><tr><td data-h="상황">서버 중단 · 응답 유실 · API 강제 종료</td><td data-h="확인한 결과">완료로 잘못 표시하지 않고, 복구한 뒤 원장을 확인해 결과를 확정</td></tr><tr><td data-h="상황">실행 환경</td><td data-h="확인한 결과">Linux 컨테이너와 개인 PC(Windows WSL2 + Docker Desktop)에서 전체 통과</td></tr></tbody></table></section>
 <section class="block" id="s7"><div class="two"><div><div class="bh"><h2>본인 역할</h2><p>AI 코딩 에이전트 협업</p></div><p class="intro">구현, 테스트, 문서 작성에는 AI 코딩 에이전트를 활용했습니다. 본인은 기획 방향, 검수 규칙, 주요 의사결정을 맡았습니다.</p><ul class="list"><li><b>기획과 작업 규칙:</b> 항만 인수·인계를 주제로 기획서를 준비하고, 구현 담당과 검수 담당을 나눈 규칙을 적용했습니다.</li><li><b>단계별 승인 운영:</b> 구현한 AI와 다른 AI가 교차 검수하고, 승인 전에는 다음 단계로 넘어가지 못하게 했습니다.</li><li><b>사용성 판단:</b> 첫 화면이 현업에서 쓰기 어렵다고 보고, 누구나 쉽게 쓰는 화면으로 다시 만들게 했습니다.</li></ul></div><div><div class="bh"><h2>범위와 한계</h2><p>로컬에서 실행하는 시연용 시스템</p></div><ul class="list"><li><b>가용성:</b> 양측 확인이 필수라 한쪽 서버가 멈추면 새 기록을 쓸 수 없습니다. 운영하려면 회사별 서버 이중화가 필요합니다.</li><li><b>보안:</b> HTTPS와 로그인 시도 제한은 없습니다. 서명 키는 회사 서버가 보관하므로 개인 서명은 아닙니다.</li><li><b>데이터:</b> 모두 가상이며 실제 터미널·운송사 시스템과 연동하지 않았습니다.</li><li><b>확인 환경:</b> 브라우저는 Chromium에서만 확인했습니다.</li></ul></div></div></section></main></div>
 <nav class="pager" aria-label="다른 프로젝트"><a class="prev" href="../campus-data-platform/"><small>← 이전</small>Campus Data Platform</a><a class="nxt" href="../"><small>다음 →</small>전체 목록</a></nav></div>
-<dialog aria-label="화면 크게 보기"><button type="button" aria-label="닫기">✕</button><div><img alt=""></div></dialog>
+<dialog class="zoom" aria-label="화면 크게 보기"><button type="button" aria-label="닫기">✕</button><div><img alt=""></div></dialog>
+<dialog class="player" aria-labelledby="player-t"><div class="pbar"><b id="player-t">PortTrust 시연 영상</b><a target="_blank" rel="noopener">드라이브에서 열기</a><button type="button" aria-label="영상 닫기">닫기</button></div><div class="frame"></div></dialog>
 <script>
 {
   // 지금 읽는 항목을 목록에 표시합니다. 화면 위쪽 20% 선까지 올라온 마지막 항목이 기준입니다.
@@ -64,12 +65,33 @@
   addEventListener('resize', mark);
   mark();
   // 화면 사진을 누르면 크게 보여 줍니다.
-  const box = document.querySelector('dialog'), big = box.querySelector('img');
+  const box = document.querySelector('.zoom'), big = box.querySelector('img');
   for (const a of document.querySelectorAll('.shots a')) a.addEventListener('click', ev => {
     if (ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
     ev.preventDefault(); big.src = a.href; big.alt = a.firstChild.alt; box.showModal();
   });
   box.addEventListener('click', ev => { if (ev.target !== big) box.close(); });
+  // 시연 영상은 페이지를 옮기지 않고 이 창에서 재생합니다. 누를 때만 불러오고, 닫으면 지워서 소리를 멈춥니다.
+  const player = document.querySelector('.player'), frame = player.querySelector('.frame'), title = player.querySelector('b').textContent;
+  const video = document.querySelector('.links a[href*="drive.google.com/file/"]');
+  if (history.state?.video) history.replaceState(null, '');
+  video?.addEventListener('click', ev => {
+    if (ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
+    ev.preventDefault();
+    const f = document.createElement('iframe');
+    f.src = video.href.replace(/\/view.*/, '/preview');
+    f.title = title;
+    f.allow = 'autoplay; fullscreen';
+    f.allowFullscreen = true;
+    // 뒤로 가기를 누르면 목록으로 나가지 않고 영상만 닫히게 합니다.
+    history.pushState({ video: true }, '');
+    frame.replaceChildren(f);
+    player.querySelector('a').href = video.href;
+    player.showModal();
+  });
+  player.addEventListener('close', () => { frame.replaceChildren(); if (history.state?.video) history.back(); });
+  player.addEventListener('click', ev => { if (ev.target === player || ev.target.closest('button')) player.close(); });
+  addEventListener('popstate', () => { if (player.open) player.close(); });
 }
 </script>
 </body>

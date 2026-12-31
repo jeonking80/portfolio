@@ -45,7 +45,8 @@
 <section class="block" id="s6"><div class="bh"><h2>검증 결과</h2><p>자동 시험은 2026.12.29 재실행, 실제 Gemini 시험은 개발 단계 기록</p></div><table class="n2"><thead><tr><th scope="col">상황</th><th scope="col">확인한 결과</th></tr></thead><tbody><tr><td data-h="상황">이익률 9.09% 견적을 담당자가 승인</td><td data-h="확인한 결과">화면에서 버튼을 잠그고 서버도 거부(<code>403</code>), 부서장만 예외 승인 가능</td></tr><tr><td data-h="상황">AI가 승인 · 발주 · 메일 발송을 시도</td><td data-h="확인한 결과">금지한 11종 모두 차단(<code>BLOCKED</code>)하고 기록, 업무 데이터 변화 없음</td></tr><tr><td data-h="상황">같은 요청서를 다시 업로드</td><td data-h="확인한 결과">중복으로 안내하고 새 거래를 만들지 않음</td></tr><tr><td data-h="상황">규정에 없는 내용을 질문</td><td data-h="확인한 결과">근거가 부족하면 답변을 만들지 않고, 찾을 수 없다고 안내</td></tr></tbody></table></section>
 <section class="block" id="s7"><div class="two"><div><div class="bh"><h2>본인 역할</h2><p>AI 코딩 에이전트 협업</p></div><p class="intro">구현, 테스트, 문서 작성에는 AI 코딩 에이전트를 활용했습니다. 본인은 기획 방향, 검수 운영, 주요 의사결정을 맡았습니다.</p><ul class="list"><li><b>기획과 기술 선택:</b> 무역 견적·발주 업무를 주제로 기획서를 준비하고, 시스템이 사용할 AI 모델을 정했습니다.</li><li><b>단계별 검수 운영:</b> 10단계로 나눠 만들고, 구현한 AI와 다른 AI에게 검수를 맡긴 뒤 다음 단계로 넘어갔습니다.</li><li><b>보안 방향 결정:</b> 자체 AI 서버는 중소기업에 부담이 크다고 보고, 외부 AI를 쓰되 보안을 강화하게 했습니다.</li></ul></div><div><div class="bh"><h2>범위와 한계</h2><p>실제 회사에 도입한 사례는 아님</p></div><ul class="list"><li><b>데이터와 ERP:</b> 모두 가상이며, 상용 ERP가 아니라 직접 만든 모의 ERP로 확인했습니다.</li><li><b>시연 영상:</b> AI 답변 장면은 재현입니다. 금액 계산, 승인 잠금, 발주는 실제로 실행한 화면입니다.</li><li><b>개인정보 가리기:</b> 이름, 회사명, 주소는 가리는 대상이 아닙니다.</li><li><b>제외한 기능:</b> 메일은 초안까지만 만들고, 견적 통화는 미국 달러만 지원합니다.</li></ul></div></div></section></main></div>
 <nav class="pager" aria-label="다른 프로젝트"><a class="prev" href="../hmi-mes/"><small>← 이전</small>HMI-MES</a><a class="nxt" href="../smart-dispatch/"><small>다음 →</small>스마트배차</a></nav></div>
-<dialog aria-label="화면 크게 보기"><button type="button" aria-label="닫기">✕</button><div><img alt=""></div></dialog>
+<dialog class="zoom" aria-label="화면 크게 보기"><button type="button" aria-label="닫기">✕</button><div><img alt=""></div></dialog>
+<dialog class="player" aria-labelledby="player-t"><div class="pbar"><b id="player-t">TradeFlow AI 시연 영상</b><a target="_blank" rel="noopener">드라이브에서 열기</a><button type="button" aria-label="영상 닫기">닫기</button></div><div class="frame"></div></dialog>
 <script>
 {
   // 지금 읽는 항목을 목록에 표시합니다. 화면 위쪽 20% 선까지 올라온 마지막 항목이 기준입니다.
@@ -65,12 +66,33 @@
   addEventListener('resize', mark);
   mark();
   // 화면 사진을 누르면 크게 보여 줍니다.
-  const box = document.querySelector('dialog'), big = box.querySelector('img');
+  const box = document.querySelector('.zoom'), big = box.querySelector('img');
   for (const a of document.querySelectorAll('.shots a')) a.addEventListener('click', ev => {
     if (ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
     ev.preventDefault(); big.src = a.href; big.alt = a.firstChild.alt; box.showModal();
   });
   box.addEventListener('click', ev => { if (ev.target !== big) box.close(); });
+  // 시연 영상은 페이지를 옮기지 않고 이 창에서 재생합니다. 누를 때만 불러오고, 닫으면 지워서 소리를 멈춥니다.
+  const player = document.querySelector('.player'), frame = player.querySelector('.frame'), title = player.querySelector('b').textContent;
+  const video = document.querySelector('.links a[href*="drive.google.com/file/"]');
+  if (history.state?.video) history.replaceState(null, '');
+  video?.addEventListener('click', ev => {
+    if (ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
+    ev.preventDefault();
+    const f = document.createElement('iframe');
+    f.src = video.href.replace(/\/view.*/, '/preview');
+    f.title = title;
+    f.allow = 'autoplay; fullscreen';
+    f.allowFullscreen = true;
+    // 뒤로 가기를 누르면 목록으로 나가지 않고 영상만 닫히게 합니다.
+    history.pushState({ video: true }, '');
+    frame.replaceChildren(f);
+    player.querySelector('a').href = video.href;
+    player.showModal();
+  });
+  player.addEventListener('close', () => { frame.replaceChildren(); if (history.state?.video) history.back(); });
+  player.addEventListener('click', ev => { if (ev.target === player || ev.target.closest('button')) player.close(); });
+  addEventListener('popstate', () => { if (player.open) player.close(); });
 }
 </script>
 </body>

@@ -45,7 +45,8 @@
 <section class="block" id="s6"><div class="bh"><h2>검증 결과</h2><p>자동 시험 12.16 CI · 운전 12.29 로컬 · 단절 복구 10.23 로컬</p></div><table class="n2"><thead><tr><th scope="col">상황</th><th scope="col">확인한 결과</th></tr></thead><tbody><tr><td data-h="상황">운전 중 설비 통신 단절</td><td data-h="확인한 결과">모든 값이 불명으로 바뀌고 운전 버튼이 잠김, 다시 연결하면 실제 값으로 복귀</td></tr><tr><td data-h="상황">실링 온도 이탈</td><td data-h="확인한 결과">알람이 발생하고, 확인한 사람과 시각이 기록됨</td></tr><tr><td data-h="상황">같은 수집 묶음 재전송</td><td data-h="확인한 결과">처음 처리한 결과를 돌려주고 실적은 한 번만 반영</td></tr><tr><td data-h="상황">이력 수정·삭제 시도</td><td data-h="확인한 결과">21개 테이블에서 DB 트리거가 거부</td></tr></tbody></table></section>
 <section class="block" id="s7"><div class="two"><div><div class="bh"><h2>본인 역할</h2><p>AI 코딩 에이전트 협업</p></div><p class="intro">구현, 테스트, 문서 작성에는 AI 코딩 에이전트를 활용했습니다. 본인은 운영 규칙, 화면 검수, 범위 결정을 맡았습니다.</p><ul class="list"><li><b>운영 규칙 결정:</b> 같은 제품을 만들 때마다 지시를 새로 쓰지 않도록, 작업지시를 유지하고 회차별로 실적을 남기게 했습니다.</li><li><b>직접 사용하며 검수:</b> 운전 중에 온도와 공압을 바꿀 수 없는 것을 찾아, 허용 범위 안에서 바꾸는 기능을 넣게 했습니다.</li><li><b>복구 방식 판단:</b> 수집 순번이 깨졌을 때 빠진 기록을 지어내지 않고, 수집을 새로 시작하는 방식을 선택했습니다.</li></ul></div><div><div class="bh"><h2>범위와 한계</h2><p>실제 공장에 도입한 사례는 아님</p></div><ul class="list"><li><b>설비:</b> 실물 PLC와 센서 없이 소프트웨어 시뮬레이터로 확인했습니다.</li><li><b>단절 복구:</b> 보관 한도인 30분을 넘긴 센서 측정값 240개는 손실로 기록됐습니다.</li><li><b>공개 데모:</b> 알람 생성은 연결하지 않았고, 복구 성능도 공개 환경에서는 측정하지 않았습니다.</li><li><b>장시간 운전:</b> 8시간 연속 운전 시험은 하지 않았습니다.</li></ul></div></div></section></main></div>
 <nav class="pager" aria-label="다른 프로젝트"><a class="prev" href="../wms-lite/"><small>← 이전</small>WMS Lite</a><a class="nxt" href="../tradeflow-ai/"><small>다음 →</small>TradeFlow AI</a></nav></div>
-<dialog aria-label="화면 크게 보기"><button type="button" aria-label="닫기">✕</button><div><img alt=""></div></dialog>
+<dialog class="zoom" aria-label="화면 크게 보기"><button type="button" aria-label="닫기">✕</button><div><img alt=""></div></dialog>
+<dialog class="player" aria-labelledby="player-t"><div class="pbar"><b id="player-t">HMI-MES 시연 영상</b><a target="_blank" rel="noopener">드라이브에서 열기</a><button type="button" aria-label="영상 닫기">닫기</button></div><div class="frame"></div></dialog>
 <script>
 {
   // 지금 읽는 항목을 목록에 표시합니다. 화면 위쪽 20% 선까지 올라온 마지막 항목이 기준입니다.
@@ -65,12 +66,33 @@
   addEventListener('resize', mark);
   mark();
   // 화면 사진을 누르면 크게 보여 줍니다.
-  const box = document.querySelector('dialog'), big = box.querySelector('img');
+  const box = document.querySelector('.zoom'), big = box.querySelector('img');
   for (const a of document.querySelectorAll('.shots a')) a.addEventListener('click', ev => {
     if (ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
     ev.preventDefault(); big.src = a.href; big.alt = a.firstChild.alt; box.showModal();
   });
   box.addEventListener('click', ev => { if (ev.target !== big) box.close(); });
+  // 시연 영상은 페이지를 옮기지 않고 이 창에서 재생합니다. 누를 때만 불러오고, 닫으면 지워서 소리를 멈춥니다.
+  const player = document.querySelector('.player'), frame = player.querySelector('.frame'), title = player.querySelector('b').textContent;
+  const video = document.querySelector('.links a[href*="drive.google.com/file/"]');
+  if (history.state?.video) history.replaceState(null, '');
+  video?.addEventListener('click', ev => {
+    if (ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
+    ev.preventDefault();
+    const f = document.createElement('iframe');
+    f.src = video.href.replace(/\/view.*/, '/preview');
+    f.title = title;
+    f.allow = 'autoplay; fullscreen';
+    f.allowFullscreen = true;
+    // 뒤로 가기를 누르면 목록으로 나가지 않고 영상만 닫히게 합니다.
+    history.pushState({ video: true }, '');
+    frame.replaceChildren(f);
+    player.querySelector('a').href = video.href;
+    player.showModal();
+  });
+  player.addEventListener('close', () => { frame.replaceChildren(); if (history.state?.video) history.back(); });
+  player.addEventListener('click', ev => { if (ev.target === player || ev.target.closest('button')) player.close(); });
+  addEventListener('popstate', () => { if (player.open) player.close(); });
 }
 </script>
 </body>

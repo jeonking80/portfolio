@@ -25,7 +25,8 @@
 <section class="block" id="s5"><div class="bh"><h2>검증 결과</h2><p>Linux · Windows CI 통과</p></div><table class="n2"><thead><tr><th scope="col">시험</th><th scope="col">확인한 결과</th></tr></thead><tbody><tr><td data-h="시험">단위·통합 시험</td><td data-h="확인한 결과"><b>213건</b> 통과, 비식별 형식 검사 0건</td></tr><tr><td data-h="시험">PostgreSQL 16 통합·경합</td><td data-h="확인한 결과"><b>70건</b> 통과. 10명 동시 수락 100회와 혼합 경합에서 교착 0건</td></tr><tr><td data-h="시험">브라우저 업무 흐름</td><td data-h="확인한 결과">Playwright <b>47건</b> 통과</td></tr><tr><td data-h="시험">정산 대조</td><td data-h="확인한 결과">기본 25만 원 + 조정 2만 원 = <b>27만 원</b>, 원장과 지급이 일치</td></tr><tr><td data-h="시험">결함 주입</td><td data-h="확인한 결과">정산 차단, 관리자 링크 격리, 비정상 상태 전이 거부를 확인</td></tr></tbody></table></section>
 <section class="block" id="s6"><div class="two"><div><div class="bh"><h2>본인 역할</h2></div><ul class="list"><li><b>업무 규칙:</b> 현장 배차·정산 규칙과 예외 기준을 직접 정의했습니다.</li><li><b>AI 협업:</b> 구현과 독립 검수를 서로 다른 AI 에이전트에 나눠 맡겼습니다.</li><li><b>검증:</b> 개발한 뒤 동시 경합과 실패 시나리오를 검증했습니다.</li></ul></div><div><div class="bh"><h2>범위와 한계</h2></div><ul class="list"><li>가상 데이터로 만든 데모이며, 송금은 시뮬레이션입니다. 실제 은행 API는 연결하지 않았습니다.</li><li>실제로 운영하려면 펌뱅킹이나 PG 지급대행 연동이 필요합니다.</li><li>대규모 부하와 여러 서버로의 확장은 설계 방향만 정리했습니다.</li></ul></div></div></section></main></div>
 <nav class="pager" aria-label="다른 프로젝트"><a class="prev" href="../tradeflow-ai/"><small>← 이전</small>TradeFlow AI</a><a class="nxt" href="../demandlens-ai/"><small>다음 →</small>DemandLens AI</a></nav></div>
-<dialog aria-label="화면 크게 보기"><button type="button" aria-label="닫기">✕</button><div><img alt=""></div></dialog>
+<dialog class="zoom" aria-label="화면 크게 보기"><button type="button" aria-label="닫기">✕</button><div><img alt=""></div></dialog>
+<dialog class="player" aria-labelledby="player-t"><div class="pbar"><b id="player-t">스마트배차 시연 영상</b><a target="_blank" rel="noopener">드라이브에서 열기</a><button type="button" aria-label="영상 닫기">닫기</button></div><div class="frame"></div></dialog>
 <script>
 {
   // 지금 읽는 항목을 목록에 표시합니다. 화면 위쪽 20% 선까지 올라온 마지막 항목이 기준입니다.
@@ -45,12 +46,33 @@
   addEventListener('resize', mark);
   mark();
   // 화면 사진을 누르면 크게 보여 줍니다.
-  const box = document.querySelector('dialog'), big = box.querySelector('img');
+  const box = document.querySelector('.zoom'), big = box.querySelector('img');
   for (const a of document.querySelectorAll('.shots a')) a.addEventListener('click', ev => {
     if (ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
     ev.preventDefault(); big.src = a.href; big.alt = a.firstChild.alt; box.showModal();
   });
   box.addEventListener('click', ev => { if (ev.target !== big) box.close(); });
+  // 시연 영상은 페이지를 옮기지 않고 이 창에서 재생합니다. 누를 때만 불러오고, 닫으면 지워서 소리를 멈춥니다.
+  const player = document.querySelector('.player'), frame = player.querySelector('.frame'), title = player.querySelector('b').textContent;
+  const video = document.querySelector('.links a[href*="drive.google.com/file/"]');
+  if (history.state?.video) history.replaceState(null, '');
+  video?.addEventListener('click', ev => {
+    if (ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
+    ev.preventDefault();
+    const f = document.createElement('iframe');
+    f.src = video.href.replace(/\/view.*/, '/preview');
+    f.title = title;
+    f.allow = 'autoplay; fullscreen';
+    f.allowFullscreen = true;
+    // 뒤로 가기를 누르면 목록으로 나가지 않고 영상만 닫히게 합니다.
+    history.pushState({ video: true }, '');
+    frame.replaceChildren(f);
+    player.querySelector('a').href = video.href;
+    player.showModal();
+  });
+  player.addEventListener('close', () => { frame.replaceChildren(); if (history.state?.video) history.back(); });
+  player.addEventListener('click', ev => { if (ev.target === player || ev.target.closest('button')) player.close(); });
+  addEventListener('popstate', () => { if (player.open) player.close(); });
 }
 </script>
 </body>
