@@ -5,7 +5,7 @@
 
 - **AI 에이전트 개발·업무 자동화 사례:** [온라인 페이지](https://jeonking80.github.io/portfolio/ai-agent-cases/) · [`ai-agent-cases.pdf`](./docs/pdfs/ai-agent-cases.pdf)
 - **멜리고 에셋 스토어 구축 (현재 회사 진행 프로젝트):** [`meligo-asset-store-portfolio.pdf`](./docs/meligo-store/pdfs/meligo-asset-store-portfolio.pdf)
-- **산업별 AI·시스템 데모 포트폴리오:** [`ai-system-demo-hub.pdf`](./docs/pdfs/ai-system-demo-hub.pdf)
+- **산업별 AI·시스템 데모 포트폴리오:** [온라인 페이지](https://jeonking80.github.io/portfolio/ai-system-demo-hub/) · [`ai-system-demo-hub.pdf`](./docs/pdfs/ai-system-demo-hub.pdf)
 
 | 프로젝트 | 대상 사용자 | 무엇을 하는 시스템인가 | 핵심 초점 | 상세 내용 | 시연 · 저장소 |
 | --- | --- | --- | --- | --- | --- |
