@@ -20,6 +20,7 @@ a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
 :focus-visible{outline:3px solid #4a9eff;outline-offset:3px}
 .wrap{max-width:1240px;margin:0 auto;padding-inline:24px}
 .cover,.home{display:none}
+.i{flex:none;width:1.25em;height:1.25em}
 h1,h2{letter-spacing:-.045em;font-weight:700;text-wrap:balance}
 .lead{color:var(--mute);font-size:21px;line-height:1.55;font-weight:500;letter-spacing:-.022em;text-wrap:pretty}
 .pill{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 22px;border-radius:99px;background:var(--fill);color:#fff;font-weight:500}
@@ -47,8 +48,8 @@ h1{margin-top:12px;font-size:clamp(44px,8vw,104px);line-height:1.08}
 .dark{background:#000;color:#f5f5f7;text-align:center;padding-block:128px 120px}
 .dark .eyebrow{color:#a1a1a6}
 .dark h2,.case>h2,.rules h2{font-size:clamp(36px,5.4vw,68px);line-height:1.12}
-.dark h2{margin-top:10px}
-.dark .lead{max-width:760px;margin:22px auto 0;color:#a1a1a6}
+.dark .claim{margin-top:18px;font-size:clamp(22px,2.8vw,32px);font-weight:600;line-height:1.35;letter-spacing:-.035em}
+.dark .lead{max-width:760px;margin:16px auto 0;color:#a1a1a6}
 .dark .acts{margin-top:64px}
 .flow{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;text-align:left;color:#f5f5f7}
 .dark>.wrap>.flow{margin-top:84px}
@@ -72,8 +73,8 @@ h1{margin-top:12px;font-size:clamp(44px,8vw,104px);line-height:1.08}
 .tile{position:relative;display:flex;flex-direction:column;height:600px;overflow:hidden;border-radius:28px;background:var(--soft);color:var(--ink);transition:transform .4s cubic-bezier(.2,.7,.2,1)}
 .tile:hover{text-decoration:none;transform:scale(1.008)}
 .copy{padding:36px 36px 0}
-.name{font-size:17px;font-weight:600;color:var(--mute)}
-.tile h3{margin-top:6px;font-size:32px;font-weight:700;line-height:1.25;letter-spacing:-.045em;text-wrap:balance}
+.tile h3{font-size:40px;font-weight:800;line-height:1.15;letter-spacing:-.045em}
+.tile .claim{margin-top:10px;font-size:20px;font-weight:600;line-height:1.4;letter-spacing:-.03em;text-wrap:balance}
 .key{margin-top:14px;color:var(--mute);font-size:16px;font-weight:500}.key b{margin-right:8px;color:var(--ink);font-size:21px;font-weight:700;letter-spacing:-.03em}
 .pic{position:relative;flex:1;margin:32px 0 0 36px}
 .pic>img:first-child{position:absolute;left:0;top:0;width:auto;height:112%;min-width:100%;max-width:none;object-fit:cover;object-position:0 0;border-radius:14px 0 0 0;box-shadow:0 12px 44px rgba(0,0,0,.14)}
@@ -83,11 +84,11 @@ h1{margin-top:12px;font-size:clamp(44px,8vw,104px);line-height:1.08}
 .t-legalai,.t-campus{grid-column:span 7}.t-demandlens,.t-tradeflow{grid-column:span 5}
 .t-dispatch,.t-porttrust{grid-column:span 6}.t-itops,.t-qctrace,.t-wms{grid-column:span 4}
 .t-itops,.t-qctrace,.t-wms{height:520px}
-.t-itops h3,.t-qctrace h3,.t-wms h3{font-size:26px}
+.t-itops h3,.t-qctrace h3,.t-wms h3{font-size:36px}
 .t-hmi{grid-column:1/-1;flex-direction:row;height:560px;background:#0b1420;color:#f5f5f7}
-.t-hmi .copy{flex:0 0 38%;align-self:center;padding:0 0 0 56px}.t-hmi h3{font-size:44px}.t-hmi .pic{margin:52px 0 0 56px}
-.t-hmi .name,.t-hmi .key,.t-itops .name,.t-itops .key{color:#a1a1a6}.t-hmi .key b,.t-itops .key b{color:#fff}
-.t-hmi .plus,.t-itops .plus{background:rgba(255,255,255,.22)}
+.t-hmi .copy{flex:0 0 38%;align-self:center;padding:0 0 0 56px}.t-hmi h3{font-size:60px}.t-hmi .claim{font-size:24px}.t-hmi .pic{margin:52px 0 0 56px}
+.t-hmi .key,.t-itops .key{color:#a1a1a6}.t-hmi .key b,.t-itops .key b{color:#fff}
+.t-itops .plus{background:#424245}
 .t-itops{background:#000;color:#f5f5f7}
 .pic .phone{position:absolute;right:76px;bottom:-60px;width:auto;height:92%;border-radius:0;filter:drop-shadow(0 18px 30px rgba(0,0,0,.28))}
 .note{margin-top:26px;color:var(--mute);font-size:14px}
@@ -96,8 +97,14 @@ h1{margin-top:12px;font-size:clamp(44px,8vw,104px);line-height:1.08}
 .rules ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px;margin-top:56px}
 .rules h3{font-size:26px;line-height:1.3;letter-spacing:-.04em}
 .rules li p{margin-top:12px;color:var(--mute)}
-.end{margin-top:96px;padding-top:24px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
-.ends{display:flex;flex-wrap:wrap;gap:4px 26px;margin-top:10px}.ends a{padding-block:8px}
+.end{margin-top:96px;color:var(--mute);font-size:14px}
+.files{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+.files a{display:flex;align-items:center;gap:14px;height:100%;padding:20px 22px;border-radius:18px;background:#fff;color:var(--ink);transition:box-shadow .2s}
+.files a:hover{text-decoration:none;box-shadow:0 8px 28px rgba(0,0,0,.09)}
+.files span{flex:1}.files b{display:block;font-size:18px;letter-spacing:-.03em;line-height:1.35}.files small{color:var(--mute);font-size:14px}
+.files .i{width:34px;height:34px;color:#d70015}.files .i:last-child{width:22px;height:22px;color:var(--blue)}
+.ends{display:flex;flex-wrap:wrap;gap:6px 34px;margin-top:30px;padding-top:22px;border-top:1px solid var(--line);font-size:17px;font-weight:500}
+.ends a,.more{display:inline-flex;align-items:center;gap:8px;min-height:44px}.ends a{color:var(--ink)}
 
 .sheet{width:min(1040px,calc(100% - 40px));max-width:none;height:auto;max-height:none;margin:40px auto 0;padding:0;border:0;border-radius:28px 28px 0 0;background:#fff;color:var(--ink);height:calc(100dvh - 40px);overflow-y:auto;overscroll-behavior:contain}
 .sheet::backdrop{background:rgba(0,0,0,.48);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
@@ -108,11 +115,12 @@ h1{margin-top:12px;font-size:clamp(44px,8vw,104px);line-height:1.08}
 .x::before{content:"";position:absolute;inset:4px;border-radius:50%;background:#e8e8ed}.x:hover::before{background:#d2d2d7}
 .x::after{content:"";position:absolute;inset:15px;background:linear-gradient(45deg,transparent 45%,#424245 45% 55%,transparent 55%),linear-gradient(-45deg,transparent 45%,#424245 45% 55%,transparent 55%)}
 article{padding:26px 64px 64px}
-.head .name span{margin-left:10px;font-weight:500}
-.sheet h2{margin-top:6px;font-size:clamp(32px,5vw,52px);line-height:1.16}
-.head .lead{margin-top:16px;max-width:780px}
+.tag{color:var(--mute);font-weight:600}
+.head .claim{margin-top:12px;font-size:26px;font-weight:600;line-height:1.35;letter-spacing:-.035em}
+.sheet h2{margin-top:4px;font-size:clamp(38px,6vw,64px);font-weight:800;line-height:1.12}
+.head .lead{margin-top:10px;max-width:780px}
 .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
-.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:99px;border:1px solid var(--fill);color:var(--blue);font-size:16px;font-weight:500}
+.links a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:99px;border:1px solid var(--fill);color:var(--blue);font-size:16px;font-weight:500}
 .links a:first-child{background:var(--fill);color:#fff}.links a:hover{text-decoration:none;opacity:.86}
 .shot{position:relative;margin-top:40px;padding:36px;border-radius:22px;background:var(--soft)}
 .shot>img:first-child{width:100%;border-radius:10px;box-shadow:0 10px 40px rgba(0,0,0,.13)}
@@ -136,8 +144,8 @@ article section{margin-top:60px}
 
 @media(max-width:1000px){
 .t-legalai,.t-campus,.t-demandlens,.t-tradeflow,.t-dispatch,.t-porttrust,.t-qctrace,.t-wms{grid-column:span 6}.t-itops{grid-column:1/-1}
-.tile{height:520px}.tile h3{font-size:26px}.copy{padding:28px 28px 0}.pic{margin:26px 0 0 28px}
-.t-hmi{height:420px}.t-hmi .copy{flex-basis:42%;padding:0 0 0 36px}.t-hmi h3{font-size:30px}.t-hmi .pic{margin:36px 0 0 30px}
+.tile{height:520px}.tile h3{font-size:32px}.tile .claim{font-size:18px}.copy{padding:28px 28px 0}.pic{margin:26px 0 0 28px}
+.t-hmi{height:420px}.t-hmi .copy{flex-basis:42%;padding:0 0 0 36px}.t-hmi h3{font-size:44px}.t-hmi .claim{font-size:20px}.t-hmi .pic{margin:36px 0 0 30px}
 .pic .phone{right:40px}
 .flow b{font-size:20px}.flow li{padding-right:14px}
 .case{padding-top:96px}.dark{padding-block:96px}.rules{margin-top:104px;padding-top:88px}.rules ol{gap:32px}
@@ -152,8 +160,8 @@ article{padding:20px 36px 48px}.bar{padding-left:36px}
 .flow small{margin-top:4px}
 .figs{grid-template-columns:1fr 1fr;gap:26px 18px}
 .bento{gap:14px;margin-top:36px}.bento .tile{grid-column:1/-1;flex-direction:column;height:460px;border-radius:24px}
-.copy,.t-hmi .copy{flex:none;align-self:auto;padding:26px 24px 0}.tile h3,.t-hmi h3{font-size:26px}.pic,.t-hmi .pic{margin:24px 0 0 24px}
-.rules ol,.how,.fix,.c{grid-template-columns:1fr}.c{gap:0}.how{gap:20px}.fix{gap:8px;margin-top:18px}
+.copy,.t-hmi .copy{flex:none;align-self:auto;padding:26px 24px 0}.tile h3,.t-hmi h3{font-size:32px}.tile .claim,.t-hmi .claim{font-size:18px}.pic,.t-hmi .pic{margin:24px 0 0 24px}
+.rules ol,.how,.fix,.c,.files{grid-template-columns:1fr}.files{gap:10px}.ends{gap:0 26px}.head .claim{font-size:21px}.c{gap:0}.how{gap:20px}.fix{gap:8px;margin-top:18px}
 .sheet{width:100%;margin-top:14px;height:calc(100dvh - 14px);border-radius:22px 22px 0 0}
 article{padding:10px 20px 40px}.bar{padding:0 8px 0 20px}article section{margin-top:44px}
 .shot{margin:30px -20px 0;padding:20px;border-radius:0}.shot.diagram{padding:36px 24px}.s-dispatch{padding-right:60px}.why p{font-size:18px}
@@ -168,7 +176,7 @@ body{font-size:8.8pt;line-height:1.5}
 .top,main>.hero,main>section,.bar,.near{display:none!important}
 main{display:contents}
 .cover{display:flex;flex-direction:column;width:297mm;height:209.5mm;padding:11mm 15mm 10mm;break-after:page}
-.cover .who{display:flex;justify-content:space-between;font-size:9pt;color:var(--mute)}
+.cover .who{display:flex;justify-content:space-between;font-size:9pt}.who span{display:flex;gap:5mm}.who a{display:inline-flex;align-items:center;gap:1.2mm}.who span a{color:var(--ink)}
 .cover .eyebrow{margin-top:5mm;font-size:11pt;color:var(--mute)}
 .cover h2{font-size:33pt;line-height:1.2}
 .cover .lead{margin-top:1.5mm;font-size:10.5pt}
@@ -179,15 +187,15 @@ main{display:contents}
 .cells i img{width:100%;height:100%;object-fit:cover;object-position:0 0}
 .cells .blank{display:flex;align-items:center;justify-content:center;gap:2.4mm;background:#000;border-color:#000;font-style:normal}
 .cells .blank b{display:grid;place-items:center;width:11mm;height:11mm;border:.4mm solid #86868b;border-radius:50%;color:#f5f5f7;font-size:8.4pt}.cells .blank .me{background:#0071e3;border-color:#0071e3}
-.cells strong{font-size:9.4pt;letter-spacing:-.03em}.cells a>b{font-size:16pt;line-height:1.25;letter-spacing:-.04em}.cells a>span{color:var(--mute);font-size:8pt;line-height:1.4}
+.cells strong{font-size:11.5pt;font-weight:800;letter-spacing:-.035em}.cells a>b{margin-top:.6mm;font-size:13pt;color:var(--blue);line-height:1.25;letter-spacing:-.04em}.cells a>span{color:var(--mute);font-size:8pt;line-height:1.4}
 .base{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4mm 7mm;margin-top:auto;padding-top:3.4mm;border-top:.2mm solid var(--line)}.base h3{grid-column:1/-1;font-size:10.5pt;letter-spacing:-.03em}.base p{color:var(--mute);font-size:8.2pt;line-height:1.45}.base b{display:block;color:var(--ink)}
 #sheets{display:block}
 dialog.sheet{display:block!important;position:static;width:297mm;height:209.5mm;margin:0;border-radius:0;overflow:hidden;break-after:page;break-inside:avoid;animation:none!important}
 dialog.sheet:last-child{break-after:auto}
 article{position:relative;display:grid;height:100%;padding:12mm 15mm 11mm;grid-template-columns:1fr 1fr 1fr;grid-template-rows:auto auto 1fr;grid-template-areas:"head shot shot" "figs shot shot" "a b c";column-gap:9mm}
 article section{margin-top:0}article section+section{margin-top:4mm}
-.head{grid-area:head}.head .name{font-size:10pt;display:flex;flex-direction:column}.head .name span{margin:0;font-size:8.4pt}
-.sheet h2{margin-top:2mm;font-size:22pt;line-height:1.24}.head .lead{margin-top:3mm;font-size:10pt;line-height:1.55}
+.head{grid-area:head}.tag{font-size:9pt}.head .claim{margin-top:2mm;font-size:12.5pt}
+.sheet h2{margin-top:.5mm;font-size:27pt;line-height:1.15}.head .lead{margin-top:2mm;font-size:10pt;line-height:1.55}
 .shot,.shot.diagram{grid-area:shot;margin:0;padding:5mm;height:93mm;overflow:hidden;border-radius:4mm;display:flex;align-items:center;justify-content:center}
 .shot>img:first-child{width:auto;height:auto;max-width:100%;max-height:100%;border-radius:1.6mm;box-shadow:none;border:.2mm solid #dcdce1}.s-hmi>img:first-child,.s-itops>img:first-child{border:0}
 .s-dispatch{padding-right:22mm}.shot .phone{right:7mm;bottom:5mm;width:auto;height:72mm;filter:none}
@@ -205,19 +213,20 @@ article h3{font-size:11pt}
 </style>
 </head>
 <body id="top">
-<nav class="top" aria-label="주 메뉴"><div><a class="me" href="#top">전우석</a><a href="#case-1">개발 체계</a><a href="#case-2">업무 자동화 AI</a><a href="#case-3">현장 시스템</a><a class="pill" href="../pdfs/ai-agent-cases.pdf" download="전우석_AI에이전트_자동화_사례.pdf">PDF</a></div></nav>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-pdf" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2.8H7A2.2 2.2 0 0 0 4.8 5v14A2.2 2.2 0 0 0 7 21.2h10a2.2 2.2 0 0 0 2.2-2.2V8z"/><path d="M14 2.8V8h5.2"/></g><text x="12" y="17.3" text-anchor="middle" font-size="6.2" font-weight="800" letter-spacing="0" fill="currentColor">PDF</text></symbol><symbol id="i-down" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.5 10.8 12 15.3l4.5-4.5M5 20h14"/></g></symbol><symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.8" y="5" width="18.4" height="14" rx="2.4"/><path d="m3.5 7 8.5 6 8.5-6"/></g></symbol><symbol id="i-phone" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M10.8 18.3h2.4"/></g></symbol><symbol id="i-play" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.2"/></g><path d="M10 8.3v7.4l6-3.7z" fill="currentColor"/></symbol><symbol id="i-web" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.2"/><path d="M2.8 12h18.4M12 2.8c5 5.2 5 13.2 0 18.4-5-5.2-5-13.2 0-18.4z"/></g></symbol><symbol id="i-github" viewBox="0 0 16 16"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></symbol></svg>
+<nav class="top" aria-label="주 메뉴"><div><a class="me" href="#top">전우석</a><a href="#case-1">개발 체계</a><a href="#case-2">업무 자동화 AI</a><a href="#case-3">현장 시스템</a><a class="pill" href="../pdfs/ai-agent-cases.pdf" download="전우석_AI에이전트_자동화_사례.pdf">PDF 다운로드</a></div></nav>
 <main>
 <header class="hero">
 <p class="eyebrow">AI 에이전트 기반 개발·업무 자동화 사례</p>
 <h1>AI가 만들고,<br>사람이 결정합니다.</h1>
 <p class="lead">구현은 AI 에이전트에게 맡기고, 규칙과 권한과 최종 승인은 제가 맡았습니다. 완료는 AI의 보고가 아니라 실제로 돌린 결과로 판단했습니다. 그렇게 만든 시스템 11개입니다.</p>
-<p class="acts"><a class="pill" href="#case-2">프로젝트 보기</a><a class="more" href="../pdfs/ai-agent-cases.pdf" download="전우석_AI에이전트_자동화_사례.pdf">PDF로 저장</a></p>
+<p class="acts"><a class="pill" href="#case-1">프로젝트 보기</a><a class="more" href="../pdfs/ai-agent-cases.pdf" download="전우석_AI에이전트_자동화_사례.pdf"><svg class="i" aria-hidden="true"><use href="#i-pdf"/></svg>PDF 다운로드</a></p>
 <div class="stage" aria-hidden="true"><div class="l"><img src="img/hmi.webp" width="1440" height="1000" alt="" decoding="async"></div><div class="r"><img src="img/porttrust.webp" width="1800" height="1209" alt="" decoding="async"></div><div class="m"><img src="img/campus.webp" width="1740" height="978" alt="" decoding="async"></div></div>
 </header>
 
 <section class="dark" id="case-1"><div class="wrap">
-<p class="eyebrow">멜리고 스토어 개발 체계</p>
-<h2>여러 AI가 하나의 규칙으로 일합니다.</h2>
+<h2>멜리고 스토어 개발 체계</h2>
+<p class="claim">여러 AI가 하나의 규칙으로 일합니다.</p>
 <p class="lead">커머스 스토어, 통합 로그인, 서비스 연동, 데이터 이관을 AI 에이전트로 개발하면서 규칙·권한·검증을 한 체계로 묶었습니다.</p>
 <ol class="flow"><li class="me"><span>사람</span><b>규칙 확정</b><small>업무 규칙과 서비스 간 계약을 정합니다</small></li><li><span>AI</span><b>작업 분류</b><small>규약을 읽고 승인받은 범위만 맡습니다</small></li><li><span>AI</span><b>구현·시험</b><small>코드와 테스트를 함께 작성합니다</small></li><li><span>다른 AI</span><b>독립 검수</b><small>읽기 전용으로 결함과 누락을 찾습니다</small></li><li class="me"><span>사람</span><b>실행 확인·승인</b><small>실제 DB에서 돌린 결과를 보고 승인합니다</small></li></ol>
 <dl class="figs"><div><dt>스토어 테스트 파일</dt><dd>1,169개</dd></div><div><dt>푸시 전 단위 검증</dt><dd>103묶음</dd></div><div><dt>데이터 이관 교차 검증</dt><dd>7단계</dd></div><div><dt>백업 대상으로 분류한 테이블</dt><dd>144개</dd></div></dl>
@@ -226,47 +235,48 @@ article h3{font-size:11pt}
 
 <section class="wrap case" id="case-2"><h2>근거와 권한을 검증하는 업무 자동화 AI</h2><p class="lead">AI가 틀리거나 권한을 넘을 수 있다고 보고, 서버가 근거·숫자·권한을 다시 확인하게 만든 네 가지 시스템입니다.</p>
 <div class="bento two"><a class="tile t-legalai" href="#legalai" data-open>
-<div class="copy"><p class="name">LegalAI Workspace</p><h3>근거가 없으면 답하지 않습니다.</h3><p class="key"><b>47/50</b>질의응답 통과 (판례 추가 전)</p></div>
+<div class="copy"><h3>LegalAI Workspace</h3><p class="claim">근거가 없으면 답하지 않습니다.</p><p class="key"><b>47/50</b>질의응답 통과 (판례 추가 전)</p></div>
 <div class="pic"><img src="img/legalai.webp" width="1800" height="844" alt="" loading="lazy" decoding="async"></div><span class="plus" aria-hidden="true"></span></a>
 <a class="tile t-demandlens" href="#demandlens" data-open>
-<div class="copy"><p class="name">DemandLens AI</p><h3>판매 데이터는 PC 밖으로 나가지 않습니다.</h3><p class="key"><b>18/18</b>위험한 질문 차단</p></div>
+<div class="copy"><h3>DemandLens AI</h3><p class="claim">판매 데이터는 PC 밖으로 나가지 않습니다.</p><p class="key"><b>18/18</b>위험한 질문 차단</p></div>
 <div class="pic"><img src="img/demandlens.webp" width="1200" height="850" alt="" loading="lazy" decoding="async"></div><span class="plus" aria-hidden="true"></span></a>
 <a class="tile t-tradeflow" href="#tradeflow" data-open>
-<div class="copy"><p class="name">TradeFlow AI</p><h3>초안은 AI가, 승인은 사람이 합니다.</h3><p class="key"><b>11종</b>AI가 실행할 수 없는 핵심 결정</p></div>
+<div class="copy"><h3>TradeFlow AI</h3><p class="claim">초안은 AI가, 승인은 사람이 합니다.</p><p class="key"><b>11종</b>AI가 실행할 수 없는 핵심 결정</p></div>
 <div class="pic"><img src="img/tradeflow.webp" width="1440" height="900" alt="" loading="lazy" decoding="async"></div><span class="plus" aria-hidden="true"></span></a>
 <a class="tile t-campus" href="#campus" data-open>
-<div class="copy"><p class="name">Campus Data Platform</p><h3>같은 지표를 두 번 계산합니다.</h3><p class="key"><b>15/15</b>지표를 따로 계산해도 일치</p></div>
+<div class="copy"><h3>Campus Data Platform</h3><p class="claim">같은 지표를 두 번 계산합니다.</p><p class="key"><b>15/15</b>지표를 따로 계산해도 일치</p></div>
 <div class="pic"><img src="img/campus.webp" width="1740" height="978" alt="" loading="lazy" decoding="async"></div><span class="plus" aria-hidden="true"></span></a></div></section>
 
 <section class="wrap case" id="case-3"><h2>제조·물류 현장 시스템의 안정성 검증</h2><p class="lead">에이전트가 안전하게 일하려면 그 아래 업무 시스템이 먼저 단단해야 합니다. 동시 요청, 중복, 장애, 복구를 여섯 시스템에서 시험했습니다.</p>
 <div class="bento three"><a class="tile t-hmi" href="#hmi" data-open>
-<div class="copy"><p class="name">HMI-MES</p><h3>30분 단절 뒤 208초 만에 복구했습니다.</h3><p class="key"><b>208.3초</b>30분 단절 후 복구 (기준 300초)</p></div>
+<div class="copy"><h3>HMI-MES</h3><p class="claim">30분 단절 뒤 208초 만에 복구했습니다.</p><p class="key"><b>208.3초</b>30분 단절 후 복구 (기준 300초)</p></div>
 <div class="pic"><img src="img/hmi.webp" width="1440" height="1000" alt="" loading="lazy" decoding="async"></div><span class="plus" aria-hidden="true"></span></a>
 <a class="tile t-dispatch" href="#dispatch" data-open>
-<div class="copy"><p class="name">스마트배차</p><h3>동시에 눌러도 한 번만 배차됩니다.</h3><p class="key"><b>0건</b>보완 후 교착 (보완 전 12건)</p></div>
+<div class="copy"><h3>스마트배차</h3><p class="claim">동시에 눌러도 한 번만 배차됩니다.</p><p class="key"><b>0건</b>보완 후 교착 (보완 전 12건)</p></div>
 <div class="pic"><img src="img/dispatch.webp" width="1468" height="750" alt="" loading="lazy" decoding="async"><img class="phone" src="img/dispatch-phone.webp" width="380" height="758" alt="" loading="lazy" decoding="async"></div><span class="plus" aria-hidden="true"></span></a>
 <a class="tile t-porttrust" href="#porttrust" data-open>
-<div class="copy"><p class="name">PortTrust</p><h3>양쪽이 승인해야 인계가 끝납니다.</h3><p class="key"><b>54/54</b>규칙 위반 요청 거부</p></div>
+<div class="copy"><h3>PortTrust</h3><p class="claim">양쪽이 승인해야 인계가 끝납니다.</p><p class="key"><b>54/54</b>규칙 위반 요청 거부</p></div>
 <div class="pic"><img src="img/porttrust.webp" width="1800" height="1209" alt="" loading="lazy" decoding="async"></div><span class="plus" aria-hidden="true"></span></a>
 <a class="tile t-itops" href="#itops" data-open>
-<div class="copy"><p class="name">IT Ops Lab</p><h3>장애를 내고, 복구 시간을 쟀습니다.</h3><p class="key"><b>67/67</b>방화벽 규칙 시험 통과</p></div>
+<div class="copy"><h3>IT Ops Lab</h3><p class="claim">장애를 내고, 복구 시간을 쟀습니다.</p><p class="key"><b>67/67</b>방화벽 규칙 시험 통과</p></div>
 <div class="pic"><img src="img/itops.webp" width="1800" height="1005" alt="" loading="lazy" decoding="async"></div><span class="plus" aria-hidden="true"></span></a>
 <a class="tile t-qctrace" href="#qctrace" data-open>
-<div class="copy"><p class="name">QC Trace</p><h3>승인된 수량만 출하합니다.</h3><p class="key"><b>0건</b>원장과 근거 기록 불일치</p></div>
+<div class="copy"><h3>QC Trace</h3><p class="claim">승인된 수량만 출하합니다.</p><p class="key"><b>0건</b>원장과 근거 기록 불일치</p></div>
 <div class="pic"><img src="img/qctrace.webp" width="1280" height="900" alt="" loading="lazy" decoding="async"></div><span class="plus" aria-hidden="true"></span></a>
 <a class="tile t-wms" href="#wms" data-open>
-<div class="copy"><p class="name">WMS Lite</p><h3>원장과 재고가 정확히 맞습니다.</h3><p class="key"><b>700건</b>전체 자동 테스트 통과</p></div>
+<div class="copy"><h3>WMS Lite</h3><p class="claim">원장과 재고가 정확히 맞습니다.</p><p class="key"><b>700건</b>전체 자동 테스트 통과</p></div>
 <div class="pic"><img src="img/wms.webp" width="1800" height="1275" alt="" loading="lazy" decoding="async"></div><span class="plus" aria-hidden="true"></span></a></div>
 <p class="note">숫자는 2026년 12월에 확인한 각 저장소의 시험 기록과 포트폴리오에서 가져왔습니다. 화면 속 회사, 사람, 거래는 가상 데이터입니다.</p></section>
 
 <section class="rules"><div class="wrap"><h2>기업 환경에 적용할 때의 기준</h2>
 <ol><li><h3>조회와 실행을 나눕니다</h3><p>발주, 결재, 외부 발송처럼 돈과 운영에 영향을 주는 일은 조회 권한과 분리합니다. 기준을 넘으면 사람이 승인하고, 실행 전에 감사 기록을 먼저 남깁니다.</p></li><li><h3>외부 입력을 믿지 않습니다</h3><p>메일, 첨부 문서, 메신저 내용이 AI의 도구 호출을 조종하지 못하게 격리합니다. 정상·위험 사례를 나눈 자동 평가를 배포 전 검사에 넣습니다.</p></li><li><h3>내부에서 검증한 뒤 제품에 씁니다</h3><p>사내 개발과 운영 자동화에서 효과와 안정성을 먼저 수치로 확인하고, 검증된 승인·재시도·권한 구조를 고객용 서비스에 다시 씁니다.</p></li></ol>
-<div class="end"><p>사례 1은 출시 전 비공개 상용 프로젝트라 소스와 서비스 주소를 공개하지 않습니다. 나머지 10개는 개인 프로젝트이며 저장소와 시연 영상을 볼 수 있습니다.</p>
-<p class="ends"><a href="https://jeonking80.github.io/portfolio/">전체 포트폴리오</a><a href="https://jeonking80.github.io/portfolio/pdfs/ai-system-demo-hub.pdf">산업별 데모 PDF</a><a href="https://github.com/jeonking80">GitHub</a><a href="mailto:jeonking@gmail.com">jeonking@gmail.com</a></p></div></div></section>
+<div class="end"><p>멜리고 스토어는 출시 전 비공개 상용 프로젝트라 소스와 서비스 주소를 공개하지 않습니다. 나머지 10개는 개인 프로젝트이며 저장소와 시연 영상을 볼 수 있습니다.</p>
+<ul class="files"><li><a href="../pdfs/ai-agent-cases.pdf" download="전우석_AI에이전트_자동화_사례.pdf"><svg class="i" aria-hidden="true"><use href="#i-pdf"/></svg><span><b>AI 에이전트 자동화 사례</b><small>이 페이지의 PDF 버전</small></span><svg class="i" aria-hidden="true"><use href="#i-down"/></svg></a></li><li><a href="../pdfs/ai-system-demo-hub.pdf" download="전우석_산업별_AI_시스템_데모_포트폴리오.pdf"><svg class="i" aria-hidden="true"><use href="#i-pdf"/></svg><span><b>산업별 AI·시스템 데모</b><small>전체 프로젝트 허브</small></span><svg class="i" aria-hidden="true"><use href="#i-down"/></svg></a></li><li><a href="../meligo-store/pdfs/meligo-asset-store-portfolio.pdf" download="전우석_멜리고_에셋스토어_포트폴리오.pdf"><svg class="i" aria-hidden="true"><use href="#i-pdf"/></svg><span><b>멜리고 에셋 스토어</b><small>웹 스토어 구축 포트폴리오</small></span><svg class="i" aria-hidden="true"><use href="#i-down"/></svg></a></li></ul>
+<p class="ends"><a href="https://github.com/jeonking80" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a><a href="mailto:jeonking@gmail.com"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg>jeonking@gmail.com</a><a href="tel:+821091366300"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>010-9136-6300</a></p></div></div></section>
 </main>
 
 <section class="cover" aria-hidden="true">
-<p class="who"><span>전우석 · <a href="mailto:jeonking@gmail.com">jeonking@gmail.com</a></span><a href="https://jeonking80.github.io/portfolio/ai-agent-cases/">웹에서 인터랙티브 버전 보기 ↗</a></p>
+<p class="who"><span><b>전우석</b><a href="mailto:jeonking@gmail.com"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg>jeonking@gmail.com</a><a href="tel:+821091366300"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>010-9136-6300</a><a href="https://github.com/jeonking80"><svg class="i" aria-hidden="true"><use href="#i-github"/></svg>github.com/jeonking80</a></span><a href="https://jeonking80.github.io/portfolio/ai-agent-cases/">웹에서 인터랙티브 버전 보기 ↗</a></p>
 <p class="eyebrow">AI 에이전트 기반 개발·업무 자동화 사례</p>
 <h2>AI가 만들고, 사람이 결정합니다.</h2>
 <p class="lead">구현은 AI 에이전트에게 맡기고, 규칙과 권한과 최종 승인은 제가 맡았습니다. 완료는 AI의 보고가 아니라 실제로 돌린 결과로 판단했습니다.</p>
@@ -277,8 +287,8 @@ article h3{font-size:11pt}
 <div id="sheets">
 <dialog class="sheet" id="meligo" aria-labelledby="meligo-t"><div class="bar"><span>멜리고 스토어 개발 체계</span><button type="button" class="x" aria-label="닫기"></button></div>
 <article>
-<header class="head"><p class="name">멜리고 스토어 개발 체계<span>멀티에이전트 개발 · 출시 전 비공개</span></p><h2 id="meligo-t">여러 AI가 하나의 규칙으로 일합니다.</h2><p class="lead">커머스 스토어, 통합 로그인, 서비스 연동, 데이터 이관을 AI 에이전트로 개발하면서 규칙·권한·검증을 한 체계로 묶었습니다.</p></header>
-<p class="links"><a href="https://jeonking80.github.io/portfolio/meligo-store/pdfs/meligo-asset-store-portfolio.pdf" target="_blank" rel="noopener">포트폴리오 PDF</a><a href="https://jeonking80.github.io/portfolio/meligo-store/" target="_blank" rel="noopener">소개 페이지</a></p>
+<header class="head"><p class="tag">멀티에이전트 개발 · 출시 전 비공개</p><h2 id="meligo-t">멜리고 스토어 개발 체계</h2><p class="claim">여러 AI가 하나의 규칙으로 일합니다.</p><p class="lead">커머스 스토어, 통합 로그인, 서비스 연동, 데이터 이관을 AI 에이전트로 개발하면서 규칙·권한·검증을 한 체계로 묶었습니다.</p></header>
+<p class="links"><a href="../meligo-store/pdfs/meligo-asset-store-portfolio.pdf" download="전우석_멜리고_에셋스토어_포트폴리오.pdf"><svg class="i" aria-hidden="true"><use href="#i-pdf"/></svg>포트폴리오 PDF</a><a href="https://jeonking80.github.io/portfolio/meligo-store/" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-web"/></svg>소개 페이지</a></p>
 <div class="shot diagram"><ol class="flow"><li class="me"><span>사람</span><b>규칙 확정</b><small>업무 규칙과 서비스 간 계약을 정합니다</small></li><li><span>AI</span><b>작업 분류</b><small>규약을 읽고 승인받은 범위만 맡습니다</small></li><li><span>AI</span><b>구현·시험</b><small>코드와 테스트를 함께 작성합니다</small></li><li><span>다른 AI</span><b>독립 검수</b><small>읽기 전용으로 결함과 누락을 찾습니다</small></li><li class="me"><span>사람</span><b>실행 확인·승인</b><small>실제 DB에서 돌린 결과를 보고 승인합니다</small></li></ol></div>
 <dl class="figs"><div><dt>스토어 테스트 파일</dt><dd>1,169개</dd></div><div><dt>푸시 전 단위 검증</dt><dd>103묶음</dd></div><div><dt>데이터 이관 교차 검증</dt><dd>7단계</dd></div><div><dt>백업 대상으로 분류한 테이블</dt><dd>144개</dd></div></dl>
 <div class="a"><section class="why"><h3>해결하려던 문제</h3><p>화면 100여 개, API 200여 개 규모를 혼자 손으로 유지하면 속도와 서비스 간 약속이 모두 무너집니다. 그렇다고 AI와 채팅하듯 개발하면 저장소 사이의 맥락이 끊기고, 가짜 데이터로 통과한 시험만 보고 “완료”라고 보고하는 일이 반복됐습니다.</p></section>
@@ -291,8 +301,8 @@ article h3{font-size:11pt}
 </article></dialog>
 <dialog class="sheet" id="legalai" aria-labelledby="legalai-t"><div class="bar"><span>LegalAI Workspace</span><button type="button" class="x" aria-label="닫기"></button></div>
 <article>
-<header class="head"><p class="name">LegalAI Workspace<span>법률 문서 AI</span></p><h2 id="legalai-t">근거가 없으면 답하지 않습니다.</h2><p class="lead">계약서의 개인정보를 내 PC에서 가린 뒤, 법령과 판례 원문에 근거한 답변과 서면 초안을 만들고 다른 사람이 승인합니다.</p></header>
-<p class="links"><a href="https://drive.google.com/file/d/1agjylNMrYPKZfYocdaDO18DO8b8SjfUk/view?usp=drivesdk" target="_blank" rel="noopener">시연 영상</a><a href="https://jeonking80.github.io/portfolio/pdfs/legal-ai-workspace.pdf" target="_blank" rel="noopener">요약 PDF</a><a href="https://github.com/jeonking80/legal-ai-workspace" target="_blank" rel="noopener">GitHub</a></p>
+<header class="head"><p class="tag">법률 문서 AI</p><h2 id="legalai-t">LegalAI Workspace</h2><p class="claim">근거가 없으면 답하지 않습니다.</p><p class="lead">계약서의 개인정보를 내 PC에서 가린 뒤, 법령과 판례 원문에 근거한 답변과 서면 초안을 만들고 다른 사람이 승인합니다.</p></header>
+<p class="links"><a href="https://drive.google.com/file/d/1agjylNMrYPKZfYocdaDO18DO8b8SjfUk/view?usp=drivesdk" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg>시연 영상</a><a href="../pdfs/legal-ai-workspace.pdf" download="전우석_LegalAI_Workspace_포트폴리오.pdf"><svg class="i" aria-hidden="true"><use href="#i-pdf"/></svg>요약 PDF</a><a href="https://github.com/jeonking80/legal-ai-workspace" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a></p>
 <div class="shot s-legalai"><img src="img/legalai.webp" width="1800" height="844" alt="LegalAI Workspace 실제 화면" loading="lazy" decoding="async"></div>
 <dl class="figs"><div><dt>화면에 나온 미검증 인용</dt><dd>0건</dd></div><div><dt>답하면 안 될 질문 보류</dt><dd>15/15</dd></div><div><dt>개인정보 재현율 (목표 98%)</dt><dd>95.5%</dd></div><div><dt>자동 테스트 통과</dt><dd>599건</dd></div></dl>
 <div class="a"><section class="why"><h3>해결하려던 문제</h3><p>법률 문서를 일반 AI 서비스에 올리면 개인정보가 밖으로 나가고, 근거 없는 조항이나 판례가 그럴듯하게 섞입니다.</p></section>
@@ -305,8 +315,8 @@ article h3{font-size:11pt}
 </article></dialog>
 <dialog class="sheet" id="demandlens" aria-labelledby="demandlens-t"><div class="bar"><span>DemandLens AI</span><button type="button" class="x" aria-label="닫기"></button></div>
 <article>
-<header class="head"><p class="name">DemandLens AI<span>로컬 LLM 판매 분석</span></p><h2 id="demandlens-t">판매 데이터는 PC 밖으로 나가지 않습니다.</h2><p class="lead">한국어로 물으면 내 PC의 AI가 SQL로 바꿔 판매 데이터를 조회하고, 다음 주 판매량과 발주 검토량까지 보여줍니다.</p></header>
-<p class="links"><a href="https://drive.google.com/file/d/1t5JPX5Sh3PY6FEB9UJa4TPCQBAMssXqE/view?usp=drivesdk" target="_blank" rel="noopener">시연 영상</a><a href="https://jeonking80.github.io/portfolio/pdfs/demandlens-ai.pdf" target="_blank" rel="noopener">요약 PDF</a><a href="https://github.com/jeonking80/demandlens-ai" target="_blank" rel="noopener">GitHub</a></p>
+<header class="head"><p class="tag">로컬 LLM 판매 분석</p><h2 id="demandlens-t">DemandLens AI</h2><p class="claim">판매 데이터는 PC 밖으로 나가지 않습니다.</p><p class="lead">한국어로 물으면 내 PC의 AI가 SQL로 바꿔 판매 데이터를 조회하고, 다음 주 판매량과 발주 검토량까지 보여줍니다.</p></header>
+<p class="links"><a href="https://drive.google.com/file/d/1t5JPX5Sh3PY6FEB9UJa4TPCQBAMssXqE/view?usp=drivesdk" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg>시연 영상</a><a href="../pdfs/demandlens-ai.pdf" download="전우석_DemandLens_AI_포트폴리오.pdf"><svg class="i" aria-hidden="true"><use href="#i-pdf"/></svg>요약 PDF</a><a href="https://github.com/jeonking80/demandlens-ai" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a></p>
 <div class="shot s-demandlens"><img src="img/demandlens.webp" width="1200" height="850" alt="DemandLens AI 실제 화면" loading="lazy" decoding="async"></div>
 <dl class="figs"><div><dt>정상 질문 정답 (목표 90%)</dt><dd>39/45</dd></div><div><dt>정상처럼 보인 오답</dt><dd>5건</dd></div><div><dt>추론 시간 중앙값</dt><dd>5.1초</dd></div><div><dt>백엔드·화면 자동 테스트</dt><dd>642 + 118</dd></div></dl>
 <div class="a"><section class="why"><h3>해결하려던 문제</h3><p>판매 데이터를 외부 AI에 보내기 어렵고, AI가 만든 SQL은 기간을 바꾸거나 허용하지 않은 테이블을 건드릴 수 있습니다.</p></section>
@@ -319,8 +329,8 @@ article h3{font-size:11pt}
 </article></dialog>
 <dialog class="sheet" id="tradeflow" aria-labelledby="tradeflow-t"><div class="bar"><span>TradeFlow AI</span><button type="button" class="x" aria-label="닫기"></button></div>
 <article>
-<header class="head"><p class="name">TradeFlow AI<span>수출 영업 자동화</span></p><h2 id="tradeflow-t">초안은 AI가, 승인은 사람이 합니다.</h2><p class="lead">영문 견적요청서를 읽어 재고 확인, 공급사 비교, 견적서·발주서·송장 작성까지 잇고, 중요한 결정은 사람에게 넘깁니다.</p></header>
-<p class="links"><a href="https://drive.google.com/file/d/1mzi9GklYZ433kotFdPNf3qRVenlJAI4m/view?usp=drivesdk" target="_blank" rel="noopener">시연 영상</a><a href="https://jeonking80.github.io/portfolio/pdfs/tradeflow-ai.pdf" target="_blank" rel="noopener">요약 PDF</a><a href="https://github.com/jeonking80/TradeFlow-AI" target="_blank" rel="noopener">GitHub</a></p>
+<header class="head"><p class="tag">수출 영업 자동화</p><h2 id="tradeflow-t">TradeFlow AI</h2><p class="claim">초안은 AI가, 승인은 사람이 합니다.</p><p class="lead">영문 견적요청서를 읽어 재고 확인, 공급사 비교, 견적서·발주서·송장 작성까지 잇고, 중요한 결정은 사람에게 넘깁니다.</p></header>
+<p class="links"><a href="https://drive.google.com/file/d/1mzi9GklYZ433kotFdPNf3qRVenlJAI4m/view?usp=drivesdk" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg>시연 영상</a><a href="../pdfs/tradeflow-ai.pdf" download="전우석_TradeFlow_AI_포트폴리오.pdf"><svg class="i" aria-hidden="true"><use href="#i-pdf"/></svg>요약 PDF</a><a href="https://github.com/jeonking80/TradeFlow-AI" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a></p>
 <div class="shot s-tradeflow"><img src="img/tradeflow.webp" width="1440" height="900" alt="TradeFlow AI 실제 화면" loading="lazy" decoding="async"></div>
 <dl class="figs"><div><dt>자동 테스트 통과</dt><dd>215건</dd></div><div><dt>규정 질문 근거 찾기</dt><dd>25/25</dd></div><div><dt>무관한 질문 거절</dt><dd>10/10</dd></div><div><dt>외부로 나간 정형 개인정보</dt><dd>0/6건</dd></div></dl>
 <div class="a"><section class="why"><h3>해결하려던 문제</h3><p>견적 한 건에 문서 판독, 재고 확인, 단가 비교, 마진 계산, 서류 작성이 이어집니다. AI에게 통째로 맡기면 금액이 틀리거나 승인 없이 발주될 위험이 있습니다.</p></section>
@@ -333,8 +343,8 @@ article h3{font-size:11pt}
 </article></dialog>
 <dialog class="sheet" id="campus" aria-labelledby="campus-t"><div class="bar"><span>Campus Data Platform</span><button type="button" class="x" aria-label="닫기"></button></div>
 <article>
-<header class="head"><p class="name">Campus Data Platform<span>대학 성과 데이터</span></p><h2 id="campus-t">같은 지표를 두 번 계산합니다.</h2><p class="lead">학사·LMS·취업·산학협력 데이터를 매일 모아 검증하고, 권한 안에서 성과 대시보드와 AI 질의응답을 제공합니다.</p></header>
-<p class="links"><a href="https://campus-data-platform-lac.vercel.app" target="_blank" rel="noopener">공개 데모</a><a href="https://drive.google.com/file/d/1ym655BTc4tasnIhEL9Ey5F22wg7_z7vK/view?usp=drivesdk" target="_blank" rel="noopener">시연 영상</a><a href="https://jeonking80.github.io/portfolio/pdfs/campus-data-platform.pdf" target="_blank" rel="noopener">요약 PDF</a><a href="https://github.com/jeonking80/campus-data-platform" target="_blank" rel="noopener">GitHub</a></p>
+<header class="head"><p class="tag">대학 성과 데이터</p><h2 id="campus-t">Campus Data Platform</h2><p class="claim">같은 지표를 두 번 계산합니다.</p><p class="lead">학사·LMS·취업·산학협력 데이터를 매일 모아 검증하고, 권한 안에서 성과 대시보드와 AI 질의응답을 제공합니다.</p></header>
+<p class="links"><a href="https://campus-data-platform-lac.vercel.app" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-web"/></svg>공개 데모</a><a href="https://drive.google.com/file/d/1ym655BTc4tasnIhEL9Ey5F22wg7_z7vK/view?usp=drivesdk" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg>시연 영상</a><a href="../pdfs/campus-data-platform.pdf" download="전우석_Campus_Data_Platform_포트폴리오.pdf"><svg class="i" aria-hidden="true"><use href="#i-pdf"/></svg>요약 PDF</a><a href="https://github.com/jeonking80/campus-data-platform" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a></p>
 <div class="shot s-campus"><img src="img/campus.webp" width="1740" height="978" alt="Campus Data Platform 실제 화면" loading="lazy" decoding="async"></div>
 <dl class="figs"><div><dt>근거 없는 숫자 (AI 평가 90회)</dt><dd>0건</dd></div><div><dt>다른 대학 데이터 노출</dt><dd>0건</dd></div><div><dt>화면 테스트 통과</dt><dd>222건</dd></div><div><dt>공개 데모 대시보드 응답</dt><dd>0.39초</dd></div></dl>
 <div class="a"><section class="why"><h3>해결하려던 문제</h3><p>부서마다 숫자가 다르고 오류 데이터가 섞여 취업률 같은 지표를 믿기 어렵습니다. AI가 수치를 왜곡하거나 권한 밖 학생 정보를 보여줄 위험도 있습니다.</p></section>
@@ -347,8 +357,8 @@ article h3{font-size:11pt}
 </article></dialog>
 <dialog class="sheet" id="hmi" aria-labelledby="hmi-t"><div class="bar"><span>HMI-MES</span><button type="button" class="x" aria-label="닫기"></button></div>
 <article>
-<header class="head"><p class="name">HMI-MES<span>제조 · 설비 운영</span></p><h2 id="hmi-t">30분 단절 뒤 208초 만에 복구했습니다.</h2><p class="lead">가상 포장 설비를 암호화 통신으로 연결해 감시, 제어, 작업지시, 생산 실적 정산까지 이어집니다.</p></header>
-<p class="links"><a href="https://hmi-mes.vercel.app" target="_blank" rel="noopener">공개 데모</a><a href="https://drive.google.com/file/d/1g53471ZBH0BxsWQyyBarxEuFO4-pbnA2/view?usp=drivesdk" target="_blank" rel="noopener">시연 영상</a><a href="https://jeonking80.github.io/portfolio/pdfs/hmi-mes.pdf" target="_blank" rel="noopener">요약 PDF</a><a href="https://github.com/jeonking80/HMI-MES" target="_blank" rel="noopener">GitHub 코드</a></p>
+<header class="head"><p class="tag">제조 · 설비 운영</p><h2 id="hmi-t">HMI-MES</h2><p class="claim">30분 단절 뒤 208초 만에 복구했습니다.</p><p class="lead">가상 포장 설비를 암호화 통신으로 연결해 감시, 제어, 작업지시, 생산 실적 정산까지 이어집니다.</p></header>
+<p class="links"><a href="https://hmi-mes.vercel.app" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-web"/></svg>공개 데모</a><a href="https://drive.google.com/file/d/1g53471ZBH0BxsWQyyBarxEuFO4-pbnA2/view?usp=drivesdk" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg>시연 영상</a><a href="../pdfs/hmi-mes.pdf" download="전우석_HMI-MES_포트폴리오.pdf"><svg class="i" aria-hidden="true"><use href="#i-pdf"/></svg>요약 PDF</a><a href="https://github.com/jeonking80/HMI-MES" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-github"/></svg>GitHub 코드</a></p>
 <div class="shot s-hmi"><img src="img/hmi.webp" width="1440" height="1000" alt="HMI-MES 실제 화면" loading="lazy" decoding="async"></div>
 <dl class="figs"><div><dt>자동 테스트 통과</dt><dd>2,998건</dd></div><div><dt>설비 태그 수집</dt><dd>48개</dd></div><div><dt>7일 이력 조회 p95 (목표 3초)</dt><dd>1.40초</dd></div><div><dt>수정할 수 없는 이력 테이블</dt><dd>21개</dd></div></dl>
 <div class="a"><section class="why"><h3>해결하려던 문제</h3><p>통신이 끊기면 값이 0이나 정상으로 보이고, 다시 연결될 때 실적이 두 번 잡히거나 사라질 수 있습니다.</p></section>
@@ -361,8 +371,8 @@ article h3{font-size:11pt}
 </article></dialog>
 <dialog class="sheet" id="dispatch" aria-labelledby="dispatch-t"><div class="bar"><span>스마트배차</span><button type="button" class="x" aria-label="닫기"></button></div>
 <article>
-<header class="head"><p class="name">스마트배차<span>물류 · 동시 처리</span></p><h2 id="dispatch-t">동시에 눌러도 한 번만 배차됩니다.</h2><p class="lead">배출업체, 운송 기사, 운영자가 동시에 누르는 배차와 정산을 중복과 멈춤 없이 처리합니다.</p></header>
-<p class="links"><a href="https://drive.google.com/file/d/1EFJDXcRR8jW4QZ1QVT9xDvYGHpvqCLzY/view?usp=drivesdk" target="_blank" rel="noopener">시연 영상</a><a href="https://jeonking80.github.io/portfolio/smart-dispatch/" target="_blank" rel="noopener">소개 페이지</a><a href="https://github.com/jeonking80/waste-dispatch-demo" target="_blank" rel="noopener">GitHub</a></p>
+<header class="head"><p class="tag">물류 · 동시 처리</p><h2 id="dispatch-t">스마트배차</h2><p class="claim">동시에 눌러도 한 번만 배차됩니다.</p><p class="lead">배출업체, 운송 기사, 운영자가 동시에 누르는 배차와 정산을 중복과 멈춤 없이 처리합니다.</p></header>
+<p class="links"><a href="https://drive.google.com/file/d/1EFJDXcRR8jW4QZ1QVT9xDvYGHpvqCLzY/view?usp=drivesdk" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg>시연 영상</a><a href="https://jeonking80.github.io/portfolio/smart-dispatch/" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-web"/></svg>소개 페이지</a><a href="https://github.com/jeonking80/waste-dispatch-demo" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a></p>
 <div class="shot s-dispatch"><img src="img/dispatch.webp" width="1468" height="750" alt="스마트배차 실제 화면" loading="lazy" decoding="async"><img class="phone" src="img/dispatch-phone.webp" width="380" height="758" alt="" loading="lazy" decoding="async"></div>
 <dl class="figs"><div><dt>10명 동시 수락 반복</dt><dd>100회</dd></div><div><dt>PostgreSQL 16 동시성 시험</dt><dd>70건</dd></div><div><dt>단위·통합 테스트</dt><dd>213건</dd></div><div><dt>브라우저 테스트</dt><dd>47건</dd></div></dl>
 <div class="a"><section class="why"><h3>해결하려던 문제</h3><p>여러 기사가 같은 주문을 동시에 수락하거나 버튼을 연달아 누르면 중복 배차, 정산 오류, DB 교착이 생깁니다.</p></section>
@@ -375,8 +385,8 @@ article h3{font-size:11pt}
 </article></dialog>
 <dialog class="sheet" id="porttrust" aria-labelledby="porttrust-t"><div class="bar"><span>PortTrust</span><button type="button" class="x" aria-label="닫기"></button></div>
 <article>
-<header class="head"><p class="name">PortTrust<span>항만 물류 · 블록체인</span></p><h2 id="porttrust-t">양쪽이 승인해야 인계가 끝납니다.</h2><p class="lead">컨테이너를 넘길 때 터미널과 운송사가 같은 기록을 각자 보관하고 함께 승인합니다.</p></header>
-<p class="links"><a href="https://drive.google.com/file/d/1dYHv-i75bEKVTI4BnKXsO4-NBYT9QJCS/view?usp=drivesdk" target="_blank" rel="noopener">시연 영상</a><a href="https://jeonking80.github.io/portfolio/pdfs/porttrust.pdf" target="_blank" rel="noopener">요약 PDF</a><a href="https://github.com/jeonking80/PortTrust" target="_blank" rel="noopener">GitHub</a></p>
+<header class="head"><p class="tag">항만 물류 · 블록체인</p><h2 id="porttrust-t">PortTrust</h2><p class="claim">양쪽이 승인해야 인계가 끝납니다.</p><p class="lead">컨테이너를 넘길 때 터미널과 운송사가 같은 기록을 각자 보관하고 함께 승인합니다.</p></header>
+<p class="links"><a href="https://drive.google.com/file/d/1dYHv-i75bEKVTI4BnKXsO4-NBYT9QJCS/view?usp=drivesdk" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg>시연 영상</a><a href="../pdfs/porttrust.pdf" download="전우석_PortTrust_포트폴리오.pdf"><svg class="i" aria-hidden="true"><use href="#i-pdf"/></svg>요약 PDF</a><a href="https://github.com/jeonking80/PortTrust" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a></p>
 <div class="shot s-porttrust"><img src="img/porttrust.webp" width="1800" height="1209" alt="PortTrust 실제 화면" loading="lazy" decoding="async"></div>
 <dl class="figs"><div><dt>동시 요청 중 한 건만 성공</dt><dd>10/10</dd></div><div><dt>양측 원장 블록 일치</dt><dd>52/52</dd></div><div><dt>자동 테스트 통과</dt><dd>323건</dd></div><div><dt>사진 변조도 탐지</dt><dd>1바이트</dd></div></dl>
 <div class="a"><section class="why"><h3>해결하려던 문제</h3><p>봉인번호나 파손 기록이 한 회사 DB에만 있으면, 다툼이 생겼을 때 고치지 않았다는 것을 상대에게 보이기 어렵습니다.</p></section>
@@ -389,8 +399,8 @@ article h3{font-size:11pt}
 </article></dialog>
 <dialog class="sheet" id="itops" aria-labelledby="itops-t"><div class="bar"><span>IT Ops Lab</span><button type="button" class="x" aria-label="닫기"></button></div>
 <article>
-<header class="head"><p class="name">IT Ops Lab<span>인프라 · 장애 복구</span></p><h2 id="itops-t">장애를 내고, 복구 시간을 쟀습니다.</h2><p class="lead">사무·서버·DB·설비망을 나눈 가상 회사 전산망에서 권한 통제, 백업, 재해 복구를 실제로 실행하고 쟀습니다.</p></header>
-<p class="links"><a href="https://drive.google.com/file/d/1wzD9gonIddTuNBe6FIL3fSaOJjJyzUu7/view?usp=drivesdk" target="_blank" rel="noopener">시연 영상</a><a href="https://jeonking80.github.io/portfolio/pdfs/it-ops-lab.pdf" target="_blank" rel="noopener">요약 PDF</a><a href="https://github.com/jeonking80/corp-it-ops-lab" target="_blank" rel="noopener">GitHub</a></p>
+<header class="head"><p class="tag">인프라 · 장애 복구</p><h2 id="itops-t">IT Ops Lab</h2><p class="claim">장애를 내고, 복구 시간을 쟀습니다.</p><p class="lead">사무·서버·DB·설비망을 나눈 가상 회사 전산망에서 권한 통제, 백업, 재해 복구를 실제로 실행하고 쟀습니다.</p></header>
+<p class="links"><a href="https://drive.google.com/file/d/1wzD9gonIddTuNBe6FIL3fSaOJjJyzUu7/view?usp=drivesdk" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg>시연 영상</a><a href="../pdfs/it-ops-lab.pdf" download="전우석_IT_Ops_Lab_포트폴리오.pdf"><svg class="i" aria-hidden="true"><use href="#i-pdf"/></svg>요약 PDF</a><a href="https://github.com/jeonking80/corp-it-ops-lab" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a></p>
 <div class="shot s-itops"><img src="img/itops.webp" width="1800" height="1005" alt="IT Ops Lab 실제 화면" loading="lazy" decoding="async"></div>
 <dl class="figs"><div><dt>파일·권한 복구</dt><dd>11.8초</dd></div><div><dt>DB 테이블 복구</dt><dd>9.3초</dd></div><div><dt>방화벽 설정 복구</dt><dd>149.2초</dd></div><div><dt>스크립트 테스트 통과</dt><dd>86/86</dd></div></dl>
 <div class="a"><section class="why"><h3>해결하려던 문제</h3><p>여러 망이 섞인 환경에서는 계정 탈취나 권한 실수로 도면과 DB가 새어 나갈 수 있고, 급하게 복구하다 권한이 풀리기도 합니다.</p></section>
@@ -403,8 +413,8 @@ article h3{font-size:11pt}
 </article></dialog>
 <dialog class="sheet" id="qctrace" aria-labelledby="qctrace-t"><div class="bar"><span>QC Trace</span><button type="button" class="x" aria-label="닫기"></button></div>
 <article>
-<header class="head"><p class="name">QC Trace<span>제조 · 품질 추적</span></p><h2 id="qctrace-t">승인된 수량만 출하합니다.</h2><p class="lead">생산 LOT의 검사, 승인, 출하를 기록하고 합격·승인된 수량만 내보냅니다.</p></header>
-<p class="links"><a href="https://drive.google.com/file/d/1pu8pubFH4eOlXEh4JupOygdOmBzM3Ze_/view?usp=drivesdk" target="_blank" rel="noopener">시연 영상</a><a href="https://jeonking80.github.io/portfolio/pdfs/qc-trace.pdf" target="_blank" rel="noopener">요약 PDF</a><a href="https://github.com/jeonking80/QC-Trace-Demo" target="_blank" rel="noopener">GitHub</a></p>
+<header class="head"><p class="tag">제조 · 품질 추적</p><h2 id="qctrace-t">QC Trace</h2><p class="claim">승인된 수량만 출하합니다.</p><p class="lead">생산 LOT의 검사, 승인, 출하를 기록하고 합격·승인된 수량만 내보냅니다.</p></header>
+<p class="links"><a href="https://drive.google.com/file/d/1pu8pubFH4eOlXEh4JupOygdOmBzM3Ze_/view?usp=drivesdk" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg>시연 영상</a><a href="../pdfs/qc-trace.pdf" download="전우석_QC_Trace_포트폴리오.pdf"><svg class="i" aria-hidden="true"><use href="#i-pdf"/></svg>요약 PDF</a><a href="https://github.com/jeonking80/QC-Trace-Demo" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a></p>
 <div class="shot s-qctrace"><img src="img/qctrace.webp" width="1280" height="900" alt="QC Trace 실제 화면" loading="lazy" decoding="async"></div>
 <dl class="figs"><div><dt>업무 규칙 테스트</dt><dd>81/81</dd></div><div><dt>통합 테스트</dt><dd>158/158</dd></div><div><dt>브라우저 테스트</dt><dd>7/7</dd></div><div><dt>동시 요청 시험, 교착 0건</dt><dd>20건</dd></div></dl>
 <div class="a"><section class="why"><h3>해결하려던 문제</h3><p>검사하지 않았거나 규격을 벗어난 제품이 출하되고, 나중에 누가 바꿨는지 찾지 못하는 일을 막아야 합니다.</p></section>
@@ -417,8 +427,8 @@ article h3{font-size:11pt}
 </article></dialog>
 <dialog class="sheet" id="wms" aria-labelledby="wms-t"><div class="bar"><span>WMS Lite</span><button type="button" class="x" aria-label="닫기"></button></div>
 <article>
-<header class="head"><p class="name">WMS Lite<span>창고 · 재고 관리</span></p><h2 id="wms-t">원장과 재고가 정확히 맞습니다.</h2><p class="lead">여러 회사가 함께 쓰는 창고 관리 시스템으로 입고, 재고, 출고, 실사를 한 원장에서 맞춥니다.</p></header>
-<p class="links"><a href="https://wms-saa-s-platform.vercel.app/dashboard/v2" target="_blank" rel="noopener">공개 데모</a><a href="https://drive.google.com/file/d/1-YvkuorrMYQOaOQkMk6DwNKEiM2UMlZ_/view?usp=drivesdk" target="_blank" rel="noopener">시연 영상</a><a href="https://jeonking80.github.io/portfolio/pdfs/wms-lite.pdf" target="_blank" rel="noopener">요약 PDF</a><a href="https://github.com/jeonking80/WMS-SaaS-Platform" target="_blank" rel="noopener">GitHub 코드</a></p>
+<header class="head"><p class="tag">창고 · 재고 관리</p><h2 id="wms-t">WMS Lite</h2><p class="claim">원장과 재고가 정확히 맞습니다.</p><p class="lead">여러 회사가 함께 쓰는 창고 관리 시스템으로 입고, 재고, 출고, 실사를 한 원장에서 맞춥니다.</p></header>
+<p class="links"><a href="https://wms-saa-s-platform.vercel.app/dashboard/v2" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-web"/></svg>공개 데모</a><a href="https://drive.google.com/file/d/1-YvkuorrMYQOaOQkMk6DwNKEiM2UMlZ_/view?usp=drivesdk" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg>시연 영상</a><a href="../pdfs/wms-lite.pdf" download="전우석_WMS_Lite_포트폴리오.pdf"><svg class="i" aria-hidden="true"><use href="#i-pdf"/></svg>요약 PDF</a><a href="https://github.com/jeonking80/WMS-SaaS-Platform" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-github"/></svg>GitHub 코드</a></p>
 <div class="shot s-wms"><img src="img/wms.webp" width="1800" height="1275" alt="WMS Lite 실제 화면" loading="lazy" decoding="async"></div>
 <dl class="figs"><div><dt>원장 합계와 현재고</dt><dd>326 = 326</dd></div><div><dt>브라우저 업무 흐름</dt><dd>47/47</dd></div><div><dt>현장 화면이 뜨는 시간</dt><dd>2.64 → 1.49초</dd></div><div><dt>고부하 시험의 원장 오차</dt><dd>0건</dd></div></dl>
 <div class="a"><section class="why"><h3>해결하려던 문제</h3><p>장부와 실물이 어긋나고, 통신이 끊겨 다시 보낸 요청이 두 번 반영되며, 회사 간 데이터가 섞일 수 있습니다.</p></section>
