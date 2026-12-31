@@ -136,6 +136,7 @@ ${figs(mel)}
 <div id="sheets">
 ${all.map(sheet).join('\n')}
 </div>
+<dialog class="player" aria-labelledby="player-t"><div class="pbar"><b id="player-t"></b><a target="_blank" rel="noopener">드라이브에서 열기</a><button type="button" aria-label="영상 닫기">닫기</button></div><div class="frame"></div></dialog>
 <script>
 ${read('./page.js')}</script>
 </body>
