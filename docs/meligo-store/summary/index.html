@@ -20,7 +20,7 @@ a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
 h1,h2{font-weight:700;letter-spacing:-.045em;text-wrap:balance}
 h2{font-size:clamp(32px,4.4vw,52px);line-height:1.18}
 .sub{max-width:700px;margin-top:14px;color:var(--mute);font-size:20px;font-weight:500;text-wrap:pretty}
-.pill{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:99px;background:var(--fill);color:#fff;font-weight:500}
+.pill{display:inline-flex;align-items:center;border:0;font:inherit;cursor:pointer;min-height:46px;padding:0 22px;border-radius:99px;background:var(--fill);color:#fff;font-weight:500}
 .pill:hover{background:#0077ed;text-decoration:none}
 section{padding-top:136px}
 
@@ -58,10 +58,34 @@ section{padding-top:136px}
 .if p{margin-top:12px;color:var(--body)}
 
 /* 다섯 시스템 */
-.five{margin-top:44px;border-top:1px solid var(--line)}
-.five li{display:grid;grid-template-columns:210px minmax(0,1fr) auto;align-items:baseline;gap:6px 32px;padding-block:26px;border-bottom:1px solid var(--line)}
-.five h3{font-size:27px;line-height:1.3;letter-spacing:-.04em}.five h3 small{display:block;color:var(--mute);font-size:15px;font-weight:500;letter-spacing:-.01em}
-.five p{color:var(--body)}.five a{font-size:16px;font-weight:500;white-space:nowrap}
+.all{display:none;margin-top:18px;padding:0;min-height:44px;border:0;background:none;color:var(--blue);font:inherit;font-weight:600;cursor:pointer}.js .all{display:block}.all:hover{text-decoration:underline}
+.five{margin-top:22px;border-top:1px solid var(--line)}
+.five>li{border-bottom:1px solid var(--line)}
+.five h3{font:inherit;letter-spacing:inherit}
+.five h3 button{display:grid;grid-template-columns:190px minmax(0,1fr) auto;align-items:center;gap:6px 32px;width:100%;padding:26px 0;border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;word-break:keep-all;text-align:left;cursor:pointer}
+.nm{font-size:27px;font-weight:700;line-height:1.3;letter-spacing:-.04em}.nm small{display:block;color:var(--mute);font-size:15px;font-weight:500;letter-spacing:-.01em}
+.ds{color:var(--body)}
+.tg{display:flex;align-items:center;gap:12px;color:var(--blue);font-size:16px;font-weight:500;white-space:nowrap}
+.tg i{position:relative;width:36px;height:36px;border-radius:50%;background:var(--soft);transition:transform .45s cubic-bezier(.2,.8,.2,1),background .3s}
+.tg i:before,.tg i:after{content:"";position:absolute;left:11px;top:17px;width:14px;height:2px;border-radius:2px;background:var(--fill)}.tg i:after{transform:rotate(90deg)}
+button:hover .tg i{background:#e3effc}
+[aria-expanded=true] .tg i{transform:rotate(135deg)}
+.fold{display:grid;grid-template-rows:1fr;transition:grid-template-rows .5s cubic-bezier(.2,.8,.2,1),visibility .5s}
+.fold>div{overflow:hidden}
+.in{margin-bottom:34px;padding:34px 36px 38px;border-radius:24px;background:var(--soft);transition:opacity .45s .08s,transform .5s cubic-bezier(.2,.8,.2,1)}
+.shut{grid-template-rows:0fr;visibility:hidden}.shut .in{opacity:0;transform:translateY(-14px)}
+h4{margin:0 0 14px;font-size:17px;font-weight:700;letter-spacing:-.02em}.in>h4:not(:first-child),.duo{margin-top:36px}
+.flow{display:grid;gap:26px}.n4{grid-template-columns:repeat(4,minmax(0,1fr))}.n5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.flow li{position:relative;padding:16px 14px;border-radius:14px;background:#fff;text-align:center;font-size:16px;line-height:1.4}
+.flow b{display:block}.flow small{display:block;margin-top:4px;color:var(--mute);font-size:14px}
+.flow li+li:before{content:"";position:absolute;left:-18px;top:50%;width:8px;height:8px;margin-top:-5px;border:solid var(--fill);border-width:2.5px 2.5px 0 0;transform:rotate(45deg)}
+.flow li:last-child{background:var(--fill);color:#fff}.flow li:last-child small{color:#e2effd}
+.key{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 36px}
+.key li{padding-top:14px;border-top:1px solid var(--line)}.key b{font-size:18px}.key p{margin-top:3px;color:var(--body);font-size:16px}
+.duo{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:36px}
+.tech div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;padding-block:7px;font-size:16px;line-height:1.5}.tech dt{color:var(--mute)}
+.chk{display:grid;gap:12px;font-size:16px;line-height:1.5}.chk li{display:flex;gap:10px}.chk svg{flex:none;width:20px;height:20px;margin-top:2px}
+code{padding:.1em .35em;border-radius:5px;background:rgba(0,0,0,.06);font:500 .86em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-wrap:anywhere}
 
 .who{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:44px}
 .who div{padding:34px 36px;border-radius:24px;background:var(--soft)}.who .me{background:var(--ink);color:#f5f5f7}
@@ -77,7 +101,9 @@ section{padding-top:136px}
 @media(max-width:860px){
 section{padding-top:104px}
 .step{grid-template-columns:1fr;gap:26px}
-.five li{grid-template-columns:1fr auto}.five p{grid-column:1/-1;grid-row:2}
+.five h3 button{grid-template-columns:minmax(0,1fr) auto}.ds{grid-column:1/-1;grid-row:2}
+.flow{grid-template-columns:1fr;gap:22px}.flow li{padding:13px 16px}.flow li+li:before{left:50%;top:-17px;margin:0 0 0 -5px;transform:rotate(135deg)}
+.duo{grid-template-columns:1fr}
 }
 @media(max-width:680px){
 body{font-size:17px}.wrap{padding-inline:20px}
@@ -86,10 +112,11 @@ section{padding-top:88px}
 .js .tabs{margin-top:34px}.tabs button{padding-top:12px;font-size:15px;letter-spacing:-.04em}.tabs button small{font-size:13px}
 .step h3{font-size:28px}.step dd{font-size:18px}
 .if,.who{grid-template-columns:1fr;gap:14px;margin-top:34px}.if li,.who div{padding:26px 24px}.if h3{font-size:22px}.now{padding:22px 24px}
+.in{padding:26px 16px 28px}.key{grid-template-columns:1fr;gap:16px}.tech div{grid-template-columns:96px minmax(0,1fr)}
 .end{margin-top:88px;padding-block:56px}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-@media print{.tabs,.go{display:none!important}.js .step[hidden]{display:grid}.step,.if li,.five li{break-inside:avoid}section{padding-top:48px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media print{.tabs,.go,.all,.tg,.end p{display:none!important}.shut{grid-template-rows:1fr;visibility:visible}.shut .in{opacity:1;transform:none}.js .step[hidden]{display:grid}.step,.if li,.key li,.flow{break-inside:avoid}section{padding-top:48px}}
 </style>
 </head>
 <body>
@@ -148,13 +175,39 @@ section{padding-top:88px}
 </ul></section>
 
 <section class="wrap" id="five"><h2>다섯 시스템이 나눠 맡습니다</h2>
-<p class="sub">맡은 일이 서로 달라 시스템을 나눠 설계했습니다. 쇼핑몰 건물에 빗대면 이렇습니다.</p>
+<p class="sub">맡은 일이 서로 달라 시스템을 나눠 설계했습니다. 쇼핑몰 건물에 빗대면 이렇습니다. 누르면 기술 내용이 펼쳐집니다.</p>
+<button type="button" class="all">모두 펼치기</button>
 <ul class="five">
-<li><h3>매장<small>멜리고 스토어</small></h3><p>상품을 진열하고 결제를 받습니다. 주문, 회원, 정산을 관리하는 직원용 화면도 있습니다.</p><a href="../#p1" aria-label="멜리고 스토어 기술 내용">기술 내용 →</a></li>
-<li><h3>출입증<small>멜리고 계정</small></h3><p>누구인지 확인합니다. 출입증 하나로 스토어와 앱을 함께 씁니다.</p><a href="../#p2" aria-label="멜리고 계정 기술 내용">기술 내용 →</a></li>
-<li><h3>납품 창구<small>Connect 연동</small></h3><p>제작자가 만든 에셋을 매장으로 들여오고, 팔린 에셋의 사용 권리를 앱 쪽으로 이어 줍니다.</p><a href="../#p3" aria-label="Connect 연동 기술 내용">기술 내용 →</a></li>
-<li><h3>이삿짐센터<small>이관 도구</small></h3><p>옛 쇼핑몰의 회원, 주문, 상품을 새 매장으로 옮깁니다. 운영 중인 서버에는 접속하지 않고 파일만 읽습니다.</p><a href="../#p4" aria-label="이관 도구 기술 내용">기술 내용 →</a></li>
-<li><h3>건물 관리<small>운영 인프라</small></h3><p>새 버전은 시험용 서버에서 먼저 확인한 뒤에만 실제 서버에 올립니다. 백업과 복원도 맡습니다.</p><a href="../#p5" aria-label="운영 인프라 기술 내용">기술 내용 →</a></li>
+<li><h3><button type="button" aria-expanded="true" aria-controls="d1" id="b1"><span class="nm">매장<small>멜리고 스토어</small></span><span class="ds">상품을 진열하고 결제를 받습니다. 주문, 회원, 정산을 관리하는 직원용 화면도 있습니다.</span><span class="tg"><span>기술 내용</span><i aria-hidden="true"></i></span></button></h3>
+<div class="fold" id="d1" role="region" aria-labelledby="b1"><div><div class="in">
+<h4>흐름</h4><ol class="flow n4"><li><b>화면</b><small>Next.js 16 · React 19</small></li><li><b>서버</b><small>주문과 결제 확인</small></li><li><b>결제·권리 장부</b><small>PostgreSQL 18</small></li><li><b>뒤에서 도는 작업 4종</b><small>번역 · 권리 전달 · 예약 작업 등</small></li></ol>
+<h4>핵심 설계</h4><ul class="key"><li><b>결제 금액 다시 확인</b><p>결제사가 보낸 알림의 서명과 금액을 서버가 주문과 다시 대조합니다.</p></li><li><b>주문 확정 실패는 따로</b><p>결제만 되고 주문이 확정되지 않은 건은 <code>compensate-needed</code>로 표시해 운영자가 정리합니다.</p></li><li><b>구매 권리 장부</b><p>구매·선물·묶음·맞춤 제작을 장부에 기록하고, 권리가 있는 회원에게만 다운로드 주소를 줍니다.</p></li><li><b>관리자 재인증</b><p>권한을 바꿀 때는 인증 앱 번호를, 회원 정보를 볼 때는 이메일 번호와 보안 비밀번호를 다시 확인합니다.</p></li><li><b>개인정보 금고</b><p>탈퇴 회원의 법정 보관 정보는 암호화해 따로 두고, 기한이 끝나면 자동으로 파기합니다.</p></li><li><b>암호화 백업</b><p>테이블 144개를 분류해 암호화하고, 백업과 복원을 스토어가 직접 합니다.</p></li></ul>
+<div class="duo"><div><h4>사용 기술</h4><dl class="tech"><div><dt>화면</dt><dd>Next.js 16, React 19, TypeScript, Tailwind CSS 4, TipTap</dd></div><div><dt>데이터</dt><dd>PostgreSQL 18, DO Spaces(S3)</dd></div><div><dt>결제</dt><dd>토스페이먼츠, PayPal</dd></div><div><dt>작업 전달·번역</dt><dd>NATS JetStream, Claude API</dd></div><div><dt>영상·이미지</dt><dd>WebCodecs(mediabunny), sharp</dd></div><div><dt>시험</dt><dd>Playwright</dd></div></dl></div><div><h4>확인한 것</h4><ul class="chk"><li><svg aria-hidden="true"><use href="#ok"/></svg>결제 금액이 다르면 차단</li><li><svg aria-hidden="true"><use href="#ok"/></svg>확정 실패 건을 따로 분리</li><li><svg aria-hidden="true"><use href="#ok"/></svg>권리 없는 계정의 다운로드 거부</li></ul></div></div>
+</div></div></div></li>
+<li><h3><button type="button" aria-expanded="true" aria-controls="d2" id="b2"><span class="nm">출입증<small>멜리고 계정</small></span><span class="ds">누구인지 확인합니다. 출입증 하나로 스토어와 앱을 함께 씁니다.</span><span class="tg"><span>기술 내용</span><i aria-hidden="true"></i></span></button></h3>
+<div class="fold" id="d2" role="region" aria-labelledby="b2"><div><div class="in">
+<h4>흐름</h4><ol class="flow n4"><li><b>로그인 화면</b><small>이메일 · 구글 · 애플 · 카카오</small></li><li><b>인증 서버</b><small>공개 창구와 내부 창구 분리</small></li><li><b>회원 DB</b><small>PostgreSQL</small></li><li><b>회원 변경 알림</b><small>스토어 등 연동 서비스로</small></li></ol>
+<h4>핵심 설계</h4><ul class="key"><li><b>공개·내부 창구 분리</b><p>내부 기능은 인증서를 서로 확인한 서버(mTLS)만 쓸 수 있습니다. 밖에서 찾으면 없는 주소(404)로 답합니다.</p></li><li><b>옛 로그인 함께 끊기</b><p>관리자가 비밀번호를 재설정하면, 비밀번호 변경과 기존 로그인 해제를 한 묶음(트랜잭션)으로 기록해 하나만 처리되는 일이 없습니다.</p></li><li><b>이메일 원문은 빼고</b><p>회원 알림과 로그에 이메일 원문을 넣지 않습니다.</p></li><li><b>열람 기록 먼저</b><p>이메일을 조회하면 결과를 주기 전에 고칠 수 없는 열람 기록부터 남깁니다.</p></li></ul>
+<div class="duo"><div><h4>사용 기술</h4><dl class="tech"><div><dt>서버</dt><dd>Node.js 24, TypeScript</dd></div><div><dt>로그인</dt><dd>Better Auth, OIDC · OAuth 2.0, JWKS(EdDSA) 키 교체</dd></div><div><dt>보안</dt><dd>mTLS, TOTP 2단계 인증</dd></div><div><dt>데이터·알림</dt><dd>PostgreSQL, 아웃박스, NATS JetStream</dd></div></dl></div><div><h4>확인한 것</h4><ul class="chk"><li><svg aria-hidden="true"><use href="#ok"/></svg>공개 창구에서 내부 기능 호출 차단</li><li><svg aria-hidden="true"><use href="#ok"/></svg>관리자가 비밀번호를 재설정하면 옛 로그인도 해제</li><li><svg aria-hidden="true"><use href="#ok"/></svg>이메일 조회 전에 열람 기록 저장</li></ul></div></div>
+</div></div></div></li>
+<li><h3><button type="button" aria-expanded="true" aria-controls="d3" id="b3"><span class="nm">납품 창구<small>Connect 연동</small></span><span class="ds">제작자가 만든 에셋을 매장으로 들여오고, 팔린 에셋의 사용 권리를 앱 쪽으로 이어 줍니다.</span><span class="tg"><span>기술 내용</span><i aria-hidden="true"></i></span></button></h3>
+<div class="fold" id="d3" role="region" aria-labelledby="b3"><div><div class="in">
+<h4>흐름</h4><ol class="flow n5"><li><b>제작자 배포 시스템</b><small>에셋 등록</small></li><li><b>상품 목록 맞추기</b><small>카탈로그 동기화 API</small></li><li><b>스토어 구매</b><small>주문과 결제</small></li><li><b>사용 권리 전송</b><small>권리 API · 이벤트</small></li><li><b>멜리고 앱</b><small>아이템 사용</small></li></ol>
+<h4>핵심 설계</h4><ul class="key"><li><b>약속 문서는 하나</b><p>두 서비스가 같은 OpenAPI 문서를 기준으로 삼습니다.</p></li><li><b>끊기지 않는 교체</b><p>새 경로를 먼저 추가하고, 호출을 옮긴 뒤, 옛 경로를 지웁니다.</p></li><li><b>권리와 알림을 함께</b><p>옛 계정을 연결하면 구매 권리 전송과 연결 완료 알림을 한 묶음으로 남깁니다.</p></li><li><b>중복 등록 차단</b><p>상품과 에셋은 한 번만 연결되도록 데이터베이스가 막습니다.</p></li></ul>
+<div class="duo"><div><h4>사용 기술</h4><dl class="tech"><div><dt>약속</dt><dd>OpenAPI 3, RFC 7807(오류 형식)</dd></div><div><dt>인증</dt><dd>서비스 토큰, 클라이언트별 범위</dd></div><div><dt>전달</dt><dd>Transactional Outbox, NATS JetStream</dd></div><div><dt>데이터</dt><dd>PostgreSQL JSONB</dd></div></dl></div><div><h4>확인한 것</h4><ul class="chk"><li><svg aria-hidden="true"><use href="#ok"/></svg>옛 계정 연결 때 권리와 알림을 함께 기록</li><li><svg aria-hidden="true"><use href="#ok"/></svg>상품과 에셋의 중복 연결 차단</li><li><svg aria-hidden="true"><use href="#ok"/></svg>시험용 서버에서 두 서비스의 상호 호출</li></ul></div></div>
+</div></div></div></li>
+<li><h3><button type="button" aria-expanded="true" aria-controls="d4" id="b4"><span class="nm">이삿짐센터<small>이관 도구</small></span><span class="ds">옛 쇼핑몰의 회원, 주문, 상품을 새 매장으로 옮깁니다. 운영 중인 서버에는 접속하지 않고 파일만 읽습니다.</span><span class="tg"><span>기술 내용</span><i aria-hidden="true"></i></span></button></h3>
+<div class="fold" id="d4" role="region" aria-labelledby="b4"><div><div class="in">
+<h4>흐름</h4><ol class="flow n5"><li><b>원본 파일</b><small>옛 쇼핑몰 · 옛 배포 시스템</small></li><li><b>대조용 DB</b><small>SQLite</small></li><li><b>7단계 검사</b><small>하나라도 틀리면 중단</small></li><li><b>암호화 백업</b><small>서비스별 3종</small></li><li><b>각 서비스에서 복원</b><small>계정 · 스토어 · Connect</small></li></ol>
+<h4>핵심 설계</h4><ul class="key"><li><b>운영 서버 미접속</b><p>운영 데이터베이스에 붙지 않고 파일만 읽어 이관합니다.</p></li><li><b>연결 키 3종</b><p>회원 고유키, 계정 <code>sub</code>, 에셋 <code>asset_id</code>로 서비스가 달라도 같은 사람과 같은 에셋을 가리킵니다.</p></li><li><b>7단계 교차 검사</b><p>세 서비스의 자료가 서로 맞는지 검사합니다. 실패하면 새 파일을 만들지 않고 기존 결과를 지킵니다.</p></li><li><b>개인정보 검사</b><p>결과 파일은 개인정보 스캐너와 파일 권한 검사를 통과해야 저장됩니다.</p></li></ul>
+<div class="duo"><div><h4>사용 기술</h4><dl class="tech"><div><dt>프로그램</dt><dd>C# · .NET 10, WPF 데스크톱, CLI</dd></div><div><dt>데이터</dt><dd>SQLite, UUID v5</dd></div><div><dt>압축·암호화</dt><dd>zstd, age, AWS KMS</dd></div></dl></div><div><h4>확인한 것</h4><ul class="chk"><li><svg aria-hidden="true"><use href="#ok"/></svg>검사 1건 실패 때 생성 중단, 기존 결과 보존</li><li><svg aria-hidden="true"><use href="#ok"/></svg>비실명 시험 자료에서 개인정보 미검출</li><li><svg aria-hidden="true"><use href="#ok"/></svg>서비스별 내보내기와 복원 왕복</li></ul></div></div>
+</div></div></div></li>
+<li><h3><button type="button" aria-expanded="true" aria-controls="d5" id="b5"><span class="nm">건물 관리<small>운영 인프라</small></span><span class="ds">새 버전은 시험용 서버에서 먼저 확인한 뒤에만 실제 서버에 올립니다. 백업과 복원도 맡습니다.</span><span class="tg"><span>기술 내용</span><i aria-hidden="true"></i></span></button></h3>
+<div class="fold" id="d5" role="region" aria-labelledby="b5"><div><div class="in">
+<h4>흐름</h4><ol class="flow n4"><li><b>프로그램 묶기</b><small>원격 빌드 서버 · Docker</small></li><li><b>시험용 서버</b><small>먼저 배포</small></li><li><b>DB 변경 확인</b><small>적용 로그 대조</small></li><li><b>실제 서버</b><small>확인된 버전만 반영</small></li></ol>
+<h4>핵심 설계</h4><ul class="key"><li><b>성공 표시만 믿지 않기</b><p>배포가 성공으로 떠도 데이터베이스 변경이 실제로 적용됐는지 로그를 대조합니다.</p></li><li><b>간헐적 오류의 원인 찾기</b><p>시험용 서버의 간헐적 오류가 DB 연결 수 초과 때문임을 찾아, 서비스별 한도를 나눠 재발을 막았습니다.</p></li><li><b>개발용 설정 차단</b><p>개발 전용 설정이 들어 있으면 실제 서버가 시작을 거부합니다.</p></li><li><b>비밀값 관리</b><p>비밀번호와 키는 코드, 로그, 문서에 남기지 않습니다.</p></li></ul>
+<div class="duo"><div><h4>사용 기술</h4><dl class="tech"><div><dt>서버</dt><dd>DigitalOcean App Platform, Droplet, Docker</dd></div><div><dt>데이터</dt><dd>Managed PostgreSQL, Spaces · CDN</dd></div><div><dt>작업 전달</dt><dd>NATS JetStream</dd></div></dl></div><div><h4>확인한 것</h4><ul class="chk"><li><svg aria-hidden="true"><use href="#ok"/></svg>DB 연결 초과의 원인 규명과 재발 차단</li><li><svg aria-hidden="true"><use href="#ok"/></svg>개발용 설정으로 시작하면 거부</li><li><svg aria-hidden="true"><use href="#ok"/></svg>암호화 백업의 저장과 복원 왕복</li></ul></div></div>
+</div></div></div></li>
 </ul></section>
 
 <section class="wrap" id="who"><h2>규칙은 사람이, 구현은 AI가</h2>
@@ -165,7 +218,7 @@ section{padding-top:88px}
 </main>
 
 <footer class="end"><div class="wrap"><h2>더 자세히 보고 싶다면</h2>
-<p><a class="pill" href="../">기술 내용 전체 보기</a><a href="../pdfs/meligo-asset-store-portfolio.pdf" download="전우석_멜리고_에셋스토어_포트폴리오.pdf">포트폴리오 PDF 받기</a></p>
+<p><button type="button" class="pill" data-tech>기술 내용 모두 펼쳐 보기</button><a href="../pdfs/meligo-asset-store-portfolio.pdf" download="전우석_멜리고_에셋스토어_포트폴리오.pdf">포트폴리오 PDF 받기</a></p>
 <small>출시 전 비공개 프로젝트라 실제 화면과 서비스 주소는 공개하지 않습니다. 그림은 이해를 돕기 위해 그린 것입니다.<br>전우석 · jeonking@gmail.com</small></div></footer>
 
 <script>
@@ -189,6 +242,18 @@ section{padding-top:88px}
     });
   });
   show(0);
+
+  // 다섯 시스템: 누르면 그 자리에서 기술 내용이 펼쳐집니다.
+  const rows = [...document.querySelectorAll('.five h3 button')], all = document.querySelector('.all');
+  const isOpen = b => b.getAttribute('aria-expanded') === 'true';
+  const set = (b, open) => {
+    b.setAttribute('aria-expanded', open);
+    document.getElementById(b.getAttribute('aria-controls')).classList.toggle('shut', !open);
+    all.textContent = rows.every(isOpen) ? '모두 접기' : '모두 펼치기';
+  };
+  rows.forEach(b => { set(b, false); b.addEventListener('click', () => set(b, !isOpen(b))); });
+  all.addEventListener('click', () => { const open = !rows.every(isOpen); rows.forEach(b => set(b, open)); });
+  document.querySelector('[data-tech]').addEventListener('click', () => { rows.forEach(b => set(b, true)); document.querySelector('#five').scrollIntoView(); });
 }
 </script>
 </body>
