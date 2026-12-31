@@ -1,7 +1,7 @@
-# AI 에이전트 기반 개발·업무 자동화 포트폴리오
+# 제조·물류 기업 전산부터 현장 시스템까지
 
-구현은 AI 에이전트에게 맡기고, 업무 규칙·권한·최종 승인은 직접 맡아 만든 시스템을 모은 전우석 포트폴리오입니다.
-완료 여부는 AI의 보고가 아니라 실제로 돌린 시험 결과로 판단했고, 찾은 결함과 남은 한계도 함께 적었습니다.
+인프라 · 품질 · 창고 · 설비 · 해외영업 업무의 사고를 방화벽·DB·서버 구조로 막도록 설계·검증한 전우석 포트폴리오 허브입니다.
+현장 업무 규칙과 검증 기준을 직접 정의하고, AI 도구로 구현한 뒤 정상 흐름과 실패 시나리오를 테스트했습니다.
 
 - **AI 에이전트 개발·업무 자동화 사례:** [온라인 페이지](https://jeonking80.github.io/portfolio/ai-agent-cases/) · [`ai-agent-cases.pdf`](./docs/pdfs/ai-agent-cases.pdf)
 - **멜리고 에셋 스토어 구축 (현재 회사 진행 프로젝트):** [`meligo-asset-store-portfolio.pdf`](./docs/meligo-store/pdfs/meligo-asset-store-portfolio.pdf)
