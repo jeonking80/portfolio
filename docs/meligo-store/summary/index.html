@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>멜리고 에셋 스토어 프로젝트 요약 — 전우석</title>
+<meta name="description" content="버추얼 유튜버가 방송 아이템을 사고 멜리고 앱에서 쓰기까지, 스토어 뒤에서 일어나는 일을 쉬운 말로 정리했습니다.">
+<link rel="preload" href="pretendard-subset.woff2" as="font" type="font/woff2" crossorigin>
+<!-- 글자를 고치면 글꼴도 다시 만드세요: pyftsubset PretendardVariable.ttf --text-file=index.html --flavor=woff2 --layout-features='*' --output-file=pretendard-subset.woff2 -->
+<style>
+@font-face{font-family:"Pretendard Subset";src:url(pretendard-subset.woff2) format("woff2");font-weight:45 920;font-display:swap}
+:root{--ink:#1d1d1f;--body:#424245;--mute:#6e6e73;--soft:#f5f5f7;--line:#d2d2d7;--blue:#0066cc;--fill:#0071e3}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:18px/1.65 "Pretendard Subset","Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;letter-spacing:-.016em;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}ul,ol{list-style:none}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid #4a9eff;outline-offset:3px}
+.wrap{max-width:1120px;margin:auto;padding-inline:32px}
+h1,h2{font-weight:700;letter-spacing:-.045em;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,52px);line-height:1.18}
+.sub{max-width:700px;margin-top:14px;color:var(--mute);font-size:20px;font-weight:500;text-wrap:pretty}
+.pill{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:99px;background:var(--fill);color:#fff;font-weight:500}
+.pill:hover{background:#0077ed;text-decoration:none}
+section{padding-top:136px}
+
+.crumb{border-bottom:1px solid rgba(0,0,0,.08);font-size:15px}
+.crumb div{display:flex;gap:10px;padding-block:13px}.crumb b{font-weight:600}.crumb span{color:var(--mute)}
+.hero{background:var(--soft);padding-block:88px 96px}
+.hero h1{max-width:900px;margin-top:12px;font-size:clamp(38px,6.2vw,76px);line-height:1.12}
+.eyebrow{font-size:19px;font-weight:600}
+.hero .sub{margin-top:26px;font-size:21px;color:var(--body)}
+.words{display:flex;flex-wrap:wrap;gap:14px 44px;margin-top:34px;padding-top:26px;border-top:1px solid var(--line);font-size:16px}
+.words div{flex:1 1 260px}.words dt{font-weight:700}.words dd{color:var(--mute)}
+
+/* 구매 한 번에 일어나는 일 */
+.tabs{display:none}
+.js .tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:start;margin-top:48px}
+.tabs button{position:relative;padding:22px 4px 4px 0;border:0;border-top:3px solid var(--line);background:none;color:var(--mute);font:inherit;font-weight:600;text-align:left;cursor:pointer}
+.tabs button small{display:block;font-size:14px;font-weight:500}
+.tabs button:hover{color:var(--ink)}
+.tabs button.done{border-color:var(--fill)}
+.tabs button[aria-selected=true]{color:var(--fill)}
+.step{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);align-items:center;gap:56px;margin-top:36px}
+.js .step[hidden]{display:none}
+.scene{display:block;width:100%;height:auto;border-radius:24px;background:var(--soft)}
+.step h3{font-size:34px;line-height:1.25;letter-spacing:-.04em}
+.step h3 small{display:block;color:var(--fill);font-size:17px;font-weight:600;letter-spacing:-.016em}
+.js .step h3 small{display:none}
+.step dl{margin-top:18px}.step dt{margin-top:18px;color:var(--mute);font-size:15px;font-weight:600}.step dd{font-size:19px;line-height:1.6}
+.go{display:none;margin-top:28px;padding:0;border:0;background:none;color:var(--blue);font:inherit;font-weight:600;cursor:pointer;min-height:44px}.js .go{display:block}.go:hover{text-decoration:underline}
+
+/* 이런 일이 생기면? */
+.if{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:48px}
+.if li{padding:32px 34px 34px;border-radius:24px;background:var(--soft)}
+.if small{color:var(--mute);font-size:15px;font-weight:600}
+.if h3{margin-top:4px;font-size:25px;line-height:1.35;letter-spacing:-.035em}
+.if p{margin-top:12px;color:var(--body)}
+
+/* 다섯 시스템 */
+.five{margin-top:44px;border-top:1px solid var(--line)}
+.five li{display:grid;grid-template-columns:210px minmax(0,1fr) auto;align-items:baseline;gap:6px 32px;padding-block:26px;border-bottom:1px solid var(--line)}
+.five h3{font-size:27px;line-height:1.3;letter-spacing:-.04em}.five h3 small{display:block;color:var(--mute);font-size:15px;font-weight:500;letter-spacing:-.01em}
+.five p{color:var(--body)}.five a{font-size:16px;font-weight:500;white-space:nowrap}
+
+.who{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:44px}
+.who div{padding:34px 36px;border-radius:24px;background:var(--soft)}.who .me{background:var(--ink);color:#f5f5f7}
+.who h3{font-size:25px;letter-spacing:-.035em}
+.who ul{display:grid;gap:10px;margin-top:16px}.who li{padding-left:18px;position:relative}.who li:before{content:"";position:absolute;left:0;top:.72em;width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.45}
+.now{margin-top:20px;padding:26px 36px;border:1px solid var(--line);border-radius:24px;color:var(--body)}.now b{color:var(--ink)}
+
+.end{margin-top:136px;padding-block:72px;background:var(--soft)}
+.end h2{font-size:clamp(28px,3.4vw,40px)}
+.end p{margin-top:24px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 26px}
+.end small{display:block;margin-top:40px;color:var(--mute);font-size:14px}
+
+@media(max-width:860px){
+section{padding-top:104px}
+.step{grid-template-columns:1fr;gap:26px}
+.five li{grid-template-columns:1fr auto}.five p{grid-column:1/-1;grid-row:2}
+}
+@media(max-width:680px){
+body{font-size:17px}.wrap{padding-inline:20px}
+.hero{padding-block:56px 60px}.hero .sub,.sub{font-size:18px}
+section{padding-top:88px}
+.js .tabs{margin-top:34px}.tabs button{padding-top:12px;font-size:15px;letter-spacing:-.04em}.tabs button small{font-size:13px}
+.step h3{font-size:28px}.step dd{font-size:18px}
+.if,.who{grid-template-columns:1fr;gap:14px;margin-top:34px}.if li,.who div{padding:26px 24px}.if h3{font-size:22px}.now{padding:22px 24px}
+.end{margin-top:88px;padding-block:56px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{.tabs,.go{display:none!important}.js .step[hidden]{display:grid}.step,.if li,.five li{break-inside:avoid}section{padding-top:48px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<!-- 다섯 장면에 계속 나오는 아이템(왕관)과 캐릭터 -->
+<symbol id="item" viewBox="0 0 60 44"><path d="M4 12l14 11L30 3l12 20 14-11-5 28H9z" fill="#ffb400" stroke="#d98c00" stroke-width="2.4" stroke-linejoin="round"/><circle cx="30" cy="31" r="3.6" fill="#fff"/></symbol>
+<symbol id="face" viewBox="0 0 120 130"><path d="M14 66c0-34 18-52 46-52s46 18 46 52v34c0 6-9 8-13 3V70H27v33c-4 5-13 3-13-3z" fill="#5b6ee1"/><path d="M27 64c0-20 14-30 33-30s33 10 33 30-13 40-33 40-33-20-33-40z" fill="#ffe3d3"/><path d="M25 62c6-22 22-32 35-32s29 10 35 32c-14-3-22-9-27-17-8 10-24 17-43 17z" fill="#7284f0"/><ellipse cx="46" cy="73" rx="4.6" ry="6.6" fill="#1d1d1f"/><ellipse cx="74" cy="73" rx="4.6" ry="6.6" fill="#1d1d1f"/><circle cx="38" cy="85" r="5" fill="#ffb9a8"/><circle cx="82" cy="85" r="5" fill="#ffb9a8"/><path d="M54 88q6 6 12 0" fill="none" stroke="#1d1d1f" stroke-width="2.6" stroke-linecap="round"/></symbol>
+<symbol id="ok" viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#0071e3"/><path d="M11 20.5l6.4 6.4L29.5 14" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<nav class="crumb" aria-label="현재 위치"><div class="wrap"><a href="../">멜리고 에셋 스토어</a><span aria-hidden="true">›</span><b aria-current="page">프로젝트 요약</b></div></nav>
+
+<header class="hero"><div class="wrap">
+<p class="eyebrow">프로젝트 요약</p>
+<h1>방송 아이템을 사면, 앱에서 쓸 수 있게.</h1>
+<p class="sub">버추얼 유튜버가 방송에 쓸 아이템을 사는 온라인 스토어입니다. 결제가 끝나면 그 아이템을 쓸 권리가 멜리고 앱으로 전달됩니다.</p>
+<dl class="words"><div><dt>버추얼 유튜버</dt><dd>얼굴 대신 캐릭터 모습으로 방송하는 사람</dd></div><div><dt>에셋</dt><dd>방송에 쓰는 디지털 아이템. 이 스토어가 파는 상품</dd></div><div><dt>멜리고 앱</dt><dd>사람의 움직임을 캐릭터에 옮겨 주는 프로그램. 회사에서 서비스 중</dd></div></dl>
+</div></header>
+
+<main>
+<section class="wrap" id="flow"><h2>구매 한 번에 일어나는 일</h2>
+<p class="sub">고객에게는 다섯 걸음입니다. 걸음마다 화면 뒤에서 확인하는 일이 있습니다.</p>
+<div class="tabs" role="tablist" aria-label="구매 단계">
+<button type="button" role="tab" id="t1" aria-controls="s1"><small>1</small>로그인</button><button type="button" role="tab" id="t2" aria-controls="s2"><small>2</small>고르기</button><button type="button" role="tab" id="t3" aria-controls="s3"><small>3</small>결제</button><button type="button" role="tab" id="t4" aria-controls="s4"><small>4</small>권리 생성</button><button type="button" role="tab" id="t5" aria-controls="s5"><small>5</small>앱 사용</button></div>
+
+<div class="step" id="s1" role="tabpanel" aria-labelledby="t1">
+<svg class="scene" viewBox="0 0 560 380" role="img" aria-label="스토어와 앱이 같은 계정으로 이어진 그림"><rect x="165" y="50" width="230" height="280" rx="22" fill="#fff" stroke="#d2d2d7" stroke-width="2"/><use href="#face" x="235" y="72" width="90" height="97"/><rect x="193" y="186" width="174" height="34" rx="9" fill="#f5f5f7"/><rect x="207" y="199" width="84" height="8" rx="4" fill="#b8b8be"/><rect x="193" y="230" width="174" height="34" rx="9" fill="#f5f5f7"/><g fill="#6e6e73"><circle cx="211" cy="247" r="4"/><circle cx="225" cy="247" r="4"/><circle cx="239" cy="247" r="4"/><circle cx="253" cy="247" r="4"/><circle cx="267" cy="247" r="4"/></g><rect x="193" y="278" width="174" height="34" rx="17" fill="#0071e3"/><text x="280" y="300" text-anchor="middle" font-size="15" font-weight="600" fill="#fff">로그인</text><path d="M155 190H112M405 190h43" stroke="#0071e3" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 9"/><g font-size="15" font-weight="600" text-anchor="middle" fill="#1d1d1f"><rect x="28" y="152" width="80" height="76" rx="16" fill="#fff" stroke="#d2d2d7" stroke-width="2"/><text x="68" y="196">스토어</text><rect x="452" y="152" width="80" height="76" rx="16" fill="#fff" stroke="#d2d2d7" stroke-width="2"/><text x="492" y="196">앱</text></g></svg>
+<div><h3><small>1단계</small>로그인합니다</h3><dl><dt>고객이 하는 일</dt><dd>이메일이나 구글·애플·카카오 계정으로 들어옵니다.</dd><dt>화면 뒤에서 하는 일</dt><dd>스토어와 앱이 같은 계정을 씁니다. 로그인은 한 곳에서만 처리하고, 비밀번호는 스토어로 넘기지 않습니다.</dd></dl><button type="button" class="go">다음: 고르기 →</button></div></div>
+
+<div class="step" id="s2" role="tabpanel" aria-labelledby="t2">
+<svg class="scene" viewBox="0 0 560 380" role="img" aria-label="세 가지 언어로 보는 상품 진열 그림"><rect x="50" y="42" width="460" height="296" rx="20" fill="#fff" stroke="#d2d2d7" stroke-width="2"/><rect x="76" y="68" width="110" height="12" rx="6" fill="#1d1d1f"/><g font-size="14" font-weight="600" text-anchor="middle"><rect x="336" y="60" width="50" height="28" rx="14" fill="#0071e3"/><text x="361" y="79" fill="#fff">한</text><text x="412" y="79" fill="#6e6e73">EN</text><text x="458" y="79" fill="#6e6e73">日</text></g><g fill="#f5f5f7"><rect x="76" y="112" width="124" height="198" rx="14"/><rect x="360" y="112" width="124" height="198" rx="14"/></g><rect x="214" y="104" width="132" height="214" rx="16" fill="#fff" stroke="#0071e3" stroke-width="3"/><path d="M138 142l26 22-10 36h-32l-10-36z" fill="#8fd3c1"/><circle cx="422" cy="172" r="28" fill="#f4a6c0"/><circle cx="422" cy="172" r="12" fill="#fff"/><use href="#item" x="237" y="134" width="86" height="63"/><g fill="#c7c7cc"><rect x="92" y="232" width="78" height="9" rx="4.5"/><rect x="92" y="251" width="50" height="9" rx="4.5"/><rect x="376" y="232" width="78" height="9" rx="4.5"/><rect x="376" y="251" width="50" height="9" rx="4.5"/></g><rect x="232" y="224" width="84" height="9" rx="4.5" fill="#1d1d1f"/><rect x="232" y="243" width="54" height="9" rx="4.5" fill="#86868b"/><rect x="232" y="270" width="96" height="30" rx="15" fill="#0071e3"/><text x="280" y="290" text-anchor="middle" font-size="13" font-weight="600" fill="#fff">담기</text></svg>
+<div><h3><small>2단계</small>아이템을 고릅니다</h3><dl><dt>고객이 하는 일</dt><dd>한국어·영어·일본어로 상품을 보고 장바구니에 담습니다.</dd><dt>화면 뒤에서 하는 일</dt><dd>제작자가 올린 에셋이 스토어 상품으로 이어집니다. 같은 에셋이 두 번 등록되지 않게 막고, 상품 설명 번역은 AI가 맡습니다.</dd></dl><button type="button" class="go">다음: 결제 →</button></div></div>
+
+<div class="step" id="s3" role="tabpanel" aria-labelledby="t3">
+<svg class="scene" viewBox="0 0 560 380" role="img" aria-label="주문 금액과 결제 금액을 맞춰 보는 그림"><g><rect x="62" y="76" width="176" height="228" rx="20" fill="#fff" stroke="#d2d2d7" stroke-width="2"/><text x="150" y="114" text-anchor="middle" font-size="17" font-weight="600" fill="#6e6e73">주문 금액</text><use href="#item" x="111" y="136" width="78" height="57"/><path d="M84 218h132" stroke="#d2d2d7" stroke-width="2" stroke-dasharray="5 6"/><text x="150" y="264" text-anchor="middle" font-size="27" font-weight="700" fill="#1d1d1f">12,000원</text></g><g><rect x="322" y="76" width="176" height="228" rx="20" fill="#fff" stroke="#d2d2d7" stroke-width="2"/><text x="410" y="114" text-anchor="middle" font-size="17" font-weight="600" fill="#6e6e73">결제된 금액</text><rect x="364" y="136" width="92" height="58" rx="9" fill="#5b6ee1"/><rect x="364" y="149" width="92" height="12" fill="#3c4cb4"/><rect x="374" y="174" width="34" height="8" rx="4" fill="#c5cdfb"/><path d="M344 218h132" stroke="#d2d2d7" stroke-width="2" stroke-dasharray="5 6"/><text x="410" y="264" text-anchor="middle" font-size="27" font-weight="700" fill="#1d1d1f">12,000원</text></g><circle cx="280" cy="190" r="36" fill="#f5f5f7"/><use href="#ok" x="254" y="164" width="52" height="52"/><text x="280" y="348" text-anchor="middle" font-size="14" fill="#6e6e73">금액은 설명을 위한 예시입니다</text></svg>
+<div><h3><small>3단계</small>결제합니다</h3><dl><dt>고객이 하는 일</dt><dd>토스페이먼츠나 페이팔로 결제합니다.</dd><dt>화면 뒤에서 하는 일</dt><dd>결제사가 알려 준 금액과 주문 금액을 서버가 다시 맞춰 봅니다. 화면에 ‘결제 완료’가 떴다는 이유만으로 넘어가지 않습니다.</dd></dl><button type="button" class="go">다음: 권리 생성 →</button></div></div>
+
+<div class="step" id="s4" role="tabpanel" aria-labelledby="t4">
+<svg class="scene" viewBox="0 0 560 380" role="img" aria-label="누가 무엇을 샀는지 적힌 사용권 그림"><path d="M80 96h400a18 18 0 0 1 18 18v42a34 34 0 0 0 0 68v42a18 18 0 0 1-18 18H80a18 18 0 0 1-18-18v-42a34 34 0 0 0 0-68v-42a18 18 0 0 1 18-18z" fill="#fff" stroke="#d2d2d7" stroke-width="2"/><path d="M356 112v156" stroke="#d2d2d7" stroke-width="2" stroke-dasharray="5 7"/><use href="#face" x="112" y="142" width="84" height="91"/><path d="M212 190h22m-8-8l8 8-8 8" fill="none" stroke="#6e6e73" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><use href="#item" x="250" y="160" width="82" height="60"/><text x="427" y="158" text-anchor="middle" font-size="20" font-weight="700" fill="#1d1d1f">사용권</text><use href="#ok" x="403" y="176" width="48" height="48"/><text x="427" y="252" text-anchor="middle" font-size="15" fill="#6e6e73">구매 확인됨</text></svg>
+<div><h3><small>4단계</small>사용 권리가 생깁니다</h3><dl><dt>고객이 보는 것</dt><dd>구매한 아이템을 내려받을 수 있게 됩니다.</dd><dt>화면 뒤에서 하는 일</dt><dd>누가 무엇을 샀는지 장부에 기록합니다. 다운로드 주소는 이 장부에 권리가 있는 회원에게만 만들어 줍니다.</dd></dl><button type="button" class="go">다음: 앱 사용 →</button></div></div>
+
+<div class="step" id="s5" role="tabpanel" aria-labelledby="t5">
+<svg class="scene" viewBox="0 0 560 380" role="img" aria-label="캐릭터가 구매한 왕관을 쓰고 방송하는 그림"><rect x="70" y="40" width="420" height="272" rx="20" fill="#1d1d1f"/><rect x="84" y="54" width="392" height="244" rx="10" fill="#dfe6ff"/><circle cx="150" cy="118" r="26" fill="#fff" opacity=".65"/><circle cx="418" cy="104" r="16" fill="#fff" opacity=".65"/><path d="M176 298c6-44 44-62 104-62s98 18 104 62z" fill="#7284f0"/><use href="#face" x="205" y="104" width="150" height="162"/><use href="#item" x="236" y="66" width="88" height="64"/><rect x="100" y="70" width="64" height="26" rx="13" fill="#e30f2d"/><text x="132" y="88" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">방송 중</text><path d="M244 312h72l8 28h-88z" fill="#b8b8be"/><rect x="200" y="338" width="160" height="10" rx="5" fill="#86868b"/></svg>
+<div><h3><small>5단계</small>앱에서 씁니다</h3><dl><dt>고객이 하는 일</dt><dd>멜리고 앱에서 구매한 아이템을 방송에 씁니다.</dd><dt>화면 뒤에서 하는 일</dt><dd>스토어에서 생긴 사용 권리가 제작자 배포 시스템을 거쳐 앱으로 전달됩니다.</dd></dl><button type="button" class="go">처음부터 다시 보기</button></div></div>
+</section>
+
+<section class="wrap" id="if"><h2>이런 일이 생기면?</h2>
+<p class="sub">가장 신경 쓴 부분입니다. 돈, 구매 권리, 개인정보에서 사고가 날 수 있는 상황을 먼저 정하고 막을 방법을 만들었습니다.</p>
+<ul class="if">
+<li><small>돈</small><h3>결제된 금액이 주문 금액과 다르면?</h3><p>서버가 두 금액을 비교해 다르면 다운로드를 열지 않습니다.</p></li>
+<li><small>돈</small><h3>돈은 나갔는데 주문이 안 됐다면?</h3><p>묻히지 않도록 따로 표시해 둡니다. 담당자가 확인하고 처리합니다.</p></li>
+<li><small>구매 권리</small><h3>사지 않은 사람이 내려받으려 하면?</h3><p>구매 기록이 없는 계정에는 다운로드를 거부합니다.</p></li>
+<li><small>개인정보</small><h3>관리자가 회원 정보를 보려 하면?</h3><p>본인 확인을 한 번 더 거쳐야 합니다. 볼 수 있는 양에 한도가 있고, 누가 봤는지 기록이 남습니다.</p></li>
+<li><small>개인정보</small><h3>관리자가 비밀번호를 초기화하면?</h3><p>예전에 로그인된 기기도 함께 로그아웃됩니다. 처리 도중 서버가 멈춰도 옛 로그인이 살아남지 않습니다.</p></li>
+<li><small>옛 쇼핑몰 자료</small><h3>자료를 옮기다 하나라도 안 맞으면?</h3><p>일곱 단계로 검사해 하나라도 틀리면 옮길 파일을 만들지 않습니다. 기존 파일도 건드리지 않습니다.</p></li>
+</ul></section>
+
+<section class="wrap" id="five"><h2>다섯 시스템이 나눠 맡습니다</h2>
+<p class="sub">맡은 일이 서로 달라 시스템을 나눠 설계했습니다. 쇼핑몰 건물에 빗대면 이렇습니다.</p>
+<ul class="five">
+<li><h3>매장<small>멜리고 스토어</small></h3><p>상품을 진열하고 결제를 받습니다. 주문, 회원, 정산을 관리하는 직원용 화면도 있습니다.</p><a href="../#p1" aria-label="멜리고 스토어 기술 내용">기술 내용 →</a></li>
+<li><h3>출입증<small>멜리고 계정</small></h3><p>누구인지 확인합니다. 출입증 하나로 스토어와 앱을 함께 씁니다.</p><a href="../#p2" aria-label="멜리고 계정 기술 내용">기술 내용 →</a></li>
+<li><h3>납품 창구<small>Connect 연동</small></h3><p>제작자가 만든 에셋을 매장으로 들여오고, 팔린 에셋의 사용 권리를 앱 쪽으로 이어 줍니다.</p><a href="../#p3" aria-label="Connect 연동 기술 내용">기술 내용 →</a></li>
+<li><h3>이삿짐센터<small>이관 도구</small></h3><p>옛 쇼핑몰의 회원, 주문, 상품을 새 매장으로 옮깁니다. 운영 중인 서버에는 접속하지 않고 파일만 읽습니다.</p><a href="../#p4" aria-label="이관 도구 기술 내용">기술 내용 →</a></li>
+<li><h3>건물 관리<small>운영 인프라</small></h3><p>새 버전은 시험용 서버에서 먼저 확인한 뒤에만 실제 서버에 올립니다. 백업과 복원도 맡습니다.</p><a href="../#p5" aria-label="운영 인프라 기술 내용">기술 내용 →</a></li>
+</ul></section>
+
+<section class="wrap" id="who"><h2>규칙은 사람이, 구현은 AI가</h2>
+<p class="sub">혼자 기획하고 설계하고 검증했습니다. 코드는 AI 에이전트에게 맡겼습니다.</p>
+<div class="who"><div class="me"><h3>전우석이 한 일</h3><ul><li>업무 규칙을 정했습니다.</li><li>시스템끼리 주고받는 약속을 정했습니다.</li><li>무엇을 통과해야 완료인지 검증 기준을 정했습니다.</li></ul></div>
+<div><h3>AI 에이전트가 한 일</h3><ul><li>정해진 규칙과 약속대로 구현했습니다.</li><li>Claude Code, Codex, Gemini 세 가지를 썼습니다.</li></ul></div></div>
+<p class="now"><b>지금 어디까지 왔나요?</b> 출시 전입니다. 개발용 컴퓨터와 시험용 서버에서 확인했고, 실제 고객에게 판매한 실적은 아직 없습니다. 제작자 배포 시스템 본체는 다른 담당자가 개발합니다.</p></section>
+</main>
+
+<footer class="end"><div class="wrap"><h2>더 자세히 보고 싶다면</h2>
+<p><a class="pill" href="../">기술 내용 전체 보기</a><a href="../pdfs/meligo-asset-store-portfolio.pdf" download="전우석_멜리고_에셋스토어_포트폴리오.pdf">포트폴리오 PDF 받기</a></p>
+<small>출시 전 비공개 프로젝트라 실제 화면과 서비스 주소는 공개하지 않습니다. 그림은 이해를 돕기 위해 그린 것입니다.<br>전우석 · jeonking@gmail.com</small></div></footer>
+
+<script>
+{
+  document.documentElement.classList.add('js');
+  const tabs = [...document.querySelectorAll('.tabs button')], steps = [...document.querySelectorAll('.step')];
+  const show = (n, focus) => {
+    tabs.forEach((t, i) => { t.setAttribute('aria-selected', i === n); t.tabIndex = i === n ? 0 : -1; t.classList.toggle('done', i <= n); steps[i].hidden = i !== n; });
+    if (focus) tabs[n].focus({ preventScroll: true });
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => show(i));
+    t.addEventListener('keydown', ev => {
+      const to = { ArrowRight: (i + 1) % 5, ArrowLeft: (i + 4) % 5, Home: 0, End: 4 }[ev.key];
+      if (to !== undefined) { ev.preventDefault(); show(to, true); }
+    });
+    steps[i].querySelector('.go').addEventListener('click', () => {
+      show((i + 1) % 5, true);
+      const bar = tabs[0].parentElement; // 휴대폰에서 다음 그림이 화면 위로 벗어나지 않게 합니다.
+      if (bar.getBoundingClientRect().top < 0) bar.scrollIntoView();
+    });
+  });
+  show(0);
+}
+</script>
+</body>
+</html>
