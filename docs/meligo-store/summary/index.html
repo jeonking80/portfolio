@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>멜리고 에셋 스토어 프로젝트 요약 — 전우석</title>
-<meta name="description" content="버추얼 유튜버가 방송 아이템을 사고 멜리고 앱에서 쓰기까지, 스토어 뒤에서 일어나는 일을 쉬운 말로 정리했습니다.">
+<meta name="description" content="웹에서 산 방송 아이템을 멜리고 앱에서 쓰기까지, 스토어 뒤에서 일어나는 일을 쉬운 말로 정리했습니다.">
 <link rel="preload" href="pretendard-subset.woff2" as="font" type="font/woff2" crossorigin>
 <!-- 글자를 고치면 글꼴도 다시 만드세요: pyftsubset PretendardVariable.ttf --text-file=index.html --flavor=woff2 --layout-features='*' --output-file=pretendard-subset.woff2 -->
 <style>
@@ -30,6 +30,14 @@ section{padding-top:136px}
 .hero h1{max-width:900px;margin-top:12px;font-size:clamp(38px,6.2vw,76px);line-height:1.12}
 .eyebrow{font-size:19px;font-weight:600}
 .hero .sub{margin-top:26px;font-size:21px;color:var(--body)}
+/* 웹에서 앱으로 이어지는 띠 */
+.link{display:grid;grid-template-columns:minmax(0,1fr) 220px minmax(0,1fr);align-items:center;max-width:860px;margin-top:36px}
+.link div{padding:18px 24px;border-radius:18px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+.link div:last-child{background:var(--fill);color:#fff}
+.link small{display:block;font-size:15px;font-weight:500;opacity:.8}.link b{font-size:22px;letter-spacing:-.03em}
+.link p{position:relative;padding-bottom:16px;color:var(--blue);font-size:15px;font-weight:600;line-height:1.4;text-align:center}
+.link p:before{content:"";position:absolute;left:14px;right:16px;bottom:4px;height:2px;background:var(--fill)}
+.link p:after{content:"";position:absolute;right:16px;bottom:0;width:10px;height:10px;border:solid var(--fill);border-width:2px 2px 0 0;transform:rotate(45deg)}
 .words{display:flex;flex-wrap:wrap;gap:14px 44px;margin-top:34px;padding-top:26px;border-top:1px solid var(--line);font-size:16px}
 .words div{flex:1 1 260px}.words dt{font-weight:700}.words dd{color:var(--mute)}
 
@@ -125,7 +133,10 @@ section{padding-top:88px}
 .step h3{font-size:28px}.step dd{font-size:18px}
 .if,.who{grid-template-columns:1fr;gap:14px;margin-top:34px}.if li,.who div{padding:26px 24px}.if h3{font-size:22px}.now{padding:22px 24px}
 .in{padding:26px 16px 28px}
-.shot{border-radius:16px}.hero .shot{margin-top:34px}#assets .shot,.desk{margin-top:32px}
+.shot{border-radius:16px}.hero .shot{margin-top:34px}
+.link{grid-template-columns:1fr;margin-top:28px}.link div{padding:14px 20px}.link b{font-size:20px}
+.link p{margin-left:20px;padding:14px 0 14px 26px;text-align:left}.link p br{display:none}
+.link p:before{left:5px;right:auto;top:6px;bottom:7px;width:2px;height:auto}.link p:after{left:1px;right:auto;bottom:7px;transform:rotate(135deg)}#assets .shot,.desk{margin-top:32px}
 .step .shot{max-width:320px;margin-inline:auto}
 .zoom>div{padding-inline:0}.zoom img{flex:none;max-width:none;max-height:none;width:max(100vw,900px);height:auto;border-radius:0}.key{grid-template-columns:1fr;gap:16px}.tech div{grid-template-columns:96px minmax(0,1fr)}
 .end{margin-top:88px;padding-block:56px}
@@ -143,8 +154,9 @@ section{padding-top:88px}
 
 <header class="hero"><div class="wrap">
 <p class="eyebrow">프로젝트 요약</p>
-<h1>방송 아이템을 사면, 앱에서 쓸 수 있게.</h1>
-<p class="sub">버추얼 유튜버가 방송에 쓸 아이템을 사는 온라인 스토어입니다. 결제가 끝나면 그 아이템을 쓸 권리가 멜리고 앱으로 전달됩니다.</p>
+<h1>웹에서 사면,<br>앱에서 바로 사용.</h1>
+<p class="sub">버추얼 유튜버가 방송에 쓸 아이템을 사는 온라인 스토어입니다. 웹의 구매와 결제가 앱의 다운로드까지 이어지도록 만들었습니다.</p>
+<div class="link"><div><small>웹 스토어</small><b>구매 · 결제</b></div><p>같은 계정으로 <br>사용 권리 전달</p><div><small>멜리고 앱</small><b>자동 다운로드 · 사용</b></div></div>
 <a class="shot" href="img/home.webp" aria-label="스토어 첫 화면. 방송 맵 신작 소개와 분야별 에셋 찾기 크게 보기"><picture><img src="img/home.webp" width="1254" height="846" alt="스토어 첫 화면. 방송 맵 신작 소개와 분야별 에셋 찾기"></picture></a>
 <p class="note">화면 속 상품은 시연용 예시입니다. 실제 판매하는 에셋 이미지가 아닙니다.</p>
 <dl class="words"><div><dt>버추얼 유튜버</dt><dd>얼굴 대신 캐릭터 모습으로 방송하는 사람</dd></div><div><dt>에셋</dt><dd>방송에 쓰는 3D 배경, 소품, 효과 같은 디지털 상품</dd></div><div><dt>멜리고 앱</dt><dd>사람의 움직임을 캐릭터에 옮겨 주는 프로그램. 회사에서 서비스 중</dd></div></dl>
