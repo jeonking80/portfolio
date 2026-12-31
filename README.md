@@ -3,11 +3,9 @@
 인프라 · 품질 · 창고 · 설비 · 해외영업 업무의 사고를 방화벽·DB·서버 구조로 막도록 설계·검증한 전우석 포트폴리오 허브입니다.
 현장 업무 규칙과 검증 기준을 직접 정의하고, AI 도구로 구현한 뒤 정상 흐름과 실패 시나리오를 테스트했습니다.
 
-- **온라인 포트폴리오:** <https://jeonking80.github.io/portfolio/>
 - **AI 에이전트 개발·업무 자동화 사례:** [온라인 페이지](https://jeonking80.github.io/portfolio/ai-agent-cases/) · [`ai-agent-cases.pdf`](./docs/pdfs/ai-agent-cases.pdf)
-- **포트폴리오 PDF:** [`enterprise-field-systems-portfolio.pdf`](./docs/pdfs/enterprise-field-systems-portfolio.pdf)
+- **멜리고 에셋 스토어 구축 (현재 회사 진행 프로젝트):** [`meligo-asset-store-portfolio.pdf`](./docs/meligo-store/pdfs/meligo-asset-store-portfolio.pdf)
 - **산업별 AI·시스템 데모 포트폴리오:** [`ai-system-demo-hub.pdf`](./docs/pdfs/ai-system-demo-hub.pdf)
-- **스마트배차 포트폴리오:** [온라인 페이지](https://jeonking80.github.io/portfolio/smart-dispatch/) · [`smart-dispatch-portfolio.pdf`](./docs/smart-dispatch/pdfs/smart-dispatch-portfolio.pdf)
 
 | 프로젝트 | 대상 사용자 | 무엇을 하는 시스템인가 | 핵심 초점 | 상세 내용 | 시연 · 저장소 |
 | --- | --- | --- | --- | --- | --- |
