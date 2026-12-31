@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IT Ops Lab — 전우석</title>
+<meta name="description" content="회사 전산망을 PC 한 대에 가상으로 만들고, 망 분리·권한 관리·장애 진단·백업과 복구를 자동화한 운영 시스템">
+<link rel="preload" href="../pretendard-subset.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<!-- 자동 생성 파일입니다. src/ai-system-demo-hub/ 의 원본을 고친 뒤 build_web.mjs 를 실행하세요. -->
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-pdf" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2.8H7A2.2 2.2 0 0 0 4.8 5v14A2.2 2.2 0 0 0 7 21.2h10a2.2 2.2 0 0 0 2.2-2.2V8z"/><path d="M14 2.8V8h5.2"/></g><text x="12" y="17.3" text-anchor="middle" font-size="6.2" font-weight="800" letter-spacing="0" fill="currentColor">PDF</text></symbol><symbol id="i-play" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.2"/></g><path d="M10 8.3v7.4l6-3.7z" fill="currentColor"/></symbol><symbol id="i-web" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.2"/><path d="M2.8 12h18.4M12 2.8c5 5.2 5 13.2 0 18.4-5-5.2-5-13.2 0-18.4z"/></g></symbol><symbol id="i-github" viewBox="0 0 16 16"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></symbol></svg>
+<nav class="crumb" aria-label="현재 위치"><ol><li><a href="../">산업별 AI·시스템 데모 포트폴리오</a></li><li><a href="../enterprise/">기업·현장 시스템</a></li><li><span aria-current="page">IT Ops Lab</span></li></ol></nav>
+<div class="page"><header class="top"><p class="sector"><b>01-1</b>기업·현장 시스템</p><h1 class="name">IT Ops Lab</h1>
+<p class="lead">회사 전산망을 PC 한 대에 가상으로 만들고, <b>망 분리·권한 관리·장애 진단·백업과 복구</b>를 자동화한 운영 시스템</p>
+<p class="meta"><span><b>사용자</b>전산 담당자</span><span><b>기간</b>2026.12</span></p>
+<div class="links"><a href="../../pdfs/it-ops-lab.pdf" download="전우석_IT_Ops_Lab_포트폴리오.pdf"><svg class="i" aria-hidden="true"><use href="#i-pdf"/></svg>개별 PDF</a><a href="https://drive.google.com/file/d/1wzD9gonIddTuNBe6FIL3fSaOJjJyzUu7/view?usp=drivesdk" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg>시연 영상</a><a href="https://github.com/jeonking80/corp-it-ops-lab" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a></div>
+<dl class="figs"><div><dt>구역 간 통신 시험<small>허용 43건, 차단 24건 모두 일치</small></dt><dd>67 / 67</dd></div><div><dt>공유폴더 권한 불일치<small>공유폴더 7개를 기준 파일과 비교</small></dt><dd>0건</dd></div><div><dt>스크립트 테스트<small>Pester로 코드 단위 시험</small></dt><dd>86 / 86</dd></div><div><dt>장애 진단·복구·재확인<small>화면 캡처 대기 시간은 제외</small></dt><dd>약 14.7초</dd></div></dl></header>
+<div class="shell"><nav class="side" aria-label="이 페이지의 내용"><ul><li><a href="#s1">왜 만들었나</a></li><li><a href="#s2">실제 화면</a></li><li><a href="#s3">시스템 구조</a></li><li><a href="#s4">어떤 기술을 어떻게 활용했나</a></li><li><a href="#s5">찾아서 고친 문제</a></li><li><a href="#s6">검증 결과</a></li><li><a href="#s7">본인 역할 · 한계</a></li></ul></nav>
+<main><section class="block" id="s1"><div class="bh"><h2>왜 만들었나</h2><p>"공유폴더가 안 열려요" 한마디로 시작되는 장애</p></div><div class="pair"><div><h3>지금의 문제</h3><ul class="list"><li><b>알기 어려운 원인:</b> 오류 창만 봐서는 통신 문제인지 권한 문제인지 구분되지 않습니다.</li><li><b>위험한 응급조치:</b> 급하다고 권한을 모두에게 열면 기밀 폴더까지 노출될 수 있습니다.</li><li><b>해 보지 않은 복구:</b> 백업이 있어도 정말 복구되는지, 얼마나 걸리는지 모릅니다.</li></ul></div><div class="good"><h3>IT Ops Lab의 해결 방법</h3><ul class="list"><li><b>단계별 자동 진단:</b> 통신부터 폴더 권한까지 차례로 점검해 막힌 단계를 알려 줍니다.</li><li><b>빠진 권한만 복구:</b> 필요한 권한만 되돌리고, 기밀 폴더가 계속 막혀 있는지도 확인합니다.</li><li><b>실제로 해 본 복구:</b> 파일·DB·방화벽을 일부러 망가뜨린 뒤 복구하고 시간을 쟀습니다.</li></ul></div></div></section>
+<section class="block" id="s2"><div class="bh"><h2>실제 화면</h2><p>가상 환경에서 시험한 기록을 포털에서 재생한 화면</p></div><div class="shots"><figure class="wide"><a href="../img/it-ops-lab-1.webp" aria-label="공유폴더 장애 진단 크게 보기"><img src="../img/it-ops-lab-1.webp" width="1500" height="1084" alt="공유폴더 장애 진단 화면" loading="lazy" decoding="async"></a><figcaption><b>공유폴더 장애 진단</b>통신 단계는 모두 정상이고 마지막 폴더 열람에서 막혔습니다. 약 4초 만에 원인을 권한 문제로 좁히고, 다음에 할 일을 안내합니다.</figcaption></figure><figure><a href="../img/it-ops-lab-2.webp" aria-label="복구 후 이중 확인 크게 보기"><img src="../img/it-ops-lab-2.webp" width="1100" height="398" alt="복구 후 이중 확인 화면" loading="lazy" decoding="async"></a><figcaption><b>복구 후 이중 확인</b>배포 도면은 열리고, 원본 도면은 계속 차단됩니다.</figcaption></figure><figure><a href="../img/it-ops-lab-3.webp" aria-label="과도한 권한 차단 크게 보기"><img src="../img/it-ops-lab-3.webp" width="1100" height="423" alt="과도한 권한 차단 화면" loading="lazy" decoding="async"></a><figcaption><b>과도한 권한 차단</b>입사 처리로 최고 관리자 권한을 주려 하면 실행 전에 막습니다.</figcaption></figure></div></section>
+<section class="block" id="s3"><div class="bh"><h2>시스템 구조</h2><p>PC 한 대 · Windows 11 Pro · Hyper-V 가상 서버 8대</p></div><div class="flow" tabindex="0" role="group" aria-label="시스템 구조 그림"><svg viewBox="0 0 1000 336">
+<defs><marker id="f1a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"></path></marker></defs>
+<rect x="2" y="4" width="226" height="274" rx="9" fill="#172554"></rect>
+<text x="115" y="33" font-size="17" font-weight="700" text-anchor="middle" fill="#fff">운영 포털</text>
+<g fill="#24386f"><rect x="16" y="46" width="198" height="50" rx="7"></rect><rect x="16" y="103" width="198" height="50" rx="7"></rect><rect x="16" y="160" width="198" height="50" rx="7"></rect><rect x="16" y="217" width="198" height="50" rx="7"></rect></g>
+<g font-size="14.5" font-weight="700" text-anchor="middle" fill="#fff"><text x="115" y="67">웹 화면</text><text x="115" y="124">FastAPI 서버</text><text x="115" y="181">변경 전 확인</text><text x="115" y="238">실시간 로그 (SSE)</text></g>
+<g font-size="13" text-anchor="middle" fill="#bfdbfe"><text x="115" y="86">관제 · 계정 · 진단 · 백업 · 복구</text><text x="115" y="143">기능별 API 27개</text><text x="115" y="200">승인한 작업만 실행</text><text x="115" y="257">진행 상황을 바로 표시</text></g>
+<g stroke="#475569" stroke-width="1.8" fill="none"><path d="M230 38H354" marker-end="url(#f1a)"></path><path d="M230 180H354" marker-end="url(#f1a)"></path></g>
+<g font-size="13.5" text-anchor="middle" fill="#1e293b"><text x="291" y="29" font-weight="700">SSH</text><text x="291" y="57" font-size="13">방화벽 · 감시 서버</text><text x="291" y="154" font-weight="700">PowerShell</text><text x="291" y="171" font-weight="700">Direct</text><text x="291" y="199" font-size="13">Windows 서버 · PC</text></g>
+<rect x="358" y="4" width="640" height="66" rx="9" fill="#1d4ed8"></rect>
+<text x="678" y="31" font-size="17" font-weight="700" text-anchor="middle" fill="#fff">방화벽 OPNsense</text><text x="678" y="54" font-size="14" text-anchor="middle" fill="#dbeafe">구역 사이의 모든 통신을 검사하고, 규칙 54개로 허용한 통신만 통과</text>
+<g stroke="#475569" stroke-width="1.6"><path d="M433 70V86M596 70V86M759 70V86M923 70V86M433 170V186M596 170V186M759 170V186M923 170V186"></path></g>
+<g stroke-width="1.5"><g fill="#eff6ff" stroke="#1d4ed8"><rect x="358" y="86" width="150" height="84" rx="8"></rect><rect x="521" y="86" width="150" height="84" rx="8"></rect><rect x="684" y="86" width="150" height="84" rx="8"></rect><rect x="848" y="86" width="150" height="84" rx="8"></rect></g>
+<g fill="#fff" stroke="#94a3b8"><rect x="358" y="186" width="150" height="92" rx="8"></rect><rect x="521" y="186" width="150" height="92" rx="8"></rect><rect x="684" y="186" width="150" height="92" rx="8"></rect><rect x="848" y="186" width="150" height="92" rx="8"></rect></g></g>
+<g font-size="15" font-weight="700" text-anchor="middle"><text x="433" y="109">서버 구역</text><text x="596" y="109">DB 구역</text><text x="759" y="109">관리 구역</text><text x="923" y="109">사무 구역</text><text x="433" y="209">현장 설비 구역</text><text x="596" y="209">창고 구역</text><text x="759" y="209">방문객 와이파이</text><text x="923" y="209">외근 VPN</text></g>
+<g font-size="13.2" text-anchor="middle" fill="#334155"><text x="433" y="133">Active Directory</text><text x="433" y="153">파일 서버</text><text x="596" y="133">SQL Server 2022</text><text x="596" y="153">서버 구역만 접속</text><text x="759" y="133">백업 서버</text><text x="759" y="153">Uptime Kuma 감시</text><text x="923" y="133">직원 PC</text><text x="923" y="153">DB 직접 접속 차단</text>
+<text x="433" y="236">설비 통신 (OPC UA)</text><text x="433" y="258">인터넷 차단</text><text x="596" y="236">재고 단말</text><text x="596" y="258">인터넷 차단</text><text x="759" y="236">인터넷만 허용</text><text x="759" y="258">사내망 차단</text><text x="923" y="236">WireGuard</text><text x="923" y="258">허용한 곳만 접속</text></g>
+<rect x="2" y="292" width="996" height="40" rx="8" fill="#ecfdf5" stroke="#0b6b3f" stroke-width="1.4"></rect><text x="500" y="317" font-size="14.5" text-anchor="middle" fill="#14532d"><tspan font-weight="700">분리된 백업</tspan>  백업 서버는 회사 도메인에 가입하지 않고, 파일·권한·DB 백업을 직접 가져와 따로 보관합니다.</text>
+</svg></div><p class="swipe">그림을 옆으로 밀면 이어서 볼 수 있습니다.</p></section>
+<section class="block" id="s4"><div class="bh"><h2>어떤 기술을 어떻게 활용했나</h2><p>기술마다 맡긴 일과 그 이유</p></div><table class="n3"><thead><tr><th scope="col">기술</th><th scope="col">활용한 방법</th><th scope="col">이유와 효과</th></tr></thead><tbody><tr><td data-h="기술">OPNsense · VLAN · WireGuard</td><td data-h="활용한 방법">8개 구역과 방화벽 규칙 54개를 Python 스크립트로 설정</td><td data-h="이유와 효과">기본은 차단하고 업무에 필요한 통신만 허용</td></tr><tr><td data-h="기술">Hyper-V · PowerShell Direct</td><td data-h="활용한 방법">가상 서버를 스크립트로 만들고, 호스트에서 직접 명령 실행</td><td data-h="이유와 효과">네트워크가 끊긴 서버도 점검하고 복구 가능</td></tr><tr><td data-h="기술">Active Directory · GPO</td><td data-h="활용한 방법">부서 그룹으로 권한을 주고 입사·전배·퇴사를 자동 처리</td><td data-h="이유와 효과">부서를 옮기면 이전 권한을 자동으로 회수</td></tr><tr><td data-h="기술">SMB · NTFS 권한 · 감사 로그</td><td data-h="활용한 방법">공유폴더 7개의 실제 권한을 기준 파일과 자동 비교</td><td data-h="이유와 효과">공유 권한과 파일 권한 중 어느 쪽이 빠졌는지 구분</td></tr><tr><td data-h="기술">PowerShell 진단 스크립트</td><td data-h="활용한 방법">IP, 게이트웨이, 이름 해석, 445 포트, 폴더 열람 순 점검</td><td data-h="이유와 효과">원인을 종료 코드로 구분해 포털이 다음 조치를 안내</td></tr><tr><td data-h="기술">Robocopy · icacls · SQL Server</td><td data-h="활용한 방법">백업 서버가 파일, 폴더 권한, DB 백업을 가져와 보관</td><td data-h="이유와 효과">DB 백업은 <code>VERIFYONLY</code>와 SHA-256으로 손상 확인</td></tr><tr><td data-h="기술">Uptime Kuma · Docker</td><td data-h="활용한 방법">서버와 서비스 7개 항목을 감시하고 이상이 있으면 알림 전송</td><td data-h="이유와 효과">방화벽 장애 훈련에서 알림이 실제로 오는 것을 확인</td></tr><tr><td data-h="기술">FastAPI · JavaScript · SSE</td><td data-h="활용한 방법">흩어진 스크립트를 웹 화면 하나에서 실행</td><td data-h="이유와 효과">명령어를 몰라도 확인 창을 거쳐 실행하고 진행 로그 확인</td></tr><tr><td data-h="기술">Pester · GitHub Actions · gitleaks</td><td data-h="활용한 방법">코드를 올릴 때마다 스크립트 테스트와 비밀 정보 검사 실행</td><td data-h="이유와 효과">고친 문제의 재발이나 비밀번호 노출을 바로 발견</td></tr></tbody></table></section>
+<section class="block" id="s5"><div class="bh"><h2>찾아서 고친 문제</h2><p>실제 구축과 교차 검수에서 발견</p></div><div class="cards c3 fix"><div><h3>방화벽이 규칙을 무시함</h3><p><b>원인</b> OPNsense 26.7에서는 이전 형식으로 만든 규칙이 적용되지 않았습니다.</p><p><b>해결</b> 새 형식으로 만들도록 바꾸고 구역 간 통신을 다시 시험했습니다.</p></div><div><h3>꺼진 서비스도 '차단 성공'</h3><p><b>원인</b> 시험 스크립트가 서비스의 연결 거절과 방화벽 차단을 구분하지 않았습니다.</p><p><b>해결</b> 연결 거절은 따로 기록하고 실패로 처리했습니다.</p></div><div><h3>백업 계정의 디스크 점검 거부</h3><p><b>원인</b> 처음 쓴 WMI 조회에는 더 높은 권한이 필요했습니다.</p><p><b>해결</b> 권한을 넓히는 대신 조회 방법을 .NET <code>DriveInfo</code>로 바꿨습니다.</p></div></div></section>
+<section class="block" id="s6"><div class="bh"><h2>검증 결과</h2><p>2026년 12월 18일, 가상 서버를 실제로 켜고 측정</p></div><table class="n4"><thead><tr><th scope="col">일부러 만든 장애</th><th scope="col">복구에 쓴 기술</th><th scope="col">걸린 시간 / 목표</th><th scope="col">복구 후 확인</th></tr></thead><tbody><tr><td data-h="일부러 만든 장애">도면 파일 삭제, 폴더 권한 훼손</td><td data-h="복구에 쓴 기술">Robocopy 백업본, <code>icacls</code> 권한 복원</td><td data-h="걸린 시간 / 목표"><b>11.8초</b> / 30분</td><td data-h="복구 후 확인">파일 해시와 폴더 권한 일치</td></tr><tr><td data-h="일부러 만든 장애">DB 테이블 삭제</td><td data-h="복구에 쓴 기술">SHA-256 검사 후 SQL Server 복원</td><td data-h="걸린 시간 / 목표"><b>9.3초</b> / 45분</td><td data-h="복구 후 확인">데이터 일치, 다른 서버에서 조회 성공</td></tr><tr><td data-h="일부러 만든 장애">방화벽에 잘못된 차단 규칙 추가</td><td data-h="복구에 쓴 기술">OPNsense 직전 설정 파일로 되돌리기</td><td data-h="걸린 시간 / 목표"><b>2분 29초</b> / 15분</td><td data-h="복구 후 확인">설정 해시 일치, 직원 PC 접속 정상</td></tr></tbody></table></section>
+<section class="block" id="s7"><div class="two"><div><div class="bh"><h2>본인 역할</h2><p>AI 코딩 에이전트 협업</p></div><ul class="list"><li><b>기획과 범위:</b> 사내 전산 업무를 주제로 기획안을 준비하고, PC 한 대에서 실제로 돌려 보는 범위로 정했습니다.</li><li><b>AI 역할 분담:</b> 구현·시험·문서 작성에 AI 에이전트를 활용했고, 구현과 검수를 서로 다른 AI에 맡겼습니다.</li><li><b>복구 기준:</b> 모두에게 권한을 여는 AI의 대안은 제외하고, 빠진 권한 1건만 되돌리는 방법을 택했습니다.</li></ul></div><div><div class="bh"><h2>범위와 한계</h2><p>가상 환경에서 만든 시연용 시스템</p></div><ul class="list"><li>PC 한 대의 가상 환경이며 실제 회사에서 운영한 실적은 없습니다.</li><li>시험 데이터가 작아, 실제 환경에서는 복구가 더 오래 걸릴 수 있습니다.</li><li>방화벽과 Active Directory 서버의 이중화는 구성하지 않았습니다.</li><li>현장 설비·창고·방문객 구역은 가상 서버 1대의 구역을 바꿔 가며 시험했습니다.</li></ul></div></div></section></main></div>
+<nav class="pager" aria-label="다른 프로젝트"><a class="prev" href="../"><small>← 이전</small>전체 목록</a><a class="nxt" href="../qc-trace/"><small>다음 →</small>QC Trace</a></nav></div>
+<dialog aria-label="화면 크게 보기"><button type="button" aria-label="닫기">✕</button><div><img alt=""></div></dialog>
+<script>
+{
+  // 지금 읽는 항목을 목록에 표시합니다. 화면 위쪽 20% 선까지 올라온 마지막 항목이 기준입니다.
+  const bar = document.querySelector('.side');
+  const tabs = [...bar.querySelectorAll('a')].map(a => [a, document.querySelector(a.hash)]);
+  let last;
+  const mark = () => {
+    const end = scrollY + innerHeight >= document.documentElement.scrollHeight - 4;
+    const [now] = end ? tabs.at(-1) : tabs.findLast(([, s]) => s.getBoundingClientRect().top <= innerHeight * .2) || [];
+    if (now === last) return;
+    last?.removeAttribute('aria-current');
+    now?.setAttribute('aria-current', 'true');
+    if (now) { const a = now.getBoundingClientRect(), b = bar.getBoundingClientRect(); bar.scrollLeft += a.left - b.left - (b.width - a.width) / 2; }
+    last = now;
+  };
+  addEventListener('scroll', mark, { passive: true });
+  addEventListener('resize', mark);
+  mark();
+  // 화면 사진을 누르면 크게 보여 줍니다.
+  const box = document.querySelector('dialog'), big = box.querySelector('img');
+  for (const a of document.querySelectorAll('.shots a')) a.addEventListener('click', ev => {
+    if (ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
+    ev.preventDefault(); big.src = a.href; big.alt = a.firstChild.alt; box.showModal();
+  });
+  box.addEventListener('click', ev => { if (ev.target !== big) box.close(); });
+}
+</script>
+</body>
+</html>

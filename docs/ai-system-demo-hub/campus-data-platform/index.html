@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Campus Data Platform — 전우석</title>
+<meta name="description" content="4개 부서에 흩어진 데이터를 매일 자동으로 모으고 검증해, 취업률 공시와 국고사업 성과 보고를 엑셀 수작업 없이 운영하는 플랫폼">
+<link rel="preload" href="../pretendard-subset.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<!-- 자동 생성 파일입니다. src/ai-system-demo-hub/ 의 원본을 고친 뒤 build_web.mjs 를 실행하세요. -->
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-pdf" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2.8H7A2.2 2.2 0 0 0 4.8 5v14A2.2 2.2 0 0 0 7 21.2h10a2.2 2.2 0 0 0 2.2-2.2V8z"/><path d="M14 2.8V8h5.2"/></g><text x="12" y="17.3" text-anchor="middle" font-size="6.2" font-weight="800" letter-spacing="0" fill="currentColor">PDF</text></symbol><symbol id="i-play" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.2"/></g><path d="M10 8.3v7.4l6-3.7z" fill="currentColor"/></symbol><symbol id="i-web" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.2"/><path d="M2.8 12h18.4M12 2.8c5 5.2 5 13.2 0 18.4-5-5.2-5-13.2 0-18.4z"/></g></symbol><symbol id="i-github" viewBox="0 0 16 16"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></symbol></svg>
+<nav class="crumb" aria-label="현재 위치"><ol><li><a href="../">산업별 AI·시스템 데모 포트폴리오</a></li><li><span aria-current="page">Campus Data Platform</span></li></ol></nav>
+<div class="page"><header class="top"><p class="sector"><b>05</b>교육·데이터 플랫폼</p><h1 class="name">Campus Data Platform</h1>
+<p class="lead">4개 부서에 흩어진 데이터를 매일 자동으로 모으고 검증해, <b>취업률 공시와 국고사업 성과 보고</b>를 엑셀 수작업 없이 운영하는 플랫폼</p>
+<p class="meta"><span><b>사용자</b>기획처 · 산학협력단 · 취업지원팀 · 학과 교수 · 전산팀</span></p>
+<div class="links"><a href="../../pdfs/campus-data-platform.pdf" download="전우석_Campus_Data_Platform_포트폴리오.pdf"><svg class="i" aria-hidden="true"><use href="#i-pdf"/></svg>포트폴리오 PDF</a><a href="https://campus-data-platform-lac.vercel.app/" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-web"/></svg>공개 데모</a><a href="https://github.com/jeonking80/campus-data-platform" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-github"/></svg>GitHub 저장소</a><a href="https://drive.google.com/file/d/1ym655BTc4tasnIhEL9Ey5F22wg7_z7vK/view?usp=drivesdk" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg>시연 영상</a></div>
+<dl class="figs"><div><dt>지표 독립 검산 일치</dt><dd>15 / 15</dd></div><div><dt>권한 노출 · AI 숫자 환각</dt><dd>0건</dd></div><div><dt>웹 E2E·접근성 · CI 14/14</dt><dd>222건 통과</dd></div><div><dt>대시보드 응답 · 2대학×7역할</dt><dd>0.39초</dd></div></dl></header>
+<div class="shell"><nav class="side" aria-label="이 페이지의 내용"><ul><li><a href="#s1">왜 만들었나</a></li><li><a href="#s2">실제 화면</a></li><li><a href="#s3">어떻게 동작하나</a></li><li><a href="#s4">누가 어떻게 쓰나</a></li><li><a href="#s5">핵심 구현</a></li><li><a href="#s6">검증 결과</a></li><li><a href="#s7">다른 분야에 쓴다면 · 한계</a></li></ul></nav>
+<main><section class="block" id="s1"><div class="bh"><h2>왜 만들었나</h2><p>공시와 평가 때마다 반복되는 엑셀 취합</p></div><div class="pair"><div><h3>지금의 문제</h3><ul class="list"><li><b>부서별로 끊긴 데이터:</b> 학사, LMS, 취업, 산학 자료가 따로 있어 직원이 복사해 붙여 취합합니다.</li><li><b>맞지 않는 숫자:</b> 학번 누락, 중복 저장, 부서마다 다른 계산식 때문에 보고서 숫자가 어긋납니다.</li><li><b>늦은 목표 관리:</b> 연말 평가 직전에야 국고사업 목표 미달을 발견합니다.</li><li><b>개인정보 유출 위험:</b> 엑셀을 메일로 주고받아 누가 봤는지 추적할 수 없습니다.</li></ul></div><div class="good"><h3>플랫폼의 해결 방법</h3><ul class="list"><li><b>자동 수집과 오류 격리:</b> 4개 원천을 매일 모으고, 오류가 있는 행만 따로 분리합니다.</li><li><b>하나의 공식 계산식:</b> 15개 지표를 자동으로 계산하고 독립 검산으로 확인합니다.</li><li><b>조기 경보:</b> 목표의 80%에 못 미치면 ‘미달 주의’로, 협약 만료가 60일 안이면 따로 알립니다.</li><li><b>DB에서 막는 권한:</b> 대학과 역할별로 볼 수 있는 범위를 DB가 강제하고, 열람과 다운로드를 기록합니다.</li></ul></div></div></section>
+<section class="block" id="s2"><div class="bh"><h2>실제 화면</h2><p>모든 대학과 수치는 가상 데이터</p></div><div class="shots"><figure class="wide"><a href="../img/campus-data-platform-1.webp" aria-label="통합 대시보드 크게 보기"><img src="../img/campus-data-platform-1.webp" width="1600" height="890" alt="통합 대시보드 화면" loading="lazy" decoding="async"></a><figcaption><b>통합 대시보드</b>미달 주의와 만료 임박 경보, 8개 핵심 지표, 학과별 비교 차트를 한 화면에서 봅니다.</figcaption></figure><figure class="wide"><a href="../img/campus-data-platform-2.webp" aria-label="산학협력 성과 크게 보기"><img src="../img/campus-data-platform-2.webp" width="1600" height="890" alt="산학협력 성과 화면" loading="lazy" decoding="async"></a><figcaption><b>산학협력 성과</b>목표 대비 달성률을 정렬해 보고, 만료가 가까운 협약을 확인합니다.</figcaption></figure></div></section>
+<section class="block" id="s3"><div class="bh"><h2>어떻게 동작하나</h2><p>수집부터 검증형 AI까지 5단계</p></div><div class="flow" tabindex="0" role="group" aria-label="어떻게 동작하나 그림"><svg class="flow-svg" viewBox="0 0 740 166" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="f8arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+            </marker>
+          </defs>
+          <!-- Step 1 -->
+          <rect x="2" y="14" width="130" height="122" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+          <rect x="2" y="14" width="130" height="26" rx="8" fill="#0f172a"/>
+          <rect x="2" y="28" width="130" height="12" fill="#0f172a"/>
+          <text x="67" y="31" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="700">① 대학 원천 4종</text>
+          <text x="67" y="57" text-anchor="middle" fill="#0f172a" font-size="8.6" font-weight="700">학사 · 성적</text>
+          <text x="67" y="69" text-anchor="middle" fill="#475569" font-size="7.6">Oracle DB</text>
+          <text x="67" y="85" text-anchor="middle" fill="#0f172a" font-size="8.6" font-weight="700">LMS · 비교과</text>
+          <text x="67" y="97" text-anchor="middle" fill="#475569" font-size="7.6">PostgreSQL</text>
+          <text x="67" y="113" text-anchor="middle" fill="#0f172a" font-size="8.6" font-weight="700">취업 / 산학협력</text>
+          <text x="67" y="125" text-anchor="middle" fill="#475569" font-size="7.6">Laravel API · Excel</text>
+
+          <line x1="133" y1="75" x2="149" y2="75" stroke="#1d4ed8" stroke-width="2" marker-end="url(#f8arr)"/>
+
+          <!-- Step 2 -->
+          <rect x="153" y="14" width="130" height="122" rx="8" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2"/>
+          <rect x="153" y="14" width="130" height="26" rx="8" fill="#1d4ed8"/>
+          <rect x="153" y="28" width="130" height="12" fill="#1d4ed8"/>
+          <text x="218" y="31" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="700">② 수집 · 검증 · 격리</text>
+          <text x="218" y="59" text-anchor="middle" fill="#0f172a" font-size="8.5" font-weight="700">증분 수집 · 원본 보존</text>
+          <text x="218" y="72" text-anchor="middle" fill="#475569" font-size="7.6">Python · S3/SeaweedFS</text>
+          <text x="218" y="91" text-anchor="middle" fill="#0f172a" font-size="8.5" font-weight="700">정제 · 오류 행만 격리</text>
+          <text x="218" y="104" text-anchor="middle" fill="#475569" font-size="7.6">PySpark / Glue 5.0</text>
+          <text x="218" y="122" text-anchor="middle" fill="#1d4ed8" font-size="7.5" font-weight="700">입력 = 적재 + 격리 + 중복</text>
+
+          <line x1="284" y1="75" x2="300" y2="75" stroke="#1d4ed8" stroke-width="2" marker-end="url(#f8arr)"/>
+
+          <!-- Step 3 -->
+          <rect x="304" y="14" width="130" height="122" rx="8" fill="#ffffff" stroke="#7dd3fc" stroke-width="1.2"/>
+          <rect x="304" y="14" width="130" height="26" rx="8" fill="#0284c7"/>
+          <rect x="304" y="28" width="130" height="12" fill="#0284c7"/>
+          <text x="369" y="31" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="700">③ 지표 · 무중단 게시</text>
+          <text x="369" y="59" text-anchor="middle" fill="#0f172a" font-size="8.5" font-weight="700">15개 공식 지표 산출</text>
+          <text x="369" y="72" text-anchor="middle" fill="#475569" font-size="7.6">DuckDB · 독립 검산</text>
+          <text x="369" y="91" text-anchor="middle" fill="#0f172a" font-size="8.5" font-weight="700">소수집단 자동 비공개</text>
+          <text x="369" y="104" text-anchor="middle" fill="#475569" font-size="7.6">1~4명 역추적 차단</text>
+          <text x="369" y="122" text-anchor="middle" fill="#0369a1" font-size="7.5" font-weight="700">A/B 슬롯 원자적 전환</text>
+
+          <line x1="435" y1="75" x2="451" y2="75" stroke="#1d4ed8" stroke-width="2" marker-end="url(#f8arr)"/>
+
+          <!-- Step 4 -->
+          <rect x="455" y="14" width="130" height="122" rx="8" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.2"/>
+          <rect x="455" y="14" width="130" height="26" rx="8" fill="#059669"/>
+          <rect x="455" y="28" width="130" height="12" fill="#059669"/>
+          <text x="520" y="31" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="700">④ DB 보안 · SSO 인증</text>
+          <text x="520" y="59" text-anchor="middle" fill="#0f172a" font-size="8.5" font-weight="700">멀티테넌트 행 보안</text>
+          <text x="520" y="72" text-anchor="middle" fill="#475569" font-size="7.6">PostgreSQL 17 RLS</text>
+          <text x="520" y="91" text-anchor="middle" fill="#0f172a" font-size="8.5" font-weight="700">대학별 통합 로그인</text>
+          <text x="520" y="104" text-anchor="middle" fill="#475569" font-size="7.6">Keycloak OIDC PKCE</text>
+          <text x="520" y="122" text-anchor="middle" fill="#047857" font-size="7.5" font-weight="700">수정 불가 열람·변경 감사</text>
+
+          <line x1="586" y1="75" x2="602" y2="75" stroke="#1d4ed8" stroke-width="2" marker-end="url(#f8arr)"/>
+
+          <!-- Step 5 -->
+          <rect x="606" y="14" width="132" height="122" rx="8" fill="#ffffff" stroke="#fcd34d" stroke-width="1.2"/>
+          <rect x="606" y="14" width="132" height="26" rx="8" fill="#b45309"/>
+          <rect x="606" y="28" width="132" height="12" fill="#b45309"/>
+          <text x="672" y="31" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="700">⑤ IR 화면 · 검증 AI</text>
+          <text x="672" y="59" text-anchor="middle" fill="#0f172a" font-size="8.5" font-weight="700">역할별 성과·운영 콘솔</text>
+          <text x="672" y="72" text-anchor="middle" fill="#475569" font-size="7.6">Next.js 16 · Recharts · Radix</text>
+          <text x="672" y="91" text-anchor="middle" fill="#0f172a" font-size="8.5" font-weight="700">근거 검증형 AI Q&amp;A</text>
+          <text x="672" y="104" text-anchor="middle" fill="#475569" font-size="7.6">Tool-Use LLM · 음성</text>
+          <text x="672" y="122" text-anchor="middle" fill="#b45309" font-size="7.5" font-weight="700">개인정보 차단 · 환각 경고</text>
+
+          <!-- Feedback / Fail-safe line -->
+          <path d="M 369 138 L 369 152 L 218 152 L 218 139" fill="none" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#f8arr)"/>
+          <text x="294" y="162" text-anchor="middle" fill="#475569" font-size="7.6" font-weight="600">장애·재처리 시 불변 원본으로 재실행 / 직전 정상 버전 유지</text>
+          <text x="595" y="162" text-anchor="middle" fill="#475569" font-size="7.6" font-weight="600">2개 대학(가온·누리) × 7개 역할 단일 DB 안전 공유</text>
+        </svg></div><p class="swipe">그림을 옆으로 밀면 이어서 볼 수 있습니다.</p></section>
+<section class="block" id="s4"><div class="bh"><h2>누가 어떻게 쓰나</h2></div><table class="n2"><thead><tr><th scope="col">사용자</th><th scope="col">하는 일</th></tr></thead><tbody><tr><td data-h="사용자">기획처 · 대학 관리자</td><td data-h="하는 일">전교 취업률과 국고사업 달성률을 점검하고, 학생 개인정보 열람·엑셀 내려받기 이력을 감사합니다. 직무 분리로 본인은 학생 개인정보를 볼 수 없습니다.</td></tr><tr><td data-h="사용자">산학협력 · RISE 사업단</td><td data-h="하는 일">실적 엑셀을 올리면 오류 행을 자동으로 찾아 줍니다. 목표 미달과 만료가 가까운 협약에 미리 대응합니다.</td></tr><tr><td data-h="사용자">취업지원팀 · 학과 교수</td><td data-h="하는 일">취업팀은 졸업·수료·4학년 대상자를 관리하고, 교수는 소속 학과 성과와 지도학생만 봅니다.</td></tr><tr><td data-h="사용자">전산 · 데이터 운영팀</td><td data-h="하는 일">일일 수집의 성공과 실패, 오류 사유와 원본 위치를 추적하고 새 대학을 등록합니다.</td></tr></tbody></table></section>
+<section class="block" id="s5"><div class="bh"><h2>핵심 구현</h2></div><ul class="tech" aria-label="사용 기술"><li>Python 3.12</li><li>PySpark · Glue 5.0</li><li>DuckDB</li><li>PostgreSQL 17 · RLS</li><li>Keycloak OIDC</li><li>Next.js 16</li><li>Laravel 13</li><li>Terraform</li><li>Docker</li></ul><div class="cards c2"><div><h3>데이터 수집과 품질</h3><p>4개 원천을 바뀐 만큼만 수집하고 원본은 고칠 수 없게 보관합니다. 새 결과가 검산을 통과해야 화면에 반영하고, 실패하면 직전 정상 버전을 유지합니다.</p></div><div><h3>대학별 데이터 분리</h3><p>프로그램에서 조건을 빠뜨려도 DB가 대학·역할·지도학생 범위를 강제합니다. 1~4명인 소수 집단은 비공개로 처리합니다.</p></div><div><h3>기존 시스템 연계</h3><p>가상의 기존 취업관리 시스템(Laravel)에서 동시에 저장하면 중복되던 결함을 고치고, 읽기 전용 API로 연결했습니다.</p></div><div><h3>근거를 확인하는 AI</h3><p>AI는 권한 안의 집계와 규정을 조회하는 도구 5종만 씁니다. 조회 결과에 없는 숫자가 나오면 경고를 표시합니다.</p></div></div></section>
+<section class="block" id="s6"><div class="bh"><h2>검증 결과</h2></div><table class="n2"><thead><tr><th scope="col">항목</th><th scope="col">확인한 결과</th></tr></thead><tbody><tr><td data-h="항목">지표 계산</td><td data-h="확인한 결과">15개 지표를 독립 검산해 <b>15개 모두 일치</b>, 분자·분모 오차 0건</td></tr><tr><td data-h="항목">권한</td><td data-h="확인한 결과">다른 대학이나 담당 밖의 정보 노출 <b>0건</b></td></tr><tr><td data-h="항목">AI 답변</td><td data-h="확인한 결과">평가 90회에서 근거 없는 숫자 <b>0건</b></td></tr><tr><td data-h="항목">응답 속도</td><td data-h="확인한 결과">대시보드 중앙값 <b>0.39초</b>. 공개 데모에서 8회 측정</td></tr><tr><td data-h="항목">웹 시험</td><td data-h="확인한 결과">E2E·접근성·보안 <b>222건</b> 통과. 39개 화면을 밝은 테마와 어두운 테마, 휴대폰 폭으로 확인, GitHub CI 14/14</td></tr></tbody></table></section>
+<section class="block" id="s7"><div class="two"><div><div class="bh"><h2>다른 분야에 쓴다면</h2></div><ul class="list"><li>대학을 지점·계열사·산하기관으로, 학생을 고객·직원으로 바꾸면 여러 기관의 성과를 함께 관리하는 플랫폼으로 쓸 수 있습니다.</li></ul></div><div><div class="bh"><h2>범위와 한계</h2></div><ul class="list"><li>가상 데이터로 만든 검증용 시스템입니다.</li><li>공개 데모는 읽기와 예시 모드입니다. 배치, 통합 로그인, AI는 로컬에서 확인했습니다.</li><li>AWS 이관용 코드는 모의 검증까지만 했습니다.</li></ul></div></div></section></main></div>
+<nav class="pager" aria-label="다른 프로젝트"><a class="prev" href="../legal-ai/"><small>← 이전</small>LegalAI Workspace</a><a class="nxt" href="../porttrust/"><small>다음 →</small>PortTrust</a></nav></div>
+<dialog aria-label="화면 크게 보기"><button type="button" aria-label="닫기">✕</button><div><img alt=""></div></dialog>
+<script>
+{
+  // 지금 읽는 항목을 목록에 표시합니다. 화면 위쪽 20% 선까지 올라온 마지막 항목이 기준입니다.
+  const bar = document.querySelector('.side');
+  const tabs = [...bar.querySelectorAll('a')].map(a => [a, document.querySelector(a.hash)]);
+  let last;
+  const mark = () => {
+    const end = scrollY + innerHeight >= document.documentElement.scrollHeight - 4;
+    const [now] = end ? tabs.at(-1) : tabs.findLast(([, s]) => s.getBoundingClientRect().top <= innerHeight * .2) || [];
+    if (now === last) return;
+    last?.removeAttribute('aria-current');
+    now?.setAttribute('aria-current', 'true');
+    if (now) { const a = now.getBoundingClientRect(), b = bar.getBoundingClientRect(); bar.scrollLeft += a.left - b.left - (b.width - a.width) / 2; }
+    last = now;
+  };
+  addEventListener('scroll', mark, { passive: true });
+  addEventListener('resize', mark);
+  mark();
+  // 화면 사진을 누르면 크게 보여 줍니다.
+  const box = document.querySelector('dialog'), big = box.querySelector('img');
+  for (const a of document.querySelectorAll('.shots a')) a.addEventListener('click', ev => {
+    if (ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
+    ev.preventDefault(); big.src = a.href; big.alt = a.firstChild.alt; box.showModal();
+  });
+  box.addEventListener('click', ev => { if (ev.target !== big) box.close(); });
+}
+</script>
+</body>
+</html>

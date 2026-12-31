@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LegalAI Workspace — 전우석</title>
+<meta name="description" content="계약서를 안전하게 올리고, 법령·판례 근거가 확인된 답변과 서면 초안을 만든 뒤 검토자 승인까지 한 화면에서 마치는 업무 시스템">
+<link rel="preload" href="../pretendard-subset.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<!-- 자동 생성 파일입니다. src/ai-system-demo-hub/ 의 원본을 고친 뒤 build_web.mjs 를 실행하세요. -->
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-pdf" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2.8H7A2.2 2.2 0 0 0 4.8 5v14A2.2 2.2 0 0 0 7 21.2h10a2.2 2.2 0 0 0 2.2-2.2V8z"/><path d="M14 2.8V8h5.2"/></g><text x="12" y="17.3" text-anchor="middle" font-size="6.2" font-weight="800" letter-spacing="0" fill="currentColor">PDF</text></symbol><symbol id="i-play" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.2"/></g><path d="M10 8.3v7.4l6-3.7z" fill="currentColor"/></symbol><symbol id="i-web" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.2"/><path d="M2.8 12h18.4M12 2.8c5 5.2 5 13.2 0 18.4-5-5.2-5-13.2 0-18.4z"/></g></symbol><symbol id="i-github" viewBox="0 0 16 16"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></symbol></svg>
+<nav class="crumb" aria-label="현재 위치"><ol><li><a href="../">산업별 AI·시스템 데모 포트폴리오</a></li><li><span aria-current="page">LegalAI Workspace</span></li></ol></nav>
+<div class="page"><header class="top"><p class="sector"><b>04</b>리걸테크·문서 AI</p><h1 class="name">LegalAI Workspace</h1>
+<p class="lead">계약서를 안전하게 올리고, 법령·판례 근거가 확인된 답변과 서면 초안을 만든 뒤 <b>검토자 승인까지 한 화면에서</b> 마치는 업무 시스템</p>
+<p class="meta"><span><b>사용자</b>법무·계약 담당자 · 검토자 · 관리자</span><span><b>기간</b>2026.12</span></p>
+<div class="links"><a href="../../pdfs/legal-ai-workspace.pdf" download="전우석_LegalAI_Workspace_포트폴리오.pdf"><svg class="i" aria-hidden="true"><use href="#i-pdf"/></svg>포트폴리오 PDF</a><a href="https://github.com/jeonking80/legal-ai-workspace" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-github"/></svg>GitHub 저장소</a><a href="https://drive.google.com/file/d/1agjylNMrYPKZfYocdaDO18DO8b8SjfUk/view?usp=drivesdk" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg>시연 영상</a></div>
+<dl class="figs"><div><dt>Backend 536 · FE 35 · E2E 28</dt><dd>599건 통과</dd></div><div><dt>질의응답 · 보류 100%</dt><dd>47/50 (94.0%)</dd></div><div><dt>미검증 주장 노출 차단</dt><dd>0건 (100%)</dd></div><div><dt>로컬 PII 정밀도 · 재현율</dt><dd>100% / 95.5%</dd></div></dl></header>
+<div class="shell"><nav class="side" aria-label="이 페이지의 내용"><ul><li><a href="#s1">무엇을 해결하나</a></li><li><a href="#s2">실제 화면</a></li><li><a href="#s3">어떻게 동작하나</a></li><li><a href="#s4">핵심 구현</a></li><li><a href="#s5">검증 결과</a></li><li><a href="#s6">본인 역할 · 한계</a></li></ul></nav>
+<main><section class="block" id="s1"><div class="bh"><h2>무엇을 해결하나</h2><p>“AI가 틀려도 근거 없이는 내보내지 않는 구조”</p></div><div class="cards c3"><div><h3>개인정보 외부 유출</h3><p>계약서 속 이름·주민번호·연락처를 외부 AI에 보내지 않고, 로컬에서 <code>[인물A]</code> 등으로 바꾼 뒤 원본은 즉시 파기합니다.</p></div><div><h3>거짓 법령 인용</h3><p>원문과 일치하지 않는 주장은 본문에서 자동으로 분리합니다. 자료에 없는 조문을 물으면 추측하지 않고 답변을 보류합니다.</p></div><div><h3>무단 승인과 책임 공백</h3><p>작성자는 스스로 승인할 수 없습니다. 검토자가 근거를 확인해야 수정이 잠기고 감사 기록이 남습니다.</p></div></div></section>
+<section class="block" id="s2"><div class="bh"><h2>실제 화면</h2><p>AI 응답은 모의 데이터, 검색·개인정보 탐지·검증은 실제 실행</p></div><div class="shots"><figure class="wide"><a href="../img/legal-ai-1.webp" aria-label="1. 개인정보 자동 탐지와 가리기 크게 보기"><img src="../img/legal-ai-1.webp" width="1600" height="783" alt="1. 개인정보 자동 탐지와 가리기 화면" loading="lazy" decoding="async"></a><figcaption><b>1. 개인정보 자동 탐지와 가리기</b>이름·주민번호·주소·연락처를 로컬에서 찾아 바꾸고 원본을 파기합니다.</figcaption></figure><figure><a href="../img/legal-ai-2.webp" aria-label="2. 근거를 인용한 답변 크게 보기"><img src="../img/legal-ai-2.webp" width="1600" height="783" alt="2. 근거를 인용한 답변 화면" loading="lazy" decoding="async"></a><figcaption><b>2. 근거를 인용한 답변</b>인용을 누르면 법령 원문이 강조됩니다. 원문에 없는 주장은 오른쪽 경고로 분리합니다.</figcaption></figure><figure><a href="../img/legal-ai-3.webp" aria-label="3. 서면 초안과 2차 검증 크게 보기"><img src="../img/legal-ai-3.webp" width="1600" height="783" alt="3. 서면 초안과 2차 검증 화면" loading="lazy" decoding="async"></a><figcaption><b>3. 서면 초안과 2차 검증</b>5단계로 초안을 만들고, 독립 검증에서 불일치한 문단을 따로 표시합니다.</figcaption></figure><figure class="wide"><a href="../img/legal-ai-4.webp" aria-label="4. 검토자 승인과 수정 잠금 크게 보기"><img src="../img/legal-ai-4.webp" width="1600" height="783" alt="4. 검토자 승인과 수정 잠금 화면" loading="lazy" decoding="async"></a><figcaption><b>4. 검토자 승인과 수정 잠금</b>작성자의 자가 승인을 막고, 검토자가 근거를 확인해야 승인이 끝납니다.</figcaption></figure></div></section>
+<section class="block" id="s3"><div class="bh"><h2>어떻게 동작하나</h2><p>로컬 보안 처리와 외부 AI 호출을 분리</p></div><div class="flow" tabindex="0" role="group" aria-label="어떻게 동작하나 그림"><svg viewBox="0 0 960 288" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="f7arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M1 1.5L8.5 5L1 8.5Z" fill="#2563EB" />
+            </marker>
+            <marker id="f7arrSlate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M1 1.5L8.5 5L1 8.5Z" fill="#475569" />
+            </marker>
+          </defs>
+
+          <!-- Swimlane Backgrounds -->
+          <!-- Local Security Zone -->
+          <rect x="8" y="8" width="376" height="196" rx="10" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.5" stroke-dasharray="5 3" />
+          <text x="22" y="29" font-size="11.5" font-weight="800" fill="#065F46">로컬 보안 처리 영역 (외부 API 전송 0건)</text>
+
+          <!-- Isolated LLM Gateway Zone -->
+          <rect x="394" y="8" width="184" height="196" rx="10" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.5" stroke-dasharray="5 3" />
+          <text x="408" y="29" font-size="11.5" font-weight="800" fill="#92400E">격리된 외부 LLM 관문</text>
+
+          <!-- Verification & Approval Zone -->
+          <rect x="588" y="8" width="364" height="196" rx="10" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.5" stroke-dasharray="5 3" />
+          <text x="602" y="29" font-size="11.5" font-weight="800" fill="#1E40AF">검증 · 직무 분리 승인 영역</text>
+
+          <!-- STEP 1 -->
+          <rect x="20" y="48" width="164" height="138" rx="9" fill="#FFFFFF" stroke="#059669" stroke-width="1.8" />
+          <rect x="20" y="48" width="164" height="27" rx="8" fill="#059669" />
+          <rect x="20" y="65" width="164" height="10" fill="#059669" />
+          <text x="102" y="66" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">STEP 1 · 업로드 · 가명화</text>
+          <text x="102" y="96" text-anchor="middle" font-size="12" font-weight="800" fill="#0F172A">로컬 PII 자동 탐지</text>
+          <text x="102" y="117" text-anchor="middle" font-size="10.2" fill="#334155">google-re2 정규식</text>
+          <text x="102" y="133" text-anchor="middle" font-size="10.2" fill="#334155">+ 한국어 ONNX NER</text>
+          <rect x="34" y="147" width="136" height="26" rx="5" fill="#D1FAE5" />
+          <text x="102" y="164" text-anchor="middle" font-size="9.6" font-weight="700" fill="#065F46">[인물A] 치환 · 원본 파기</text>
+
+          <!-- Arrow 1 -> 2 -->
+          <line x1="184" y1="117" x2="206" y2="117" stroke="#2563EB" stroke-width="2.2" marker-end="url(#f7arr)" />
+
+          <!-- STEP 2 -->
+          <rect x="208" y="48" width="164" height="138" rx="9" fill="#FFFFFF" stroke="#059669" stroke-width="1.8" />
+          <rect x="208" y="48" width="164" height="27" rx="8" fill="#059669" />
+          <rect x="208" y="65" width="164" height="10" fill="#059669" />
+          <text x="290" y="66" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">STEP 2 · 하이브리드 검색</text>
+          <text x="290" y="96" text-anchor="middle" font-size="12" font-weight="800" fill="#0F172A">법령 · 판례 RAG</text>
+          <text x="290" y="117" text-anchor="middle" font-size="10.2" fill="#334155">E5-small 의미 검색</text>
+          <text x="290" y="133" text-anchor="middle" font-size="10.2" fill="#334155">+ kiwipiepy + RRF 결합</text>
+          <rect x="222" y="147" width="136" height="26" rx="5" fill="#D1FAE5" />
+          <text x="290" y="164" text-anchor="middle" font-size="9.6" font-weight="700" fill="#065F46">판례 별도 슬롯 분리 검색</text>
+
+          <!-- Arrow 2 -> 3 -->
+          <line x1="372" y1="117" x2="401" y2="117" stroke="#2563EB" stroke-width="2.2" marker-end="url(#f7arr)" />
+
+          <!-- STEP 3 -->
+          <rect x="404" y="48" width="164" height="138" rx="9" fill="#FFFFFF" stroke="#D97706" stroke-width="1.8" />
+          <rect x="404" y="48" width="164" height="27" rx="8" fill="#D97706" />
+          <rect x="404" y="65" width="164" height="10" fill="#D97706" />
+          <text x="486" y="66" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">STEP 3 · LLM 단일 관문</text>
+          <text x="486" y="96" text-anchor="middle" font-size="12" font-weight="800" fill="#0F172A">LLMGateway</text>
+          <text x="486" y="117" text-anchor="middle" font-size="10.2" fill="#334155">Claude / Gemini API</text>
+          <text x="486" y="133" text-anchor="middle" font-size="10.2" fill="#334155">6단계 토큰·비용 사전 예약</text>
+          <rect x="418" y="147" width="136" height="26" rx="5" fill="#FEF3C7" />
+          <text x="486" y="164" text-anchor="middle" font-size="9.6" font-weight="700" fill="#92400E">80% 경고 · 100% 차단</text>
+
+          <!-- Arrow 3 -> 4 -->
+          <line x1="568" y1="117" x2="597" y2="117" stroke="#2563EB" stroke-width="2.2" marker-end="url(#f7arr)" />
+
+          <!-- STEP 4 -->
+          <rect x="600" y="48" width="164" height="138" rx="9" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8" />
+          <rect x="600" y="48" width="164" height="27" rx="8" fill="#2563EB" />
+          <rect x="600" y="65" width="164" height="10" fill="#2563EB" />
+          <text x="682" y="66" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">STEP 4 · 인용 · 2차 검증</text>
+          <text x="682" y="96" text-anchor="middle" font-size="12" font-weight="800" fill="#0F172A">근거 대조 · 환각 격리</text>
+          <text x="682" y="117" text-anchor="middle" font-size="10.2" fill="#334155">6단계 원문 일치 대조</text>
+          <text x="682" y="133" text-anchor="middle" font-size="10.2" fill="#334155">5단계 초안 · 2차 독립 판정</text>
+          <rect x="614" y="147" width="136" height="26" rx="5" fill="#DBEAFE" />
+          <text x="682" y="164" text-anchor="middle" font-size="9.6" font-weight="700" fill="#1E40AF">미확인 분리 · 보류 처리</text>
+
+          <!-- Arrow 4 -> 5 -->
+          <line x1="764" y1="117" x2="774" y2="117" stroke="#2563EB" stroke-width="2.2" marker-end="url(#f7arr)" />
+
+          <!-- STEP 5 -->
+          <rect x="776" y="48" width="164" height="138" rx="9" fill="#FFFFFF" stroke="#1E40AF" stroke-width="1.8" />
+          <rect x="776" y="48" width="164" height="27" rx="8" fill="#1E40AF" />
+          <rect x="776" y="65" width="164" height="10" fill="#1E40AF" />
+          <text x="858" y="66" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">STEP 5 · 승인 · 감사</text>
+          <text x="858" y="96" text-anchor="middle" font-size="12" font-weight="800" fill="#0F172A">직무 분리 최종 결재</text>
+          <text x="858" y="117" text-anchor="middle" font-size="10.2" fill="#334155">작성자 ≠ 승인자 (RBAC)</text>
+          <text x="858" y="133" text-anchor="middle" font-size="10.2" fill="#334155">근거 직접 확인 체크 필수</text>
+          <rect x="790" y="147" width="136" height="26" rx="5" fill="#E0E7FF" />
+          <text x="858" y="164" text-anchor="middle" font-size="9.6" font-weight="700" fill="#1E3A8A">승인 완료 · 수정 잠금</text>
+
+          <!-- Vertical connectors to DB Layer -->
+          <line x1="290" y1="204" x2="290" y2="223" stroke="#475569" stroke-width="1.6" marker-end="url(#f7arrSlate)" marker-start="url(#f7arrSlate)" />
+          <line x1="486" y1="204" x2="486" y2="223" stroke="#475569" stroke-width="1.6" marker-end="url(#f7arrSlate)" />
+          <line x1="858" y1="204" x2="858" y2="223" stroke="#475569" stroke-width="1.6" marker-end="url(#f7arrSlate)" />
+
+          <!-- Bottom DB & Governance Bar -->
+          <rect x="8" y="226" width="944" height="54" rx="9" fill="#0F172A" />
+          <text x="26" y="248" font-size="11.2" font-weight="800" fill="#60A5FA">PostgreSQL 16 + pgvector</text>
+          <text x="26" y="267" font-size="9.9" fill="#E2E8F0">DB 3계정 분리 (app_owner · app_runtime · app_console) · 행 보안(RLS)</text>
+
+          <line x1="416" y1="236" x2="416" y2="270" stroke="#334155" stroke-width="1.2" />
+          <text x="434" y="248" font-size="10.4" font-weight="700" fill="#F8FAFC">색인 · 원문 저장소</text>
+          <text x="434" y="267" font-size="9.7" fill="#CBD5E1">공개 자료 24건 · 세그먼트 259 · 인용단위 692</text>
+
+          <line x1="690" y1="236" x2="690" y2="270" stroke="#334155" stroke-width="1.2" />
+          <text x="708" y="248" font-size="10.4" font-weight="700" fill="#F8FAFC">감사 · 평가 콘솔 (/evals)</text>
+          <text x="708" y="267" font-size="9.7" fill="#CBD5E1">감사 로그 DELETE 불가 · v1·v2 지침서 비교</text>
+        </svg></div><p class="swipe">그림을 옆으로 밀면 이어서 볼 수 있습니다.</p></section>
+<section class="block" id="s4"><div class="bh"><h2>핵심 구현</h2></div><ul class="tech" aria-label="사용 기술"><li>Next.js 16</li><li>TypeScript</li><li>FastAPI</li><li>Python 3.12</li><li>PostgreSQL 16 · pgvector</li><li>Claude · Gemini API</li><li>한국어 ONNX NER</li><li>pytest</li><li>Playwright</li></ul><div class="cards c2"><div><h3>로컬 개인정보 보호</h3><p>정규식과 한국어 개체명 인식 모델로 이름·주민번호·연락처·주소를 찾아 바꿉니다. 외부 API로 보내지 않고, 검수가 끝나면 원본을 메모리에서 파기합니다.</p></div><div><h3>법령·판례 검색</h3><p>의미 검색과 한국어 형태소 검색을 결합하고, 판례는 따로 검색합니다. 답변의 인용은 6단계로 원문과 대조합니다.</p></div><div><h3>비용 안전장치</h3><p>요청·일·월 단위로 토큰과 비용 한도를 먼저 예약합니다. 80%에서 경고하고 100%에서 멈춥니다.</p></div><div><h3>권한과 데이터 분리</h3><p>실무자·검토자·관리자의 직무를 나누고 DB 계정도 3개로 분리했습니다. 감사 로그는 삭제할 수 없습니다.</p></div></div></section>
+<section class="block" id="s5"><div class="bh"><h2>검증 결과</h2><p>목표에 못 미친 항목도 그대로 공개</p></div><table class="n2"><thead><tr><th scope="col">항목</th><th scope="col">확인한 결과</th></tr></thead><tbody><tr><td data-h="항목">질의응답</td><td data-h="확인한 결과">50문항 중 <b>47건 통과(94.0%)</b>. 답하면 안 되는 질문 15건은 모두 보류</td></tr><tr><td data-h="항목">근거 없는 주장 노출</td><td data-h="확인한 결과"><b>0건</b>. 원문 대조와 2차 독립 검증으로 자동 분리</td></tr><tr><td data-h="항목">개인정보 탐지</td><td data-h="확인한 결과">정밀도 <b>100%</b>, 재현율 <b>95.5%</b>(42/44). 재현율 목표 98%에는 미달</td></tr><tr><td data-h="항목">자동화 테스트</td><td data-h="확인한 결과"><b>599건 통과</b>. 백엔드 536 · 프론트엔드 35 · E2E 28</td></tr><tr><td data-h="항목">초안 작성 지침 비교</td><td data-h="확인한 결과">새 버전이 총점은 높았지만(55→56/60) 2문항이 나빠져 기존 버전을 유지</td></tr></tbody></table></section>
+<section class="block" id="s6"><div class="two"><div><div class="bh"><h2>본인 역할</h2><p>AI 코딩 에이전트 협업</p></div><ul class="list"><li><b>문제 정의와 구조:</b> 법률 실무의 위험 3가지를 정하고, 원본 파기·근거 검증·직무 분리 구조를 설계했습니다.</li><li><b>직접 채점:</b> 서면 초안 12건을 당사자·쟁점·인용·논리·구조 5가지 기준으로 채점했습니다.</li><li><b>비용과 범위:</b> 예산을 승인제로 운영하고(누적 $11.03), 검증된 버전을 유지하기로 결정했습니다.</li></ul></div><div><div class="bh"><h2>범위와 한계</h2></div><ul class="list"><li>로컬에서 실행하는 검증용 시스템이며 법률 자문이 아닙니다.</li><li>공개 주택임대차 자료 24건(법령 3 · 표준계약서 1 · 판례 20)으로 확인했습니다.</li><li>스캔 PDF와 HWP 파일은 지원하지 않습니다.</li></ul></div></div></section></main></div>
+<nav class="pager" aria-label="다른 프로젝트"><a class="prev" href="../demandlens-ai/"><small>← 이전</small>DemandLens AI</a><a class="nxt" href="../campus-data-platform/"><small>다음 →</small>Campus Data Platform</a></nav></div>
+<dialog aria-label="화면 크게 보기"><button type="button" aria-label="닫기">✕</button><div><img alt=""></div></dialog>
+<script>
+{
+  // 지금 읽는 항목을 목록에 표시합니다. 화면 위쪽 20% 선까지 올라온 마지막 항목이 기준입니다.
+  const bar = document.querySelector('.side');
+  const tabs = [...bar.querySelectorAll('a')].map(a => [a, document.querySelector(a.hash)]);
+  let last;
+  const mark = () => {
+    const end = scrollY + innerHeight >= document.documentElement.scrollHeight - 4;
+    const [now] = end ? tabs.at(-1) : tabs.findLast(([, s]) => s.getBoundingClientRect().top <= innerHeight * .2) || [];
+    if (now === last) return;
+    last?.removeAttribute('aria-current');
+    now?.setAttribute('aria-current', 'true');
+    if (now) { const a = now.getBoundingClientRect(), b = bar.getBoundingClientRect(); bar.scrollLeft += a.left - b.left - (b.width - a.width) / 2; }
+    last = now;
+  };
+  addEventListener('scroll', mark, { passive: true });
+  addEventListener('resize', mark);
+  mark();
+  // 화면 사진을 누르면 크게 보여 줍니다.
+  const box = document.querySelector('dialog'), big = box.querySelector('img');
+  for (const a of document.querySelectorAll('.shots a')) a.addEventListener('click', ev => {
+    if (ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
+    ev.preventDefault(); big.src = a.href; big.alt = a.firstChild.alt; box.showModal();
+  });
+  box.addEventListener('click', ev => { if (ev.target !== big) box.close(); });
+}
+</script>
+</body>
+</html>

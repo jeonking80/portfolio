@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>스마트배차 — 전우석</title>
+<meta name="description" content="업체·기사·관리자 3자 거래에서 생기는 중복 배차·증빙 누락·정산 변조 사고를 DB 제약과 서버 트랜잭션으로 막도록 설계한 시스템">
+<link rel="preload" href="../pretendard-subset.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<!-- 자동 생성 파일입니다. src/ai-system-demo-hub/ 의 원본을 고친 뒤 build_web.mjs 를 실행하세요. -->
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-pdf" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2.8H7A2.2 2.2 0 0 0 4.8 5v14A2.2 2.2 0 0 0 7 21.2h10a2.2 2.2 0 0 0 2.2-2.2V8z"/><path d="M14 2.8V8h5.2"/></g><text x="12" y="17.3" text-anchor="middle" font-size="6.2" font-weight="800" letter-spacing="0" fill="currentColor">PDF</text></symbol><symbol id="i-play" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.2"/></g><path d="M10 8.3v7.4l6-3.7z" fill="currentColor"/></symbol><symbol id="i-web" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.2"/><path d="M2.8 12h18.4M12 2.8c5 5.2 5 13.2 0 18.4-5-5.2-5-13.2 0-18.4z"/></g></symbol><symbol id="i-github" viewBox="0 0 16 16"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></symbol></svg>
+<nav class="crumb" aria-label="현재 위치"><ol><li><a href="../">산업별 AI·시스템 데모 포트폴리오</a></li><li><span aria-current="page">스마트배차</span></li></ol></nav>
+<div class="page"><header class="top"><p class="sector"><b>02</b>물류·배차 플랫폼</p><h1 class="name">스마트배차</h1>
+<p class="lead">업체·기사·관리자 3자 거래에서 생기는 <b>중복 배차·증빙 누락·정산 변조 사고</b>를 DB 제약과 서버 트랜잭션으로 막도록 설계한 시스템</p>
+<p class="meta"><span><b>사용자</b>배출업체 · 운송 기사 · 운영 관리자</span></p>
+<div class="links"><a href="../../smart-dispatch/pdfs/smart-dispatch-portfolio.pdf" download="전우석_스마트배차_포트폴리오.pdf"><svg class="i" aria-hidden="true"><use href="#i-pdf"/></svg>포트폴리오 요약서 PDF</a><a href="https://github.com/jeonking80/waste-dispatch-demo" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-github"/></svg>GitHub 저장소</a><a href="https://drive.google.com/file/d/1EFJDXcRR8jW4QZ1QVT9xDvYGHpvqCLzY/view?usp=drivesdk" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg>시연 영상</a></div>
+<dl class="figs"><div><dt>단위·통합 테스트</dt><dd>213건</dd></div><div><dt>PG16 병렬 동시성</dt><dd>70건</dd></div><div><dt>E2E 시나리오 검증</dt><dd>47건</dd></div><div><dt>교착(Deadlock) 발생</dt><dd>0건</dd></div></dl></header>
+<div class="shell"><nav class="side" aria-label="이 페이지의 내용"><ul><li><a href="#s1">누가 무엇을 하나</a></li><li><a href="#s2">실제 화면</a></li><li><a href="#s3">어떻게 동작하나</a></li><li><a href="#s4">핵심 구현</a></li><li><a href="#s5">검증 결과</a></li><li><a href="#s6">본인 역할 · 한계</a></li></ul></nav>
+<main><section class="block" id="s1"><div class="bh"><h2>누가 무엇을 하나</h2><p>세 사용자의 화면과 권한을 분리</p></div><div class="cards c3"><div><h3>배출업체 · 업체 웹</h3><p>조건에 맞는 배차 주문을 등록하고, 완료를 직접 확인해 정산을 등록합니다. 송금한 뒤 지급을 입력하고 정산서를 인쇄합니다.</p></div><div><h3>운송 기사 · 모바일 웹</h3><p>6가지 조건에 맞는 제안을 수락하거나 거절합니다. 운행 후 증빙을 첨부해 완료를 보고하고, 수령 확인이나 물량 이의 제기를 합니다.</p></div><div><h3>운영 관리자 · 관제</h3><p>정상 거래에는 개입하지 않습니다. 300m 초과 이탈과 위탁 예외를 검수하고, 이의에 따른 원장 조정과 계좌 변경을 심사합니다.</p></div></div></section>
+<section class="block" id="s2"><div class="bh"><h2>실제 화면</h2><p>모든 화면과 데이터는 가상</p></div><div class="shots"><figure class="wide"><a href="../img/smart-dispatch-1.webp" aria-label="업체와 기사: 같은 거래를 각자의 화면에서 크게 보기"><img src="../img/smart-dispatch-1.webp" width="1600" height="680" alt="업체와 기사: 같은 거래를 각자의 화면에서 화면" loading="lazy" decoding="async"></a><figcaption><b>업체와 기사: 같은 거래를 각자의 화면에서</b>완료를 확인하면 정산이 ‘지급 대기’로 등록되고, 양쪽 화면이 실시간으로 바뀝니다.</figcaption></figure><figure class="wide"><a href="../img/smart-dispatch-2.webp" aria-label="관리자: 이의가 생긴 정산만 조정 크게 보기"><img src="../img/smart-dispatch-2.webp" width="1600" height="806" alt="관리자: 이의가 생긴 정산만 조정 화면" loading="lazy" decoding="async"></a><figcaption><b>관리자: 이의가 생긴 정산만 조정</b>기존 원장은 고치지 않고 +20,000원 조정 행을 새로 추가합니다.</figcaption></figure><figure class="wide"><a href="../img/smart-dispatch-3.webp" aria-label="동시 수락 시험: 3대 모집에 10명이 동시에 수락 크게 보기"><img src="../img/smart-dispatch-3.webp" width="1600" height="175" alt="동시 수락 시험: 3대 모집에 10명이 동시에 수락 화면" loading="lazy" decoding="async"></a><figcaption><b>동시 수락 시험: 3대 모집에 10명이 동시에 수락</b>3건만 확정(200)되고 7건은 차단(409)됐습니다. 교착은 0건입니다.</figcaption></figure></div></section>
+<section class="block" id="s3"><div class="bh"><h2>어떻게 동작하나</h2><p>모든 요청이 거치는 서버 4단계</p></div><ol class="steps n4"><li><h3>요청 접수</h3><p>권한, 입력 형식, 중복 방지 키를 확인합니다.</p></li><li><h3>단일 상태 전이표</h3><p>정해진 순서를 벗어난 상태 변경을 막습니다.</p></li><li><h3>DB 행 잠금과 원장</h3><p>항상 같은 순서로 잠그고, 원장은 추가만 합니다.</p></li><li><h3>저장 후 전파</h3><p>변경 ID만 알리고, 각자 권한에 맞게 다시 조회합니다.</p></li></ol></section>
+<section class="block" id="s4"><div class="bh"><h2>핵심 구현</h2></div><ul class="tech" aria-label="사용 기술"><li>Next.js 16.5</li><li>React 19.3</li><li>TypeScript 6.0</li><li>Tailwind CSS 4.3</li><li>PostgreSQL 16</li><li>PGlite 0.6</li><li>Vitest 5.1</li><li>Playwright 1.63</li></ul><div class="cards c3"><div><h3>동시 배차 경합과 교착 방지</h3><p>잠금 순서를 <code>orders → vehicles</code>로 하나로 맞춰 교착을 막고, <code>Idempotency-Key</code>로 연타와 재시도에 따른 중복 요청을 차단했습니다.</p></div><div><h3>고칠 수 없는 정산 원장</h3><p>원장의 수정과 삭제를 DB 트리거로 막았습니다. 등록 시점의 계좌를 보존하고, 이의 처리 중에는 수령 확인을 차단합니다.</p></div><div><h3>이상 보고 격리</h3><p>증빙이 없는 보고는 차단합니다. 하차지에서 300m 넘게 벗어난 보고는 자동 승인하지 않고 관리자 검수로 보냅니다.</p></div></div></section>
+<section class="block" id="s5"><div class="bh"><h2>검증 결과</h2><p>Linux · Windows CI 통과</p></div><table class="n2"><thead><tr><th scope="col">시험</th><th scope="col">확인한 결과</th></tr></thead><tbody><tr><td data-h="시험">단위·통합 시험</td><td data-h="확인한 결과"><b>213건</b> 통과, 비식별 형식 검사 0건</td></tr><tr><td data-h="시험">PostgreSQL 16 통합·경합</td><td data-h="확인한 결과"><b>70건</b> 통과. 10명 동시 수락 100회와 혼합 경합에서 교착 0건</td></tr><tr><td data-h="시험">브라우저 업무 흐름</td><td data-h="확인한 결과">Playwright <b>47건</b> 통과</td></tr><tr><td data-h="시험">정산 대조</td><td data-h="확인한 결과">기본 25만 원 + 조정 2만 원 = <b>27만 원</b>, 원장과 지급이 일치</td></tr><tr><td data-h="시험">결함 주입</td><td data-h="확인한 결과">정산 차단, 관리자 링크 격리, 비정상 상태 전이 거부를 확인</td></tr></tbody></table></section>
+<section class="block" id="s6"><div class="two"><div><div class="bh"><h2>본인 역할</h2></div><ul class="list"><li><b>업무 규칙:</b> 현장 배차·정산 규칙과 예외 기준을 직접 정의했습니다.</li><li><b>AI 협업:</b> 구현과 독립 검수를 서로 다른 AI 에이전트에 나눠 맡겼습니다.</li><li><b>검증:</b> 개발한 뒤 동시 경합과 실패 시나리오를 검증했습니다.</li></ul></div><div><div class="bh"><h2>범위와 한계</h2></div><ul class="list"><li>가상 데이터로 만든 데모이며, 송금은 시뮬레이션입니다. 실제 은행 API는 연결하지 않았습니다.</li><li>실제로 운영하려면 펌뱅킹이나 PG 지급대행 연동이 필요합니다.</li><li>대규모 부하와 여러 서버로의 확장은 설계 방향만 정리했습니다.</li></ul></div></div></section></main></div>
+<nav class="pager" aria-label="다른 프로젝트"><a class="prev" href="../tradeflow-ai/"><small>← 이전</small>TradeFlow AI</a><a class="nxt" href="../demandlens-ai/"><small>다음 →</small>DemandLens AI</a></nav></div>
+<dialog aria-label="화면 크게 보기"><button type="button" aria-label="닫기">✕</button><div><img alt=""></div></dialog>
+<script>
+{
+  // 지금 읽는 항목을 목록에 표시합니다. 화면 위쪽 20% 선까지 올라온 마지막 항목이 기준입니다.
+  const bar = document.querySelector('.side');
+  const tabs = [...bar.querySelectorAll('a')].map(a => [a, document.querySelector(a.hash)]);
+  let last;
+  const mark = () => {
+    const end = scrollY + innerHeight >= document.documentElement.scrollHeight - 4;
+    const [now] = end ? tabs.at(-1) : tabs.findLast(([, s]) => s.getBoundingClientRect().top <= innerHeight * .2) || [];
+    if (now === last) return;
+    last?.removeAttribute('aria-current');
+    now?.setAttribute('aria-current', 'true');
+    if (now) { const a = now.getBoundingClientRect(), b = bar.getBoundingClientRect(); bar.scrollLeft += a.left - b.left - (b.width - a.width) / 2; }
+    last = now;
+  };
+  addEventListener('scroll', mark, { passive: true });
+  addEventListener('resize', mark);
+  mark();
+  // 화면 사진을 누르면 크게 보여 줍니다.
+  const box = document.querySelector('dialog'), big = box.querySelector('img');
+  for (const a of document.querySelectorAll('.shots a')) a.addEventListener('click', ev => {
+    if (ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
+    ev.preventDefault(); big.src = a.href; big.alt = a.firstChild.alt; box.showModal();
+  });
+  box.addEventListener('click', ev => { if (ev.target !== big) box.close(); });
+}
+</script>
+</body>
+</html>
