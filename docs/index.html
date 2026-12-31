@@ -217,6 +217,17 @@
     border-radius: 8px; padding: 14px 16px; font-size: 13.5px; color: var(--ink-2);
   }
   footer { margin-top: 24px; text-align: center; font-size: 13px; color: var(--muted); }
+  /* 시연 영상 재생 창 */
+  .player { width: min(1200px, 100vw - 32px, (100dvh - 104px) * 16 / 9); height: fit-content; max-width: none; max-height: none; margin: auto; padding: 0; border: 0; border-radius: 14px; overflow: hidden; background: #000; color: #f8fafc; }
+  .player::backdrop { background: rgba(0, 0, 0, 0.8); }
+  .pbar { display: flex; align-items: center; gap: 16px; height: 56px; padding: 0 10px 0 20px; }
+  .pbar b { min-width: 0; margin-right: auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pbar a { flex: none; color: #60a5fa; }
+  .pbar button { flex: none; min-width: 56px; height: 40px; border: 0; border-radius: 99px; background: #334155; color: #fff; font: inherit; cursor: pointer; }
+  .pbar button:hover { background: #475569; }
+  .frame { aspect-ratio: 16 / 9; background: #0f172a; }
+  .frame iframe { display: block; width: 100%; height: 100%; border: 0; }
+  html:has(dialog[open]) { overflow: hidden; }
 </style>
 </head>
 <body>
@@ -521,5 +532,34 @@
 
   <footer>전우석 · jeonking@gmail.com · <a href="https://github.com/jeonking80/portfolio" style="color:var(--brand)">github.com/jeonking80/portfolio</a></footer>
 </div>
+<dialog class="player" aria-labelledby="player-t">
+  <div class="pbar"><b id="player-t"></b><a target="_blank" rel="noopener">드라이브에서 열기</a><button type="button" aria-label="영상 닫기">닫기</button></div>
+  <div class="frame"></div>
+</dialog>
+<script>
+{
+  // 시연 영상은 페이지를 옮기지 않고 이 창에서 재생합니다. 누를 때만 불러오고, 닫으면 지워서 소리를 멈춥니다.
+  const player = document.querySelector('.player'), frame = player.querySelector('.frame');
+  if (history.state?.video) history.replaceState(null, '');
+  for (const a of document.querySelectorAll('.actions a[href*="drive.google.com/file/"]')) a.addEventListener('click', ev => {
+    if (ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
+    ev.preventDefault();
+    const f = document.createElement('iframe');
+    f.src = a.href.replace(/\/view.*/, '/preview');
+    f.title = a.closest('.card').querySelector('h3').textContent.split(' — ')[0] + ' 시연 영상';
+    f.allow = 'autoplay; fullscreen';
+    f.allowFullscreen = true;
+    // 뒤로 가기를 누르면 페이지를 나가지 않고 영상만 닫히게 합니다.
+    history.pushState({ video: true }, '');
+    frame.replaceChildren(f);
+    player.querySelector('b').textContent = f.title;
+    player.querySelector('a').href = a.href;
+    player.showModal();
+  });
+  player.addEventListener('close', () => { frame.replaceChildren(); if (history.state?.video) history.back(); });
+  player.addEventListener('click', ev => { if (ev.target === player || ev.target.closest('button')) player.close(); });
+  addEventListener('popstate', () => { if (player.open) player.close(); });
+}
+</script>
 </body>
 </html>
