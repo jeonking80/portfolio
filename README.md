@@ -4,6 +4,7 @@
 현장 업무 규칙과 검증 기준을 직접 정의하고, AI 도구로 구현한 뒤 정상 흐름과 실패 시나리오를 테스트했습니다.
 
 - **온라인 포트폴리오:** <https://jeonking80.github.io/portfolio/>
+- **AI 에이전트 개발·업무 자동화 사례:** [온라인 페이지](https://jeonking80.github.io/portfolio/ai-agent-cases/) · [`ai-agent-cases.pdf`](./docs/pdfs/ai-agent-cases.pdf)
 - **포트폴리오 PDF:** [`enterprise-field-systems-portfolio.pdf`](./docs/pdfs/enterprise-field-systems-portfolio.pdf)
 - **산업별 AI·시스템 데모 포트폴리오:** [`ai-system-demo-hub.pdf`](./docs/pdfs/ai-system-demo-hub.pdf)
 - **스마트배차 포트폴리오:** [온라인 페이지](https://jeonking80.github.io/portfolio/smart-dispatch/) · [`smart-dispatch-portfolio.pdf`](./docs/smart-dispatch/pdfs/smart-dispatch-portfolio.pdf)
