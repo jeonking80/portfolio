@@ -185,7 +185,7 @@ def build_all() -> int:
         SRC_DIR / "portfolio-overview.html",
         SRC_DIR / "qc-trace" / "qc-trace-portfolio.html",
         SRC_DIR / "hmi-mes" / "hmi-mes-portfolio.html",
-        ROOT_DIR / "docs" / "index.html",
+        ROOT_DIR / "docs" / "field-systems" / "index.html",
         ROOT_DIR / "README.md",
     ]
     for fp in owned_text_files:
@@ -201,7 +201,8 @@ def build_all() -> int:
         "qc-trace.pdf",
         "hmi-mes.pdf",
     }
-    all_pdfs = sorted(PDF_DIR.glob("*.pdf"))
+    # ai-agent-cases.pdf 는 src/ai-agent-cases/build.mjs 가 만드는 12쪽 문서라 2쪽 검사에서 뺍니다.
+    all_pdfs = sorted(f for f in PDF_DIR.glob("*.pdf") if f.name != "ai-agent-cases.pdf")
     for pdf in all_pdfs:
         pages = count_pdf_pages(pdf)
         txt = subprocess.check_output(["pdftotext", str(pdf), "-"], text=True, errors="replace")

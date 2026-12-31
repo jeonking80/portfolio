@@ -1,5 +1,5 @@
 // 사용법: node src/ai-agent-cases/build.mjs <PretendardVariable.ttf 경로> [fonttools·brotli·pillow가 설치된 python]
-// docs/ai-agent-cases/ (웹 페이지, 글꼴) 와 docs/pdfs/ai-agent-cases.pdf 를 만듭니다. 화면 이미지는 images.py 로 만듭니다.
+// docs/index.html (첫 화면), docs/ai-agent-cases/ (글꼴, 예전 주소 이동) 와 docs/pdfs/ai-agent-cases.pdf 를 만듭니다. 화면 이미지는 images.py 로 만듭니다.
 import { execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
@@ -12,20 +12,21 @@ const [font, python = 'python3'] = process.argv.slice(2);
 if (!font) throw new Error('PretendardVariable.ttf 경로를 넣어 주세요 (npm 패키지 pretendard 에 들어 있습니다).');
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const dir = resolve(root, 'docs/ai-agent-cases');
+const page0 = resolve(root, 'docs/index.html');
 const pdf = resolve(root, 'docs/pdfs/ai-agent-cases.pdf');
-const WEB = 'https://jeonking80.github.io/portfolio/ai-agent-cases/';
+const WEB = 'https://jeonking80.github.io/portfolio/';
 const e = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const read = f => readFileSync(new URL(f, import.meta.url), 'utf8');
 const all = groups.flatMap(g => g.items);
 const SIZE = { legalai: [1800, 844], demandlens: [1200, 850], tradeflow: [1440, 900], campus: [1740, 978], hmi: [1440, 1000], dispatch: [1468, 750], porttrust: [1800, 1209], itops: [1800, 1005], qctrace: [1280, 900], wms: [1800, 1275] };
 
 // 서버에 올라간 PDF는 상대 주소로 걸어야 브라우저가 열지 않고 내려받습니다.
-const MINE = '../pdfs/ai-agent-cases.pdf';
+const MINE = './pdfs/ai-agent-cases.pdf';
 const MINE_NAME = '전우석_AI에이전트_자동화_사례.pdf';
 const FILES = [
   ['AI 에이전트 자동화 사례', '이 페이지의 PDF 버전', MINE, MINE_NAME],
-  ['산업별 AI·시스템 데모', '전체 프로젝트 허브', '../pdfs/ai-system-demo-hub.pdf', '전우석_산업별_AI_시스템_데모_포트폴리오.pdf'],
-  ['멜리고 에셋 스토어', '웹 스토어 구축 포트폴리오', '../meligo-store/pdfs/meligo-asset-store-portfolio.pdf', '전우석_멜리고_에셋스토어_포트폴리오.pdf'],
+  ['산업별 AI·시스템 데모', '전체 프로젝트 허브', './pdfs/ai-system-demo-hub.pdf', '전우석_산업별_AI_시스템_데모_포트폴리오.pdf'],
+  ['멜리고 에셋 스토어', '웹 스토어 구축 포트폴리오', './meligo-store/pdfs/meligo-asset-store-portfolio.pdf', '전우석_멜리고_에셋스토어_포트폴리오.pdf'],
 ];
 const SITE = 'https://jeonking80.github.io/portfolio/';
 const svg = (id, d, box = 24) => `<symbol id="i-${id}" viewBox="0 0 ${box} ${box}">${d}</symbol>`;
@@ -42,11 +43,11 @@ const sprite = `<svg width="0" height="0" style="position:absolute" aria-hidden=
 const icon = id => `<svg class="i" aria-hidden="true"><use href="#i-${id}"/></svg>`;
 const kind = (t, u) => u.endsWith('.pdf') ? 'pdf' : u.includes('github.com/') ? 'github' : u.includes('drive.google') ? 'play' : 'web';
 const link = p => ([t, u]) => u.endsWith('.pdf')
-  ? `<a href="${e(u.replace(SITE, '../'))}" download="전우석_${e((FILES.find(f => u.endsWith(f[2].slice(3))) || [])[3]?.slice(4, -4) || p.name.replace(/ /g, '_') + '_포트폴리오')}.pdf">${icon('pdf')}${e(t)}</a>`
+  ? `<a href="${e(u.replace(SITE, './'))}" download="전우석_${e((FILES.find(f => u.endsWith(f[2].slice(2))) || [])[3]?.slice(4, -4) || p.name.replace(/ /g, '_') + '_포트폴리오')}.pdf">${icon('pdf')}${e(t)}</a>`
   : `<a href="${e(u)}" target="_blank" rel="noopener">${icon(kind(t, u))}${e(t)}</a>`;
 
-const img = (id, alt = '', lazy = true) => `<img src="img/${id}.webp" width="${SIZE[id][0]}" height="${SIZE[id][1]}" alt="${e(alt)}"${lazy ? ' loading="lazy"' : ''} decoding="async">`;
-const phone = '<img class="phone" src="img/dispatch-phone.webp" width="380" height="758" alt="" loading="lazy" decoding="async">';
+const img = (id, alt = '', lazy = true) => `<img src="ai-agent-cases/img/${id}.webp" width="${SIZE[id][0]}" height="${SIZE[id][1]}" alt="${e(alt)}"${lazy ? ' loading="lazy"' : ''} decoding="async">`;
+const phone = '<img class="phone" src="ai-agent-cases/img/dispatch-phone.webp" width="380" height="758" alt="" loading="lazy" decoding="async">';
 const steps = `<ol class="flow">${flow.map(([w, t, d]) => `<li${w === '사람' ? ' class="me"' : ''}><span>${e(w)}</span><b>${e(t)}</b><small>${e(d)}</small></li>`).join('')}</ol>`;
 const shot = p => p.id === 'meligo' ? `<div class="shot diagram">${steps}</div>` : `<div class="shot s-${p.id}">${img(p.id, p.name + ' 실제 화면')}${p.id === 'dispatch' ? phone : ''}</div>`;
 const figs = p => `<dl class="figs">${p.figs.map(([v, l]) => `<div><dt>${e(l)}</dt><dd>${e(v)}</dd></div>`).join('')}</dl>`;
@@ -84,7 +85,7 @@ const html = `<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI 에이전트 개발·업무 자동화 사례 — 전우석</title>
 <meta name="description" content="AI 에이전트로 개발하고 업무를 자동화한 11개 시스템의 구조, 결함과 해결, 검증 수치, 한계를 정리한 전우석의 사례집입니다.">
-<link rel="preload" href="pretendard-subset.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="ai-agent-cases/pretendard-subset.woff2" as="font" type="font/woff2" crossorigin>
 <!-- 자동 생성 파일입니다. src/ai-agent-cases/content.mjs 를 고친 뒤 build.mjs 를 실행하세요. -->
 <style>
 ${read('./style.css')}</style>
@@ -141,7 +142,14 @@ ${read('./page.js')}</script>
 </body>
 </html>
 `;
-writeFileSync(join(dir, 'index.html'), html);
+writeFileSync(page0, html);
+// 예전 주소(/ai-agent-cases/)로 들어오면 첫 화면으로 보냅니다. #프로젝트 도 그대로 넘깁니다.
+writeFileSync(join(dir, 'index.html'), `<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>AI 에이전트 개발·업무 자동화 사례 — 전우석</title>
+<link rel="canonical" href="${SITE}"><script>location.replace('../' + location.search + location.hash)</script>
+<noscript><meta http-equiv="refresh" content="0;url=../"></noscript></head>
+<body><a href="../">AI 에이전트 개발·업무 자동화 사례로 이동</a></body></html>
+`);
 
 // 페이지에 쓰인 글자만 담은 글꼴을 만듭니다(OFL 1.1).
 const tmp = join(mkdtempSync(join(tmpdir(), 'font-')), 'chars.txt');
@@ -151,12 +159,12 @@ execFileSync(python, ['-m', 'fontTools.subset', font, `--text-file=${tmp}`, '--f
 const { chromium } = createRequire(import.meta.url)('playwright');
 const browser = await chromium.launch();
 const page = await browser.newPage();
-await page.goto(pathToFileURL(join(dir, 'index.html')).href);
+await page.goto(pathToFileURL(page0).href);
 // PDF 용량을 줄이려고 화면 이미지를 JPEG로 바꿔 넣습니다(webp는 무손실로 풀려 들어갑니다).
 const jpg = Object.fromEntries(Object.keys(SIZE).map(id => [id, execFileSync(python, ['-c', 'import sys,base64,io;from PIL import Image;b=io.BytesIO();Image.open(sys.argv[1]).convert("RGB").save(b,"JPEG",quality=88,subsampling=0);print(base64.b64encode(b.getvalue()).decode())', join(dir, 'img', id + '.webp')], { encoding: 'utf8', maxBuffer: 1e8 }).trim()]));
 await page.evaluate(async jpg => {
-  document.querySelectorAll('a[href^="../"]').forEach(a => { a.href = new URL(a.getAttribute('href'), 'https://jeonking80.github.io/portfolio/ai-agent-cases/').href; });
-  document.querySelectorAll('img').forEach(i => { const id = i.getAttribute('src').slice(4, -5); if (jpg[id]) i.src = 'data:image/jpeg;base64,' + jpg[id]; });
+  document.querySelectorAll('a[href^="./"]').forEach(a => { a.href = new URL(a.getAttribute('href'), 'https://jeonking80.github.io/portfolio/').href; });
+  document.querySelectorAll('img').forEach(i => { const id = i.getAttribute('src').slice(19, -5); if (jpg[id]) i.src = 'data:image/jpeg;base64,' + jpg[id]; });
   document.querySelectorAll('img').forEach(i => { i.loading = 'eager'; });
   await Promise.all([document.fonts.ready, ...[...document.images].map(i => i.decode())]);
 }, jpg);
