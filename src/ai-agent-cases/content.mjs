@@ -134,7 +134,7 @@ export const groups = [
         ],
         human: '운영 규칙과 범위 결정, 직접 운전하며 화면 검수, 빠진 기록을 지어내지 않는 복구 방식 선택.',
         limits: ['실물 설비 없이 시뮬레이터로 확인했고, 8시간 연속 운전은 시험하지 않았습니다.', '단절 복구와 이력 조회 성능은 과거 로컬 측정값입니다.'],
-        links: [['공개 데모', 'https://hmi-mes.vercel.app'], ['시연 영상', D('1g53471ZBH0BxsWQyyBarxEuFO4-pbnA2')], ['요약 PDF', P + 'pdfs/hmi-mes.pdf'], ['GitHub 코드', G('HMI-MES')]],
+        links: [['공개 데모', 'https://hmi-mes.vercel.app'], ['시연 영상', D('1g53471ZBH0BxsWQyyBarxEuFO4-pbnA2')], ['요약 PDF', P + 'pdfs/hmi-mes.pdf'], ['GitHub', G('portfolio/tree/main/HMI-MES')]],
       },
       {
         id: 'dispatch', name: '스마트배차', tag: '물류 · 동시 처리', claim: '동시에 눌러도 한 번만 배차됩니다.',
@@ -225,7 +225,7 @@ export const groups = [
         ],
         human: '입고 초과 처리 같은 업무 규칙 결정, 직접 쓰며 빠진 배송지 발견, 승인한 변경만 병합.',
         limits: ['고부하 혼잡 시험은 응답 시간 목표를 통과하지 못했습니다. 창고 단위 잠금을 더 잘게 나눠야 합니다.', '모든 데이터는 가상이며 실물 스캐너와는 연결하지 않았습니다.'],
-        links: [['공개 데모', 'https://wms-saa-s-platform.vercel.app/dashboard/v2'], ['시연 영상', D('1-YvkuorrMYQOaOQkMk6DwNKEiM2UMlZ_')], ['요약 PDF', P + 'pdfs/wms-lite.pdf'], ['GitHub 코드', G('WMS-SaaS-Platform')]],
+        links: [['공개 데모', 'https://wms-saa-s-platform.vercel.app/dashboard/v2'], ['시연 영상', D('1-YvkuorrMYQOaOQkMk6DwNKEiM2UMlZ_')], ['요약 PDF', P + 'pdfs/wms-lite.pdf'], ['GitHub', G('portfolio/tree/main/WMS')]],
       },
     ],
   },
