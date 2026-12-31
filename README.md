@@ -3,7 +3,7 @@
 구현은 AI 에이전트에게 맡기고, 업무 규칙·권한·최종 승인은 직접 맡아 만든 시스템을 모은 전우석 포트폴리오입니다.
 완료 여부는 AI의 보고가 아니라 실제로 돌린 시험 결과로 판단했고, 찾은 결함과 남은 한계도 함께 적었습니다.
 
-- **AI 에이전트 개발·업무 자동화 사례:** [온라인 페이지](https://jeonking80.github.io/portfolio/) · [`ai-agent-cases.pdf`](./docs/pdfs/ai-agent-cases.pdf)
+- **AI 에이전트 개발·업무 자동화 사례:** [온라인 페이지](https://jeonking80.github.io/portfolio/ai-agent-cases/) · [`ai-agent-cases.pdf`](./docs/pdfs/ai-agent-cases.pdf)
 - **멜리고 에셋 스토어 구축 (현재 회사 진행 프로젝트):** [`meligo-asset-store-portfolio.pdf`](./docs/meligo-store/pdfs/meligo-asset-store-portfolio.pdf)
 - **산업별 AI·시스템 데모 포트폴리오:** [`ai-system-demo-hub.pdf`](./docs/pdfs/ai-system-demo-hub.pdf)
 
